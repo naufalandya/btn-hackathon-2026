@@ -1,0 +1,5335 @@
+{
+  "unitId": "BTN-CLS01-A001",
+  "templateId": "tipe36-v1",
+  "templateVersi": "1.0.0",
+  "alamat": {
+    "cluster": "Griya Harapan",
+    "blok": "A",
+    "nomor": 1,
+    "kota": "Bekasi",
+    "lintang": -6.2383,
+    "bujur": 106.9756
+  },
+  "luasBangunanM2": 36,
+  "luasTanahM2": 72,
+  "orientasiUtaraDerajat": 135,
+  "cermin": false,
+  "ruangan": [
+    {
+      "id": "r-ruang-tamu",
+      "nama": "Ruang Tamu & Keluarga",
+      "fungsi": "living",
+      "tinggiM": 2.8,
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "r-kamar-1",
+      "nama": "Kamar 1",
+      "fungsi": "kamar",
+      "tinggiM": 2.8,
+      "polygon": [
+        [
+          3,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "r-kamar-2",
+      "nama": "Kamar Tidur 2",
+      "fungsi": "kamar",
+      "tinggiM": 2.8,
+      "polygon": [
+        [
+          3,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "r-dapur",
+      "nama": "Dapur",
+      "fungsi": "dapur",
+      "tinggiM": 2.8,
+      "polygon": [
+        [
+          0,
+          4
+        ],
+        [
+          1.5,
+          4
+        ],
+        [
+          1.5,
+          6
+        ],
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "r-kamar-mandi",
+      "nama": "Kamar Mandi",
+      "fungsi": "kamar_mandi",
+      "tinggiM": 2.8,
+      "polygon": [
+        [
+          1.5,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          1.5,
+          6
+        ]
+      ]
+    }
+  ],
+  "bukaan": [
+    {
+      "id": "b-pintu-depan",
+      "tipe": "pintu",
+      "dariRuangan": "luar",
+      "keRuangan": "r-ruang-tamu",
+      "posisi": [
+        1,
+        0
+      ],
+      "lebarM": 0.9,
+      "tinggiM": 2.1,
+      "ambangM": 0,
+      "kontrolSlotId": "s-pintu-depan"
+    },
+    {
+      "id": "b-jendela-tamu",
+      "tipe": "jendela",
+      "dariRuangan": "luar",
+      "keRuangan": "r-ruang-tamu",
+      "posisi": [
+        2.2,
+        0
+      ],
+      "lebarM": 1.2,
+      "tinggiM": 1.2,
+      "ambangM": 0.9,
+      "kontrolSlotId": null
+    },
+    {
+      "id": "b-jendela-kamar-1",
+      "tipe": "jendela",
+      "dariRuangan": "luar",
+      "keRuangan": "r-kamar-1",
+      "posisi": [
+        4.5,
+        0
+      ],
+      "lebarM": 1.2,
+      "tinggiM": 1.2,
+      "ambangM": 0.9,
+      "kontrolSlotId": null
+    },
+    {
+      "id": "b-pintu-kamar-1",
+      "tipe": "pintu",
+      "dariRuangan": "r-ruang-tamu",
+      "keRuangan": "r-kamar-1",
+      "posisi": [
+        3,
+        0.8
+      ],
+      "lebarM": 0.8,
+      "tinggiM": 2,
+      "ambangM": 0,
+      "kontrolSlotId": null
+    },
+    {
+      "id": "b-pintu-kamar-2",
+      "tipe": "pintu",
+      "dariRuangan": "r-ruang-tamu",
+      "keRuangan": "r-kamar-2",
+      "posisi": [
+        3,
+        3.5
+      ],
+      "lebarM": 0.8,
+      "tinggiM": 2,
+      "ambangM": 0,
+      "kontrolSlotId": null
+    },
+    {
+      "id": "b-jendela-kamar-2",
+      "tipe": "jendela",
+      "dariRuangan": "luar",
+      "keRuangan": "r-kamar-2",
+      "posisi": [
+        4.5,
+        6
+      ],
+      "lebarM": 1.2,
+      "tinggiM": 1.2,
+      "ambangM": 0.9,
+      "kontrolSlotId": null
+    },
+    {
+      "id": "b-pintu-km",
+      "tipe": "pintu",
+      "dariRuangan": "r-ruang-tamu",
+      "keRuangan": "r-kamar-mandi",
+      "posisi": [
+        1.9,
+        4
+      ],
+      "lebarM": 0.7,
+      "tinggiM": 2,
+      "ambangM": 0,
+      "kontrolSlotId": null
+    },
+    {
+      "id": "b-ventilasi-km",
+      "tipe": "ventilasi",
+      "dariRuangan": "luar",
+      "keRuangan": "r-kamar-mandi",
+      "posisi": [
+        2.25,
+        6
+      ],
+      "lebarM": 0.4,
+      "tinggiM": 0.3,
+      "ambangM": 2.2,
+      "kontrolSlotId": null
+    },
+    {
+      "id": "b-pintu-dapur",
+      "tipe": "pintu",
+      "dariRuangan": "r-ruang-tamu",
+      "keRuangan": "r-dapur",
+      "posisi": [
+        1.1,
+        4
+      ],
+      "lebarM": 0.7,
+      "tinggiM": 2,
+      "ambangM": 0,
+      "kontrolSlotId": null
+    },
+    {
+      "id": "b-pintu-belakang",
+      "tipe": "pintu",
+      "dariRuangan": "luar",
+      "keRuangan": "r-dapur",
+      "posisi": [
+        1.1,
+        6
+      ],
+      "lebarM": 0.7,
+      "tinggiM": 2,
+      "ambangM": 0,
+      "kontrolSlotId": null
+    },
+    {
+      "id": "b-ventilasi-dapur",
+      "tipe": "ventilasi",
+      "dariRuangan": "luar",
+      "keRuangan": "r-dapur",
+      "posisi": [
+        0,
+        5.2
+      ],
+      "lebarM": 0.6,
+      "tinggiM": 0.3,
+      "ambangM": 2.2,
+      "kontrolSlotId": null
+    }
+  ],
+  "perabot": [
+    {
+      "instanceId": "prb-sofa-tamu",
+      "katalogId": "ast-sofa-lounge",
+      "nama": "Sofa Tamu",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        0.55,
+        2.2,
+        0
+      ],
+      "rotasiDeg": 90,
+      "skala": 1.35,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-meja-kopi",
+      "katalogId": "ast-table-coffee",
+      "nama": "Meja Kopi",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        1.25,
+        2.2,
+        0
+      ],
+      "rotasiDeg": 90,
+      "skala": 1.2,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-meja-tv",
+      "katalogId": "ast-cabinet-tv",
+      "nama": "Rak TV",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        2.7,
+        2.2,
+        0
+      ],
+      "rotasiDeg": -90,
+      "skala": 1.3,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-tv-modern",
+      "katalogId": "ast-tv-modern",
+      "nama": "Smart TV",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        2.7,
+        2.2,
+        0.42
+      ],
+      "rotasiDeg": -90,
+      "skala": 1.3,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-tanaman-sudut",
+      "katalogId": "ast-plant-pot",
+      "nama": "Tanaman Sudut",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        0.3,
+        0.35,
+        0
+      ],
+      "rotasiDeg": 0,
+      "skala": 1.3,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-lampu-lantai",
+      "katalogId": "ast-lamp-floor",
+      "nama": "Lampu Sudut",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        0.3,
+        3.4,
+        0
+      ],
+      "rotasiDeg": 0,
+      "skala": 1.2,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-kasur-utama",
+      "katalogId": "ast-bed-double",
+      "nama": "Kasur Double Bed",
+      "ruangan": "r-kamar-1",
+      "posisi": [
+        4.7,
+        1.7,
+        0
+      ],
+      "rotasiDeg": 0,
+      "skala": 1.15,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-nakas-utama",
+      "katalogId": "ast-cabinet-bed",
+      "nama": "Meja Nakas Utama",
+      "ruangan": "r-kamar-1",
+      "posisi": [
+        3.45,
+        2.5,
+        0
+      ],
+      "rotasiDeg": 0,
+      "skala": 1.2,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-kasur-anak",
+      "katalogId": "ast-bed-single",
+      "nama": "Kasur Single Bed",
+      "ruangan": "r-kamar-2",
+      "posisi": [
+        4.75,
+        4.45,
+        0
+      ],
+      "rotasiDeg": 0,
+      "skala": 0.95,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-meja-belajar",
+      "katalogId": "ast-desk-work",
+      "nama": "Meja Belajar",
+      "ruangan": "r-kamar-2",
+      "posisi": [
+        3.45,
+        5.35,
+        0
+      ],
+      "rotasiDeg": 0,
+      "skala": 1.15,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-kursi-belajar",
+      "katalogId": "ast-chair-work",
+      "nama": "Kursi Belajar",
+      "ruangan": "r-kamar-2",
+      "posisi": [
+        3.45,
+        4.8,
+        0
+      ],
+      "rotasiDeg": 0,
+      "skala": 1.15,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-kompor-gas",
+      "katalogId": "ast-kitchen-stove",
+      "nama": "Kompor Gas & Oven",
+      "ruangan": "r-dapur",
+      "posisi": [
+        0.35,
+        4.35,
+        0
+      ],
+      "rotasiDeg": 90,
+      "skala": 1.45,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-kitchen-sink",
+      "katalogId": "ast-kitchen-sink",
+      "nama": "Bak Cuci Piring",
+      "ruangan": "r-dapur",
+      "posisi": [
+        0.35,
+        4.95,
+        0
+      ],
+      "rotasiDeg": 90,
+      "skala": 1.4,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-kitchen-cabinet",
+      "katalogId": "ast-kitchen-cabinet",
+      "nama": "Kabinet Dapur Gantung",
+      "ruangan": "r-dapur",
+      "posisi": [
+        0.35,
+        4.65,
+        1.45
+      ],
+      "rotasiDeg": 90,
+      "skala": 1.35,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-kulkas",
+      "katalogId": "ast-kitchen-fridge",
+      "nama": "Kulkas 2 Pintu",
+      "ruangan": "r-dapur",
+      "posisi": [
+        0.26,
+        5.55,
+        0
+      ],
+      "rotasiDeg": 90,
+      "skala": 1.5,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-toilet",
+      "katalogId": "ast-toilet-sit",
+      "nama": "Kloset Duduk Keramik",
+      "ruangan": "r-kamar-mandi",
+      "posisi": [
+        2.55,
+        4.6,
+        0
+      ],
+      "rotasiDeg": -90,
+      "skala": 0.7,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-wastafel-km",
+      "katalogId": "ast-bathroom-sink",
+      "nama": "Wastafel Cermin",
+      "ruangan": "r-kamar-mandi",
+      "posisi": [
+        2.65,
+        5.3,
+        0
+      ],
+      "rotasiDeg": -90,
+      "skala": 1.3,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-shower",
+      "katalogId": "ast-shower-set",
+      "nama": "Unit Shower",
+      "ruangan": "r-kamar-mandi",
+      "posisi": [
+        2.25,
+        5.38,
+        0
+      ],
+      "rotasiDeg": 0,
+      "skala": 0.68,
+      "terkunci": false
+    },
+    {
+      "instanceId": "prb-ac-indoor-kamar1",
+      "katalogId": "ast-ac-split",
+      "nama": "AC Split Kamar Utama 1/2 PK",
+      "ruangan": "r-kamar-1",
+      "posisi": [
+        5.88,
+        1.5,
+        2.3
+      ],
+      "rotasiDeg": -90,
+      "skala": 1,
+      "terkunci": true,
+      "modelUrl": "/models/airConditioner.glb"
+    },
+    {
+      "instanceId": "prb-ac-outdoor",
+      "katalogId": "ast-ac-outdoor",
+      "nama": "Unit Outdoor Kompresor AC",
+      "ruangan": "luar",
+      "posisi": [
+        6.25,
+        1.5,
+        0.35
+      ],
+      "rotasiDeg": 90,
+      "skala": 1,
+      "terkunci": true,
+      "modelUrl": "/models/acOutdoor.glb"
+    },
+    {
+      "instanceId": "prb-kipas-plafon",
+      "katalogId": "ast-fan-ceiling",
+      "nama": "Kipas Angin Plafon Ruang Tamu",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        1.5,
+        2,
+        2.8
+      ],
+      "rotasiDeg": 0,
+      "skala": 1,
+      "terkunci": true,
+      "modelUrl": "/models/ceilingFan.glb"
+    }
+  ],
+  "sirkuitListrik": [
+    {
+      "id": "c-penerangan",
+      "nama": "Penerangan",
+      "mcbAmpere": 6,
+      "kabel": {
+        "tipe": "NYM",
+        "luasMm2": 1.5
+      },
+      "penerangan": true,
+      "segmen": [
+        {
+          "dari": [
+            0.08,
+            2,
+            1.5
+          ],
+          "ke": [
+            0.08,
+            2,
+            2.75
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-ruang-tamu"
+        },
+        {
+          "dari": [
+            0.08,
+            2,
+            2.75
+          ],
+          "ke": [
+            1.5,
+            2,
+            2.75
+          ],
+          "jalur": "plafon",
+          "ruangan": "r-ruang-tamu"
+        },
+        {
+          "dari": [
+            1.5,
+            2,
+            2.75
+          ],
+          "ke": [
+            4.5,
+            1.5,
+            2.75
+          ],
+          "jalur": "plafon",
+          "ruangan": "r-kamar-1"
+        },
+        {
+          "dari": [
+            1.5,
+            2,
+            2.75
+          ],
+          "ke": [
+            4.5,
+            4.5,
+            2.75
+          ],
+          "jalur": "plafon",
+          "ruangan": "r-kamar-2"
+        },
+        {
+          "dari": [
+            1.5,
+            2,
+            2.75
+          ],
+          "ke": [
+            0.75,
+            5,
+            2.75
+          ],
+          "jalur": "plafon",
+          "ruangan": "r-dapur"
+        },
+        {
+          "dari": [
+            1.5,
+            2,
+            2.75
+          ],
+          "ke": [
+            2.25,
+            5,
+            2.75
+          ],
+          "jalur": "plafon",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            0.08,
+            2,
+            1.6
+          ],
+          "ke": [
+            0.4,
+            0.08,
+            1.4
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-ruang-tamu"
+        }
+      ],
+      "titikBeban": [
+        {
+          "id": "t-lampu-tamu",
+          "jenis": "lampu",
+          "posisi": [
+            1.5,
+            2,
+            2.75
+          ],
+          "ruangan": "r-ruang-tamu",
+          "vaNominal": 18,
+          "kontrolSlotId": null
+        },
+        {
+          "id": "t-lampu-kamar-1",
+          "jenis": "lampu",
+          "posisi": [
+            4.5,
+            1.5,
+            2.75
+          ],
+          "ruangan": "r-kamar-1",
+          "vaNominal": 12,
+          "kontrolSlotId": null
+        },
+        {
+          "id": "t-lampu-kamar-2",
+          "jenis": "lampu",
+          "posisi": [
+            4.5,
+            4.5,
+            2.75
+          ],
+          "ruangan": "r-kamar-2",
+          "vaNominal": 12,
+          "kontrolSlotId": null
+        },
+        {
+          "id": "t-lampu-dapur",
+          "jenis": "lampu",
+          "posisi": [
+            0.75,
+            5,
+            2.75
+          ],
+          "ruangan": "r-dapur",
+          "vaNominal": 12,
+          "kontrolSlotId": null
+        },
+        {
+          "id": "t-lampu-km",
+          "jenis": "lampu",
+          "posisi": [
+            2.25,
+            5,
+            2.75
+          ],
+          "ruangan": "r-kamar-mandi",
+          "vaNominal": 9,
+          "kontrolSlotId": null
+        },
+        {
+          "id": "t-sakelar-tamu",
+          "jenis": "sakelar",
+          "posisi": [
+            0.4,
+            0.08,
+            1.4
+          ],
+          "ruangan": "r-ruang-tamu",
+          "vaNominal": 0,
+          "kontrolSlotId": null
+        },
+        {
+          "id": "t-kipas-plafon",
+          "jenis": "tetap",
+          "posisi": [
+            1.5,
+            2,
+            2.75
+          ],
+          "ruangan": "r-ruang-tamu",
+          "vaNominal": 55,
+          "kontrolSlotId": null
+        }
+      ]
+    },
+    {
+      "id": "c-outlet",
+      "nama": "Outlet Ruang Tamu dan Kamar",
+      "mcbAmpere": 10,
+      "kabel": {
+        "tipe": "NYM",
+        "luasMm2": 2.5
+      },
+      "penerangan": false,
+      "segmen": [
+        {
+          "dari": [
+            0.08,
+            2,
+            1.5
+          ],
+          "ke": [
+            0.08,
+            2,
+            0.05
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-ruang-tamu"
+        },
+        {
+          "dari": [
+            0.08,
+            2,
+            0.05
+          ],
+          "ke": [
+            2.9,
+            2,
+            0.05
+          ],
+          "jalur": "lantai",
+          "ruangan": "r-ruang-tamu"
+        },
+        {
+          "dari": [
+            2.5,
+            2,
+            0.05
+          ],
+          "ke": [
+            3.1,
+            2,
+            0.35
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-1"
+        },
+        {
+          "dari": [
+            2.7,
+            2,
+            0.05
+          ],
+          "ke": [
+            3.1,
+            3.1,
+            0.35
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-2"
+        },
+        {
+          "dari": [
+            2.9,
+            2,
+            0.05
+          ],
+          "ke": [
+            2.9,
+            2.2,
+            0.05
+          ],
+          "jalur": "lantai",
+          "ruangan": "r-ruang-tamu"
+        },
+        {
+          "dari": [
+            2.9,
+            2.2,
+            0.05
+          ],
+          "ke": [
+            2.9,
+            2.2,
+            0.35
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-ruang-tamu"
+        },
+        {
+          "dari": [
+            3.1,
+            2,
+            0.05
+          ],
+          "ke": [
+            5.88,
+            1.1,
+            0.05
+          ],
+          "jalur": "lantai",
+          "ruangan": "r-kamar-1"
+        },
+        {
+          "dari": [
+            5.88,
+            1.1,
+            0.05
+          ],
+          "ke": [
+            5.88,
+            1.1,
+            2.2
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-1"
+        }
+      ],
+      "titikBeban": [
+        {
+          "id": "t-outlet-tamu-1",
+          "jenis": "outlet",
+          "posisi": [
+            2.9,
+            2.2,
+            0.35
+          ],
+          "ruangan": "r-ruang-tamu",
+          "vaNominal": 350,
+          "kontrolSlotId": null
+        },
+        {
+          "id": "t-outlet-kamar-1",
+          "jenis": "outlet",
+          "posisi": [
+            3.1,
+            2,
+            0.35
+          ],
+          "ruangan": "r-kamar-1",
+          "vaNominal": 350,
+          "kontrolSlotId": null
+        },
+        {
+          "id": "t-outlet-kamar-2",
+          "jenis": "outlet",
+          "posisi": [
+            3.1,
+            3.1,
+            0.35
+          ],
+          "ruangan": "r-kamar-2",
+          "vaNominal": 350,
+          "kontrolSlotId": null
+        },
+        {
+          "id": "t-outlet-ac-kamar1",
+          "jenis": "outlet",
+          "posisi": [
+            5.88,
+            1.1,
+            2.2
+          ],
+          "ruangan": "r-kamar-1",
+          "vaNominal": 450,
+          "kontrolSlotId": null
+        }
+      ]
+    },
+    {
+      "id": "c-dapur",
+      "nama": "Dapur",
+      "mcbAmpere": 10,
+      "kabel": {
+        "tipe": "NYM",
+        "luasMm2": 2.5
+      },
+      "penerangan": false,
+      "segmen": [
+        {
+          "dari": [
+            0.08,
+            2,
+            1.5
+          ],
+          "ke": [
+            0.08,
+            2,
+            0.05
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-ruang-tamu"
+        },
+        {
+          "dari": [
+            0.08,
+            2,
+            0.05
+          ],
+          "ke": [
+            0.08,
+            4.2,
+            0.05
+          ],
+          "jalur": "lantai",
+          "ruangan": "r-ruang-tamu"
+        },
+        {
+          "dari": [
+            0.08,
+            4.2,
+            0.05
+          ],
+          "ke": [
+            0.08,
+            4.2,
+            1.1
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-dapur"
+        },
+        {
+          "dari": [
+            0.08,
+            4.2,
+            1.1
+          ],
+          "ke": [
+            0.08,
+            4.6,
+            1.1
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-dapur"
+        },
+        {
+          "dari": [
+            0.08,
+            4.6,
+            1.1
+          ],
+          "ke": [
+            0.08,
+            5.2,
+            1.1
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-dapur"
+        },
+        {
+          "dari": [
+            0.08,
+            5.2,
+            1.1
+          ],
+          "ke": [
+            0.08,
+            5.6,
+            1.1
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-dapur"
+        },
+        {
+          "dari": [
+            0.08,
+            5.6,
+            1.1
+          ],
+          "ke": [
+            0.08,
+            5.6,
+            0.4
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-dapur"
+        }
+      ],
+      "titikBeban": [
+        {
+          "id": "t-outlet-dapur-1",
+          "jenis": "outlet",
+          "posisi": [
+            0.08,
+            4.6,
+            1.1
+          ],
+          "ruangan": "r-dapur",
+          "vaNominal": 450,
+          "kontrolSlotId": null
+        },
+        {
+          "id": "t-outlet-kulkas",
+          "jenis": "outlet",
+          "posisi": [
+            0.08,
+            5.6,
+            0.4
+          ],
+          "ruangan": "r-dapur",
+          "vaNominal": 150,
+          "kontrolSlotId": null
+        },
+        {
+          "id": "t-outlet-dapur-ricecooker",
+          "jenis": "outlet",
+          "posisi": [
+            0.08,
+            5.2,
+            1.1
+          ],
+          "ruangan": "r-dapur",
+          "vaNominal": 300,
+          "kontrolSlotId": "s-plug-ricecooker"
+        }
+      ]
+    },
+    {
+      "id": "c-pompa",
+      "nama": "Pompa Air dan Kamar Mandi",
+      "mcbAmpere": 6,
+      "kabel": {
+        "tipe": "NYM",
+        "luasMm2": 2.5
+      },
+      "penerangan": false,
+      "segmen": [
+        {
+          "dari": [
+            0.08,
+            2,
+            1.5
+          ],
+          "ke": [
+            0.08,
+            2,
+            0.05
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-ruang-tamu"
+        },
+        {
+          "dari": [
+            0.08,
+            2,
+            0.05
+          ],
+          "ke": [
+            2.9,
+            2,
+            0.05
+          ],
+          "jalur": "lantai",
+          "ruangan": "r-ruang-tamu"
+        },
+        {
+          "dari": [
+            2.9,
+            2,
+            0.05
+          ],
+          "ke": [
+            2.9,
+            5.85,
+            0.05
+          ],
+          "jalur": "lantai",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.9,
+            5.85,
+            0.05
+          ],
+          "ke": [
+            2.9,
+            5.85,
+            0.6
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-mandi"
+        }
+      ],
+      "titikBeban": [
+        {
+          "id": "t-pompa",
+          "jenis": "pompa",
+          "posisi": [
+            2.9,
+            5.85,
+            0.6
+          ],
+          "ruangan": "r-kamar-mandi",
+          "vaNominal": 250,
+          "kontrolSlotId": null
+        }
+      ]
+    }
+  ],
+  "jalurPipa": [
+    {
+      "id": "p-bersih-utama",
+      "jenis": "air_bersih",
+      "diameterInci": 0.5,
+      "bahan": "PVC",
+      "menujuSeptic": null,
+      "segmen": [
+        {
+          "dari": [
+            2.9,
+            5.85,
+            0.6
+          ],
+          "ke": [
+            2.9,
+            5.85,
+            0.85
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.9,
+            5.85,
+            0.85
+          ],
+          "ke": [
+            2.9,
+            5.3,
+            0.85
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.9,
+            5.3,
+            0.85
+          ],
+          "ke": [
+            2.65,
+            5.3,
+            0.85
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.9,
+            5.85,
+            0.85
+          ],
+          "ke": [
+            2.25,
+            5.85,
+            0.85
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.25,
+            5.85,
+            0.85
+          ],
+          "ke": [
+            2.25,
+            5.85,
+            1.9
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.25,
+            5.85,
+            0.85
+          ],
+          "ke": [
+            2.25,
+            5.85,
+            0.05
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.25,
+            5.85,
+            0.05
+          ],
+          "ke": [
+            0.35,
+            5.85,
+            0.05
+          ],
+          "jalur": "lantai",
+          "ruangan": "r-dapur"
+        },
+        {
+          "dari": [
+            0.35,
+            5.85,
+            0.05
+          ],
+          "ke": [
+            0.35,
+            4.95,
+            0.05
+          ],
+          "jalur": "lantai",
+          "ruangan": "r-dapur"
+        },
+        {
+          "dari": [
+            0.35,
+            4.95,
+            0.05
+          ],
+          "ke": [
+            0.35,
+            4.95,
+            0.95
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-dapur"
+        }
+      ],
+      "keluaran": [
+        {
+          "id": "o-keran-dapur",
+          "jenis": "keran",
+          "posisi": [
+            0.35,
+            4.95,
+            0.95
+          ],
+          "ruangan": "r-dapur"
+        },
+        {
+          "id": "o-keran-km",
+          "jenis": "keran",
+          "posisi": [
+            2.65,
+            5.3,
+            0.85
+          ],
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "id": "o-shower-km",
+          "jenis": "shower",
+          "posisi": [
+            2.25,
+            5.85,
+            1.9
+          ],
+          "ruangan": "r-kamar-mandi"
+        }
+      ]
+    },
+    {
+      "id": "p-kotor-km",
+      "jenis": "air_kotor",
+      "diameterInci": 4,
+      "bahan": "PVC",
+      "menujuSeptic": "st-01",
+      "segmen": [
+        {
+          "dari": [
+            2.55,
+            4.6,
+            0
+          ],
+          "ke": [
+            2.55,
+            4.6,
+            -0.4
+          ],
+          "jalur": "tanam",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.25,
+            5.85,
+            0
+          ],
+          "ke": [
+            2.25,
+            5.85,
+            -0.4
+          ],
+          "jalur": "tanam",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.55,
+            4.6,
+            -0.4
+          ],
+          "ke": [
+            2.25,
+            5.85,
+            -0.4
+          ],
+          "jalur": "tanam",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.25,
+            5.85,
+            -0.4
+          ],
+          "ke": [
+            2.25,
+            6.2,
+            -0.4
+          ],
+          "jalur": "tanam",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.25,
+            6.2,
+            -0.4
+          ],
+          "ke": [
+            4.5,
+            8.2,
+            -1
+          ],
+          "jalur": "tanam",
+          "ruangan": "luar"
+        }
+      ],
+      "keluaran": [
+        {
+          "id": "o-kloset",
+          "jenis": "kloset",
+          "posisi": [
+            2.55,
+            4.6,
+            0
+          ],
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "id": "o-fd-km",
+          "jenis": "floor_drain",
+          "posisi": [
+            2.25,
+            5.85,
+            0
+          ],
+          "ruangan": "r-kamar-mandi"
+        }
+      ]
+    },
+    {
+      "id": "p-kotor-dapur",
+      "jenis": "air_kotor",
+      "diameterInci": 2,
+      "bahan": "PVC",
+      "menujuSeptic": null,
+      "segmen": [
+        {
+          "dari": [
+            0.35,
+            4.95,
+            0
+          ],
+          "ke": [
+            0.35,
+            4.95,
+            -0.3
+          ],
+          "jalur": "tanam",
+          "ruangan": "r-dapur"
+        },
+        {
+          "dari": [
+            0.35,
+            4.95,
+            -0.3
+          ],
+          "ke": [
+            0.35,
+            6.4,
+            -0.3
+          ],
+          "jalur": "tanam",
+          "ruangan": "r-dapur"
+        }
+      ],
+      "keluaran": [
+        {
+          "id": "o-fd-dapur",
+          "jenis": "floor_drain",
+          "posisi": [
+            0.35,
+            4.95,
+            0
+          ],
+          "ruangan": "r-dapur"
+        }
+      ]
+    },
+    {
+      "id": "p-isap-sumur",
+      "jenis": "air_bersih",
+      "diameterInci": 1,
+      "bahan": "PVC",
+      "menujuSeptic": null,
+      "segmen": [
+        {
+          "dari": [
+            1.2,
+            9,
+            -2
+          ],
+          "ke": [
+            1.2,
+            9,
+            -0.4
+          ],
+          "jalur": "tanam",
+          "ruangan": "luar"
+        },
+        {
+          "dari": [
+            1.2,
+            9,
+            -0.4
+          ],
+          "ke": [
+            2.9,
+            9,
+            -0.4
+          ],
+          "jalur": "tanam",
+          "ruangan": "luar"
+        },
+        {
+          "dari": [
+            2.9,
+            9,
+            -0.4
+          ],
+          "ke": [
+            2.9,
+            5.85,
+            -0.4
+          ],
+          "jalur": "tanam",
+          "ruangan": "luar"
+        },
+        {
+          "dari": [
+            2.9,
+            5.85,
+            -0.4
+          ],
+          "ke": [
+            2.9,
+            5.85,
+            0.6
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-mandi"
+        }
+      ],
+      "keluaran": []
+    },
+    {
+      "id": "p-tandon-atap",
+      "jenis": "air_bersih",
+      "diameterInci": 0.75,
+      "bahan": "PVC",
+      "menujuSeptic": null,
+      "segmen": [
+        {
+          "dari": [
+            2.9,
+            5.85,
+            0.6
+          ],
+          "ke": [
+            2.9,
+            5.85,
+            2.85
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.9,
+            5.85,
+            2.85
+          ],
+          "ke": [
+            4.8,
+            5.2,
+            2.85
+          ],
+          "jalur": "plafon",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            4.8,
+            5.2,
+            2.85
+          ],
+          "ke": [
+            4.8,
+            5.2,
+            4.15
+          ],
+          "jalur": "plafon",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            4.8,
+            5.2,
+            3.15
+          ],
+          "ke": [
+            4.8,
+            5.2,
+            2.4
+          ],
+          "jalur": "plafon",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            4.8,
+            5.2,
+            2.4
+          ],
+          "ke": [
+            2.9,
+            5.85,
+            2.4
+          ],
+          "jalur": "plafon",
+          "ruangan": "r-kamar-mandi"
+        },
+        {
+          "dari": [
+            2.9,
+            5.85,
+            2.4
+          ],
+          "ke": [
+            2.9,
+            5.85,
+            0.85
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-mandi"
+        }
+      ],
+      "keluaran": []
+    },
+    {
+      "id": "p-drain-ac",
+      "jenis": "air_kotor",
+      "diameterInci": 0.5,
+      "bahan": "PVC",
+      "menujuSeptic": null,
+      "segmen": [
+        {
+          "dari": [
+            5.88,
+            1.5,
+            2.2
+          ],
+          "ke": [
+            6.05,
+            1.5,
+            2.2
+          ],
+          "jalur": "dinding",
+          "ruangan": "r-kamar-1"
+        },
+        {
+          "dari": [
+            6.05,
+            1.5,
+            2.2
+          ],
+          "ke": [
+            6.05,
+            1.5,
+            0.1
+          ],
+          "jalur": "dinding",
+          "ruangan": "luar"
+        }
+      ],
+      "keluaran": [
+        {
+          "id": "o-drain-ac",
+          "jenis": "floor_drain",
+          "posisi": [
+            6.05,
+            1.5,
+            0.1
+          ],
+          "ruangan": "luar"
+        }
+      ]
+    }
+  ],
+  "panel": {
+    "id": "pnl-utama",
+    "posisi": [
+      0.08,
+      2,
+      1.5
+    ],
+    "ruangan": "r-ruang-tamu",
+    "dayaTerpasangVA": 1300,
+    "pembumian": true
+  },
+  "tandonAir": {
+    "id": "tk-01",
+    "posisi": [
+      4.8,
+      5.2,
+      3.2
+    ],
+    "kapasitasLiter": 500,
+    "bahan": "polyethylene"
+  },
+  "septicTank": {
+    "id": "st-01",
+    "posisi": [
+      4.5,
+      8.2,
+      -1.2
+    ],
+    "volumeM3": 1.2,
+    "jenis": "konvensional"
+  },
+  "sumberAir": {
+    "jenis": "sumur_gali",
+    "posisi": [
+      1.2,
+      9,
+      -0.5
+    ]
+  },
+  "slotPerangkat": [
+    {
+      "slotId": "s-dapur-utama",
+      "ruangan": "r-dapur",
+      "posisi": [
+        0.08,
+        5.2,
+        2.1
+      ],
+      "kapabilitas": [
+        "gas",
+        "suhu",
+        "kelembapan",
+        "asap",
+        "buzzer"
+      ]
+    },
+    {
+      "slotId": "s-panel",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        0.08,
+        2,
+        1.5
+      ],
+      "kapabilitas": [
+        "listrik",
+        "aktuator_relay"
+      ]
+    },
+    {
+      "slotId": "s-garasi",
+      "ruangan": "luar",
+      "posisi": [
+        3.4,
+        -0.08,
+        1.2
+      ],
+      "kapabilitas": [
+        "aktuator_servo",
+        "kontak"
+      ]
+    },
+    {
+      "slotId": "s-tamu",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        0.08,
+        2.2,
+        1.5
+      ],
+      "kapabilitas": [
+        "suhu",
+        "kelembapan",
+        "gerak"
+      ]
+    },
+    {
+      "slotId": "s-kamar-1",
+      "ruangan": "r-kamar-1",
+      "posisi": [
+        5.92,
+        1.5,
+        1.5
+      ],
+      "kapabilitas": [
+        "suhu",
+        "kelembapan"
+      ]
+    },
+    {
+      "slotId": "s-pintu-depan",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        1,
+        0,
+        1
+      ],
+      "kapabilitas": [
+        "aktuator_servo",
+        "kontak"
+      ]
+    },
+    {
+      "slotId": "s-plug-ricecooker",
+      "ruangan": "r-dapur",
+      "posisi": [
+        0.08,
+        5.2,
+        1.1
+      ],
+      "kapabilitas": [
+        "aktuator_relay",
+        "listrik"
+      ]
+    },
+    {
+      "slotId": "s-kamar-2",
+      "ruangan": "r-kamar-2",
+      "posisi": [
+        5.92,
+        4.5,
+        1.5
+      ],
+      "kapabilitas": [
+        "gerak"
+      ]
+    },
+    {
+      "slotId": "s-kamar-mandi",
+      "ruangan": "r-kamar-mandi",
+      "posisi": [
+        2.9,
+        5,
+        1.8
+      ],
+      "kapabilitas": [
+        "aliran_air"
+      ]
+    },
+    {
+      "slotId": "s-udara-tamu",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        0.08,
+        1.2,
+        1.5
+      ],
+      "kapabilitas": [
+        "co"
+      ]
+    },
+    {
+      "slotId": "s-asap-kamar-2",
+      "ruangan": "r-kamar-2",
+      "posisi": [
+        3.08,
+        4,
+        2.5
+      ],
+      "kapabilitas": [
+        "asap"
+      ]
+    },
+    {
+      "slotId": "s-meteran-air",
+      "ruangan": "luar",
+      "posisi": [
+        4.8,
+        5.2,
+        0.4
+      ],
+      "kapabilitas": [
+        "aliran_air"
+      ]
+    },
+    {
+      "slotId": "s-plug-pompa",
+      "ruangan": "luar",
+      "posisi": [
+        1.2,
+        8.4,
+        0.6
+      ],
+      "kapabilitas": [
+        "aktuator_relay",
+        "listrik"
+      ]
+    },
+    {
+      "slotId": "s-plug-tv",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        0.2,
+        2.6,
+        0.4
+      ],
+      "kapabilitas": [
+        "aktuator_relay",
+        "listrik"
+      ]
+    },
+    {
+      "slotId": "s-plug-ac",
+      "ruangan": "r-kamar-1",
+      "posisi": [
+        5.9,
+        1.2,
+        0.4
+      ],
+      "kapabilitas": [
+        "aktuator_relay",
+        "listrik"
+      ]
+    },
+    {
+      "slotId": "s-relay-teras",
+      "ruangan": "luar",
+      "posisi": [
+        1.6,
+        0.08,
+        2.4
+      ],
+      "kapabilitas": [
+        "aktuator_relay"
+      ]
+    },
+    {
+      "slotId": "s-pir-luar",
+      "ruangan": "luar",
+      "posisi": [
+        2.92,
+        0.08,
+        2.4
+      ],
+      "kapabilitas": [
+        "gerak"
+      ]
+    },
+    {
+      "slotId": "s-jendela-tamu",
+      "ruangan": "r-ruang-tamu",
+      "posisi": [
+        2.2,
+        0.08,
+        1.5
+      ],
+      "kapabilitas": [
+        "kontak"
+      ]
+    }
+  ],
+  "kamera": [],
+  "rab": {
+    "totalBiayaIdr": 21520000,
+    "biayaStandarFlppIdr": 16050000,
+    "biayaUpgradeIdr": 5470000,
+    "jumlahItem": 18,
+    "items": [
+      {
+        "katalogId": "ast-sofa-lounge",
+        "nama": "Sofa Minimalis 2 Dudukan",
+        "kategori": "ruang_tamu",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 2500000,
+        "subtotalIdr": 2500000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-table-coffee",
+        "nama": "Meja Kopi Minimalis",
+        "kategori": "ruang_tamu",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 450000,
+        "subtotalIdr": 450000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-cabinet-tv",
+        "nama": "Rak TV Modern Gantung",
+        "kategori": "ruang_tamu",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 850000,
+        "subtotalIdr": 850000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-tv-modern",
+        "nama": "Smart TV LED 50\"",
+        "kategori": "ruang_tamu",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 4200000,
+        "subtotalIdr": 4200000,
+        "standarFlpp": false
+      },
+      {
+        "katalogId": "ast-plant-pot",
+        "nama": "Tanaman Sudut Tropis",
+        "kategori": "ruang_tamu",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 120000,
+        "subtotalIdr": 120000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-lamp-floor",
+        "nama": "Lampu Sudut Minimalis",
+        "kategori": "ruang_tamu",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 250000,
+        "subtotalIdr": 250000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-bed-double",
+        "nama": "Kasur Queen Springbed (160x200)",
+        "kategori": "kamar",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 3500000,
+        "subtotalIdr": 3500000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-cabinet-bed",
+        "nama": "Nakas Samping Kasur",
+        "kategori": "kamar",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 350000,
+        "subtotalIdr": 350000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-bed-single",
+        "nama": "Kasur Single Anak (100x200)",
+        "kategori": "kamar",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 1800000,
+        "subtotalIdr": 1800000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-desk-work",
+        "nama": "Meja Belajar & Kerja Minimalis",
+        "kategori": "kamar",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 750000,
+        "subtotalIdr": 750000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-chair-work",
+        "nama": "Kursi Kerja Ergonomis",
+        "kategori": "kamar",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 350000,
+        "subtotalIdr": 350000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-kitchen-stove",
+        "nama": "Kompor Gas 2 Tungku SNI",
+        "kategori": "dapur",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 450000,
+        "subtotalIdr": 450000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-kitchen-sink",
+        "nama": "Meja Dapur Beton + Sink Cuci Piring",
+        "kategori": "dapur",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 1200000,
+        "subtotalIdr": 1200000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-kitchen-cabinet",
+        "nama": "Rak Dapur Atas Minimalis",
+        "kategori": "dapur",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 850000,
+        "subtotalIdr": 850000,
+        "standarFlpp": false
+      },
+      {
+        "katalogId": "ast-kitchen-fridge",
+        "nama": "Kulkas Hemat Energi 1 Pintu",
+        "kategori": "dapur",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 1850000,
+        "subtotalIdr": 1850000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-toilet-sit",
+        "nama": "Kloset Duduk SNI Dual Flush",
+        "kategori": "kamar_mandi",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 1250000,
+        "subtotalIdr": 1250000,
+        "standarFlpp": true
+      },
+      {
+        "katalogId": "ast-bathroom-sink",
+        "nama": "Wastafel Gantung Keramik",
+        "kategori": "kamar_mandi",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 420000,
+        "subtotalIdr": 420000,
+        "standarFlpp": false
+      },
+      {
+        "katalogId": "ast-shower-set",
+        "nama": "Shower Set Mandi Dinding SNI",
+        "kategori": "kamar_mandi",
+        "kuantitas": 1,
+        "hargaSatuanIdr": 380000,
+        "subtotalIdr": 380000,
+        "standarFlpp": true
+      }
+    ],
+    "simulasiKprBtn": {
+      "tenorTahun": 10,
+      "sukuBungaTahunanPersen": 6.5,
+      "plafonKreditIdr": 21520000,
+      "angsuranBulananIdr": 244355
+    }
+  },
+  "bebanListrik": {
+    "totalWatt": 185,
+    "totalAmpere": 0.99,
+    "dayaKontrakRekomendasiVa": 900,
+    "statusPuil": "aman",
+    "keterangan": "Beban daya aman untuk kontrak daya subsidi 900 VA (MCB 4A)"
+  },
+  "waktuSinkronisasi": "2026-11-23T10:47:26.056Z",
+  "tataKawasan": {
+    "kawasanId": "kws-BTN-CLS01-A001",
+    "namaCluster": "Griya Harapan",
+    "hierarki": [
+      "rumah",
+      "perumahan",
+      "jalanan",
+      "halaman_luar",
+      "tembok",
+      "pohon"
+    ],
+    "lebarTotalM": 94,
+    "panjangTotalM": 54.2,
+    "zona": [
+      {
+        "id": "zn-BTN-CLS01-A001-rumah",
+        "kategori": "rumah",
+        "nama": "Kavling & Hunian Unit Pribadi",
+        "urutan": 1,
+        "rentangZ": [
+          -2.7,
+          9.3
+        ],
+        "rentangX": [
+          -1,
+          7
+        ],
+        "elevasiY": 0,
+        "materialUtama": "keramik_granit_rumput",
+        "deskripsi": "Kavling rumah tinggal pribadi mencakup bangunan rumah Tipe 36, teras berkanopi, carport eco grass-block, jalur setapak batu tapak, taman resapan biopori, dan halaman servis belakang.",
+        "elemen": [
+          {
+            "id": "elm-carport",
+            "tipe": "saluran_air",
+            "posisi": [
+              4.5,
+              -0.12,
+              -1.35
+            ],
+            "dimensi": [
+              3.8,
+              0.02,
+              2.7
+            ],
+            "material": "grass_block"
+          },
+          {
+            "id": "elm-batu-tapak-1",
+            "tipe": "batu_tapak",
+            "posisi": [
+              1,
+              -0.115,
+              -2.1500000000000004
+            ],
+            "dimensi": [
+              0.5,
+              0.02,
+              0.34
+            ],
+            "material": "batu_alam"
+          },
+          {
+            "id": "elm-batu-tapak-2",
+            "tipe": "batu_tapak",
+            "posisi": [
+              1,
+              -0.115,
+              -1.4500000000000002
+            ],
+            "dimensi": [
+              0.5,
+              0.02,
+              0.34
+            ],
+            "material": "batu_alam"
+          },
+          {
+            "id": "elm-batu-tapak-3",
+            "tipe": "batu_tapak",
+            "posisi": [
+              1,
+              -0.115,
+              -0.7500000000000002
+            ],
+            "dimensi": [
+              0.5,
+              0.02,
+              0.34
+            ],
+            "material": "batu_alam"
+          },
+          {
+            "id": "elm-batu-tapak-4",
+            "tipe": "batu_tapak",
+            "posisi": [
+              1,
+              -0.115,
+              -0.45
+            ],
+            "dimensi": [
+              0.5,
+              0.02,
+              0.34
+            ],
+            "material": "batu_alam"
+          },
+          {
+            "id": "elm-biopori-1",
+            "tipe": "biopori",
+            "posisi": [
+              0.1,
+              -0.138,
+              -1.8000000000000003
+            ],
+            "dimensi": [
+              0.16,
+              0.025,
+              0.16
+            ],
+            "material": "kuningan_pvc"
+          },
+          {
+            "id": "elm-biopori-2",
+            "tipe": "biopori",
+            "posisi": [
+              0.1,
+              -0.138,
+              -0.8000000000000003
+            ],
+            "dimensi": [
+              0.16,
+              0.025,
+              0.16
+            ],
+            "material": "kuningan_pvc"
+          },
+          {
+            "id": "elm-biopori-3",
+            "tipe": "biopori",
+            "posisi": [
+              2.1,
+              -0.138,
+              -1.9000000000000001
+            ],
+            "dimensi": [
+              0.16,
+              0.025,
+              0.16
+            ],
+            "material": "kuningan_pvc"
+          },
+          {
+            "id": "elm-biopori-4",
+            "tipe": "biopori",
+            "posisi": [
+              2.1,
+              -0.138,
+              -0.9000000000000001
+            ],
+            "dimensi": [
+              0.16,
+              0.025,
+              0.16
+            ],
+            "material": "kuningan_pvc"
+          },
+          {
+            "id": "elm-pot-teras-kiri",
+            "tipe": "pot",
+            "posisi": [
+              0.28,
+              -0.12,
+              -0.45
+            ],
+            "dimensi": [
+              0.35,
+              0.6,
+              0.35
+            ],
+            "material": "tanaman_tropis"
+          },
+          {
+            "id": "elm-pot-teras-kanan",
+            "tipe": "pot",
+            "posisi": [
+              1.72,
+              -0.12,
+              -0.45
+            ],
+            "dimensi": [
+              0.35,
+              0.6,
+              0.35
+            ],
+            "material": "tanaman_tropis"
+          },
+          {
+            "id": "elm-gerbang-pejalan",
+            "tipe": "gerbang",
+            "posisi": [
+              1,
+              0.4,
+              -2.7
+            ],
+            "dimensi": [
+              0.9,
+              1.05,
+              0.04
+            ],
+            "material": "conwood_besi"
+          },
+          {
+            "id": "elm-gerbang-carport",
+            "tipe": "gerbang",
+            "posisi": [
+              4.7,
+              0.44,
+              -2.7
+            ],
+            "dimensi": [
+              3,
+              1.12,
+              0.04
+            ],
+            "material": "conwood_besi"
+          }
+        ]
+      },
+      {
+        "id": "zn-BTN-CLS01-A001-perumahan",
+        "kategori": "perumahan",
+        "nama": "Deretan Hunian Klaster Perumahan (4 Sisi Sekitar Unit)",
+        "urutan": 2,
+        "rentangZ": [
+          -2.7,
+          21.5
+        ],
+        "rentangX": [
+          -28,
+          34
+        ],
+        "elevasiY": 0,
+        "materialUtama": "blok_perumahan",
+        "deskripsi": "Deretan masa bangunan unit-unit rumah tetangga dalam satu blok perumahan lengkap dengan atap pelana, dinding plester, kavling samping barat dan timur, serta blok hunian tetangga selatan.",
+        "elemen": [
+          {
+            "id": "elm-tetangga-barat-1",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -6,
+              1.3,
+              3.3
+            ],
+            "dimensi": [
+              6,
+              4,
+              6
+            ],
+            "keterangan": "Unit Rumah Tetangga Barat 1"
+          },
+          {
+            "id": "elm-tetangga-barat-2",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -15,
+              1.3,
+              3.3
+            ],
+            "dimensi": [
+              6,
+              4,
+              6
+            ],
+            "keterangan": "Unit Rumah Tetangga Barat 2"
+          },
+          {
+            "id": "elm-tetangga-barat-3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -24,
+              1.3,
+              3.3
+            ],
+            "dimensi": [
+              6,
+              4,
+              6
+            ],
+            "keterangan": "Unit Rumah Tetangga Barat 3"
+          },
+          {
+            "id": "elm-tetangga-timur-1",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              12,
+              1.3,
+              3.3
+            ],
+            "dimensi": [
+              6,
+              4,
+              6
+            ],
+            "keterangan": "Unit Rumah Tetangga Timur 1"
+          },
+          {
+            "id": "elm-tetangga-timur-2",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              21,
+              1.3,
+              3.3
+            ],
+            "dimensi": [
+              6,
+              4,
+              6
+            ],
+            "keterangan": "Unit Rumah Tetangga Timur 2"
+          },
+          {
+            "id": "elm-tetangga-timur-3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              30,
+              1.3,
+              3.3
+            ],
+            "dimensi": [
+              6,
+              4,
+              6
+            ],
+            "keterangan": "Unit Rumah Tetangga Timur 3"
+          },
+          {
+            "id": "elm-tetangga-selatan-1",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -15,
+              1.3,
+              15.5
+            ],
+            "dimensi": [
+              6,
+              4,
+              6
+            ],
+            "keterangan": "Unit Rumah Tetangga Selatan 1"
+          },
+          {
+            "id": "elm-tetangga-selatan-2",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -6,
+              1.3,
+              15.5
+            ],
+            "dimensi": [
+              6,
+              4,
+              6
+            ],
+            "keterangan": "Unit Rumah Tetangga Selatan 2"
+          },
+          {
+            "id": "elm-tetangga-selatan-3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              3,
+              1.3,
+              15.5
+            ],
+            "dimensi": [
+              6,
+              4,
+              6
+            ],
+            "keterangan": "Unit Rumah Tetangga Selatan 3"
+          },
+          {
+            "id": "elm-tetangga-selatan-4",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              12,
+              1.3,
+              15.5
+            ],
+            "dimensi": [
+              6,
+              4,
+              6
+            ],
+            "keterangan": "Unit Rumah Tetangga Selatan 4"
+          },
+          {
+            "id": "elm-tetangga-selatan-5",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              21,
+              1.3,
+              15.5
+            ],
+            "dimensi": [
+              6,
+              4,
+              6
+            ],
+            "keterangan": "Unit Rumah Tetangga Selatan 5"
+          }
+        ]
+      },
+      {
+        "id": "zn-BTN-CLS01-A001-jalanan",
+        "kategori": "jalanan",
+        "nama": "Jalan Lingkungan Perumahan (Loop Aspal 4 Sisi)",
+        "urutan": 3,
+        "rentangZ": [
+          -8.7,
+          27.5
+        ],
+        "rentangX": [
+          -35,
+          41
+        ],
+        "elevasiY": -0.15,
+        "materialUtama": "aspal_hotmix",
+        "deskripsi": "Jalan lingkungan perumahan dua jalur beraspal hotmix mengitari 4 sisi kawasan dengan marka garis tengah putus-putus, kanstin rabat beton keliling, ramp akses carport, dan drainase grille besi.",
+        "elemen": [
+          {
+            "id": "elm-jalan-utara",
+            "tipe": "saluran_air",
+            "posisi": [
+              3,
+              -0.15,
+              -5.699999999999999
+            ],
+            "dimensi": [
+              86,
+              0.01,
+              6
+            ],
+            "material": "aspal_hotmix"
+          },
+          {
+            "id": "elm-jalan-selatan",
+            "tipe": "saluran_air",
+            "posisi": [
+              3,
+              -0.15,
+              24.5
+            ],
+            "dimensi": [
+              86,
+              0.01,
+              6
+            ],
+            "material": "aspal_hotmix"
+          },
+          {
+            "id": "elm-jalan-barat",
+            "tipe": "saluran_air",
+            "posisi": [
+              -32,
+              -0.15,
+              9.4
+            ],
+            "dimensi": [
+              6,
+              0.01,
+              46.2
+            ],
+            "material": "aspal_hotmix"
+          },
+          {
+            "id": "elm-jalan-timur",
+            "tipe": "saluran_air",
+            "posisi": [
+              38,
+              -0.15,
+              9.4
+            ],
+            "dimensi": [
+              6,
+              0.01,
+              46.2
+            ],
+            "material": "aspal_hotmix"
+          },
+          {
+            "id": "elm-marka-utara",
+            "tipe": "saluran_air",
+            "posisi": [
+              3,
+              -0.148,
+              -5.699999999999999
+            ],
+            "dimensi": [
+              86,
+              0.002,
+              0.15
+            ],
+            "material": "cat_marka_putih"
+          },
+          {
+            "id": "elm-marka-selatan",
+            "tipe": "saluran_air",
+            "posisi": [
+              3,
+              -0.148,
+              24.5
+            ],
+            "dimensi": [
+              86,
+              0.002,
+              0.15
+            ],
+            "material": "cat_marka_putih"
+          },
+          {
+            "id": "elm-marka-barat",
+            "tipe": "saluran_air",
+            "posisi": [
+              -32,
+              -0.148,
+              9.4
+            ],
+            "dimensi": [
+              0.15,
+              0.002,
+              46.2
+            ],
+            "material": "cat_marka_putih"
+          },
+          {
+            "id": "elm-marka-timur",
+            "tipe": "saluran_air",
+            "posisi": [
+              38,
+              -0.148,
+              9.4
+            ],
+            "dimensi": [
+              0.15,
+              0.002,
+              46.2
+            ],
+            "material": "cat_marka_putih"
+          },
+          {
+            "id": "elm-kanstin-utara",
+            "tipe": "saluran_air",
+            "posisi": [
+              3,
+              -0.08,
+              -8.649999999999999
+            ],
+            "dimensi": [
+              86,
+              0.14,
+              0.12
+            ],
+            "material": "beton_kanstin"
+          },
+          {
+            "id": "elm-kanstin-selatan",
+            "tipe": "saluran_air",
+            "posisi": [
+              3,
+              -0.08,
+              27.45
+            ],
+            "dimensi": [
+              86,
+              0.14,
+              0.12
+            ],
+            "material": "beton_kanstin"
+          },
+          {
+            "id": "elm-kanstin-barat",
+            "tipe": "saluran_air",
+            "posisi": [
+              -34.95,
+              -0.08,
+              9.4
+            ],
+            "dimensi": [
+              0.12,
+              0.14,
+              46.2
+            ],
+            "material": "beton_kanstin"
+          },
+          {
+            "id": "elm-kanstin-timur",
+            "tipe": "saluran_air",
+            "posisi": [
+              40.95,
+              -0.08,
+              9.4
+            ],
+            "dimensi": [
+              0.12,
+              0.14,
+              46.2
+            ],
+            "material": "beton_kanstin"
+          },
+          {
+            "id": "elm-grille-drainase-1",
+            "tipe": "saluran_air",
+            "posisi": [
+              2.2,
+              -0.145,
+              -3.02
+            ],
+            "dimensi": [
+              0.6,
+              0.02,
+              0.3
+            ],
+            "material": "besi_cor"
+          },
+          {
+            "id": "elm-grille-drainase-2",
+            "tipe": "saluran_air",
+            "posisi": [
+              7.8,
+              -0.145,
+              -3.02
+            ],
+            "dimensi": [
+              0.6,
+              0.02,
+              0.3
+            ],
+            "material": "besi_cor"
+          },
+          {
+            "id": "elm-grille-drainase-selatan",
+            "tipe": "saluran_air",
+            "posisi": [
+              3,
+              -0.145,
+              21.82
+            ],
+            "dimensi": [
+              0.6,
+              0.02,
+              0.3
+            ],
+            "material": "besi_cor"
+          },
+          {
+            "id": "elm-grille-drainase-barat",
+            "tipe": "saluran_air",
+            "posisi": [
+              -28.68,
+              -0.145,
+              3.3
+            ],
+            "dimensi": [
+              0.3,
+              0.02,
+              0.6
+            ],
+            "material": "besi_cor"
+          },
+          {
+            "id": "elm-grille-drainase-timur",
+            "tipe": "saluran_air",
+            "posisi": [
+              34.68,
+              -0.145,
+              3.3
+            ],
+            "dimensi": [
+              0.3,
+              0.02,
+              0.6
+            ],
+            "material": "besi_cor"
+          }
+        ]
+      },
+      {
+        "id": "zn-BTN-CLS01-A001-halaman-luar",
+        "kategori": "halaman_luar",
+        "nama": "Halaman Luar & Jalur Hijau Sempadan Jalan (4 Sisi)",
+        "urutan": 4,
+        "rentangZ": [
+          -13.7,
+          32.5
+        ],
+        "rentangX": [
+          -40,
+          46
+        ],
+        "elevasiY": -0.1,
+        "materialUtama": "rumput_trotoar_paving",
+        "deskripsi": "Zona halaman luar di seberang jalan mengitari 4 sisi mencakup trotoar pedestrian paving, jalur hijau bioswale resapan air kawasan, semak perdu bunga hias, dan tiang lampu penerangan jalan umum (PJU) solar LED.",
+        "elemen": [
+          {
+            "id": "elm-pju-utara-1",
+            "tipe": "tiang_pju",
+            "posisi": [
+              1.5,
+              0,
+              -9.799999999999999
+            ],
+            "dimensi": [
+              0.18,
+              4.2,
+              1.4
+            ],
+            "material": "baja_galvanis_led",
+            "keterangan": "PJU Sisi Utara Tengah"
+          },
+          {
+            "id": "elm-pju-utara-2",
+            "tipe": "tiang_pju",
+            "posisi": [
+              18,
+              0,
+              -9.799999999999999
+            ],
+            "dimensi": [
+              0.18,
+              4.2,
+              1.4
+            ],
+            "material": "baja_galvanis_led",
+            "keterangan": "PJU Sisi Utara Timur"
+          },
+          {
+            "id": "elm-pju-utara-3",
+            "tipe": "tiang_pju",
+            "posisi": [
+              -15,
+              0,
+              -9.799999999999999
+            ],
+            "dimensi": [
+              0.18,
+              4.2,
+              1.4
+            ],
+            "material": "baja_galvanis_led",
+            "keterangan": "PJU Sisi Utara Barat"
+          },
+          {
+            "id": "elm-pju-selatan-1",
+            "tipe": "tiang_pju",
+            "posisi": [
+              1.5,
+              0,
+              28.6
+            ],
+            "dimensi": [
+              0.18,
+              4.2,
+              1.4
+            ],
+            "material": "baja_galvanis_led",
+            "keterangan": "PJU Sisi Selatan Tengah"
+          },
+          {
+            "id": "elm-pju-selatan-2",
+            "tipe": "tiang_pju",
+            "posisi": [
+              18,
+              0,
+              28.6
+            ],
+            "dimensi": [
+              0.18,
+              4.2,
+              1.4
+            ],
+            "material": "baja_galvanis_led",
+            "keterangan": "PJU Sisi Selatan Timur"
+          },
+          {
+            "id": "elm-pju-selatan-3",
+            "tipe": "tiang_pju",
+            "posisi": [
+              -15,
+              0,
+              28.6
+            ],
+            "dimensi": [
+              0.18,
+              4.2,
+              1.4
+            ],
+            "material": "baja_galvanis_led",
+            "keterangan": "PJU Sisi Selatan Barat"
+          },
+          {
+            "id": "elm-pju-barat-1",
+            "tipe": "tiang_pju",
+            "posisi": [
+              -36.1,
+              0,
+              2
+            ],
+            "dimensi": [
+              0.18,
+              4.2,
+              1.4
+            ],
+            "material": "baja_galvanis_led",
+            "keterangan": "PJU Sisi Barat Utara"
+          },
+          {
+            "id": "elm-pju-barat-2",
+            "tipe": "tiang_pju",
+            "posisi": [
+              -36.1,
+              0,
+              18
+            ],
+            "dimensi": [
+              0.18,
+              4.2,
+              1.4
+            ],
+            "material": "baja_galvanis_led",
+            "keterangan": "PJU Sisi Barat Selatan"
+          },
+          {
+            "id": "elm-pju-timur-1",
+            "tipe": "tiang_pju",
+            "posisi": [
+              42.1,
+              0,
+              2
+            ],
+            "dimensi": [
+              0.18,
+              4.2,
+              1.4
+            ],
+            "material": "baja_galvanis_led",
+            "keterangan": "PJU Sisi Timur Utara"
+          },
+          {
+            "id": "elm-pju-timur-2",
+            "tipe": "tiang_pju",
+            "posisi": [
+              42.1,
+              0,
+              18
+            ],
+            "dimensi": [
+              0.18,
+              4.2,
+              1.4
+            ],
+            "material": "baja_galvanis_led",
+            "keterangan": "PJU Sisi Timur Selatan"
+          },
+          {
+            "id": "elm-semak-utara-1",
+            "tipe": "semak",
+            "posisi": [
+              -5,
+              -0.04,
+              -11.5
+            ],
+            "dimensi": [
+              2.4,
+              0.35,
+              0.5
+            ],
+            "material": "perdu_tropis"
+          },
+          {
+            "id": "elm-semak-utara-2",
+            "tipe": "semak",
+            "posisi": [
+              8,
+              -0.04,
+              -11.5
+            ],
+            "dimensi": [
+              2.4,
+              0.35,
+              0.5
+            ],
+            "material": "perdu_tropis"
+          },
+          {
+            "id": "elm-semak-utara-3",
+            "tipe": "semak",
+            "posisi": [
+              22,
+              -0.04,
+              -11.5
+            ],
+            "dimensi": [
+              2.4,
+              0.35,
+              0.5
+            ],
+            "material": "perdu_tropis"
+          },
+          {
+            "id": "elm-semak-selatan-1",
+            "tipe": "semak",
+            "posisi": [
+              -5,
+              -0.04,
+              30.3
+            ],
+            "dimensi": [
+              2.4,
+              0.35,
+              0.5
+            ],
+            "material": "perdu_tropis"
+          },
+          {
+            "id": "elm-semak-selatan-2",
+            "tipe": "semak",
+            "posisi": [
+              8,
+              -0.04,
+              30.3
+            ],
+            "dimensi": [
+              2.4,
+              0.35,
+              0.5
+            ],
+            "material": "perdu_tropis"
+          },
+          {
+            "id": "elm-semak-selatan-3",
+            "tipe": "semak",
+            "posisi": [
+              22,
+              -0.04,
+              30.3
+            ],
+            "dimensi": [
+              2.4,
+              0.35,
+              0.5
+            ],
+            "material": "perdu_tropis"
+          },
+          {
+            "id": "elm-semak-barat-1",
+            "tipe": "semak",
+            "posisi": [
+              -37.8,
+              -0.04,
+              5
+            ],
+            "dimensi": [
+              0.5,
+              0.35,
+              2.4
+            ],
+            "material": "perdu_tropis"
+          },
+          {
+            "id": "elm-semak-barat-2",
+            "tipe": "semak",
+            "posisi": [
+              -37.8,
+              -0.04,
+              15
+            ],
+            "dimensi": [
+              0.5,
+              0.35,
+              2.4
+            ],
+            "material": "perdu_tropis"
+          },
+          {
+            "id": "elm-semak-timur-1",
+            "tipe": "semak",
+            "posisi": [
+              43.8,
+              -0.04,
+              5
+            ],
+            "dimensi": [
+              0.5,
+              0.35,
+              2.4
+            ],
+            "material": "perdu_tropis"
+          },
+          {
+            "id": "elm-semak-timur-2",
+            "tipe": "semak",
+            "posisi": [
+              43.8,
+              -0.04,
+              15
+            ],
+            "dimensi": [
+              0.5,
+              0.35,
+              2.4
+            ],
+            "material": "perdu_tropis"
+          }
+        ]
+      },
+      {
+        "id": "zn-BTN-CLS01-A001-tembok",
+        "kategori": "tembok",
+        "nama": "Tembok Perimeter Pembatas Kawasan (Keliling 4 Sisi)",
+        "urutan": 5,
+        "rentangZ": [
+          -14,
+          32.8
+        ],
+        "rentangX": [
+          -40.3,
+          46.3
+        ],
+        "elevasiY": 0,
+        "materialUtama": "bata_plester_andesit_beton",
+        "deskripsi": "Tembok perimeter batas luar kawasan perumahan mengelilingi penuh 4 sisi (Utara, Selatan, Barat, Timur) dengan konstruksi bata plester ekspos, plinth bawah batu alam andesit, kolom pilar pengaku berprofil setiap 4 meter, pilar sudut, dan topi beton penepis air hujan.",
+        "elemen": [
+          {
+            "id": "elm-tembok-utara",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              3,
+              1.3,
+              -13.7
+            ],
+            "dimensi": [
+              86,
+              2.6,
+              0.24
+            ],
+            "material": "bata_plester_ivory"
+          },
+          {
+            "id": "elm-tembok-selatan",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              3,
+              1.3,
+              32.5
+            ],
+            "dimensi": [
+              86,
+              2.6,
+              0.24
+            ],
+            "material": "bata_plester_ivory"
+          },
+          {
+            "id": "elm-tembok-barat",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.3,
+              9.4
+            ],
+            "dimensi": [
+              0.24,
+              2.6,
+              46.2
+            ],
+            "material": "bata_plester_ivory"
+          },
+          {
+            "id": "elm-tembok-timur",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.3,
+              9.4
+            ],
+            "dimensi": [
+              0.24,
+              2.6,
+              46.2
+            ],
+            "material": "bata_plester_ivory"
+          },
+          {
+            "id": "elm-plinth-utara",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              3,
+              0.3,
+              -13.7
+            ],
+            "dimensi": [
+              86,
+              0.6,
+              0.28
+            ],
+            "material": "batu_alam_andesit"
+          },
+          {
+            "id": "elm-plinth-selatan",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              3,
+              0.3,
+              32.5
+            ],
+            "dimensi": [
+              86,
+              0.6,
+              0.28
+            ],
+            "material": "batu_alam_andesit"
+          },
+          {
+            "id": "elm-plinth-barat",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              0.3,
+              9.4
+            ],
+            "dimensi": [
+              0.28,
+              0.6,
+              46.2
+            ],
+            "material": "batu_alam_andesit"
+          },
+          {
+            "id": "elm-plinth-timur",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              0.3,
+              9.4
+            ],
+            "dimensi": [
+              0.28,
+              0.6,
+              46.2
+            ],
+            "material": "batu_alam_andesit"
+          },
+          {
+            "id": "elm-coping-utara",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              3,
+              2.64,
+              -13.7
+            ],
+            "dimensi": [
+              86.4,
+              0.09,
+              0.34
+            ],
+            "material": "topi_beton_charcoal"
+          },
+          {
+            "id": "elm-coping-selatan",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              3,
+              2.64,
+              32.5
+            ],
+            "dimensi": [
+              86.4,
+              0.09,
+              0.34
+            ],
+            "material": "topi_beton_charcoal"
+          },
+          {
+            "id": "elm-coping-barat",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              2.64,
+              9.4
+            ],
+            "dimensi": [
+              0.34,
+              0.09,
+              46.6
+            ],
+            "material": "topi_beton_charcoal"
+          },
+          {
+            "id": "elm-coping-timur",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              2.64,
+              9.4
+            ],
+            "dimensi": [
+              0.34,
+              0.09,
+              46.6
+            ],
+            "material": "topi_beton_charcoal"
+          },
+          {
+            "id": "elm-pilar-utara--38",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -38,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=-38"
+          },
+          {
+            "id": "elm-pilar-utara--34",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -34,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=-34"
+          },
+          {
+            "id": "elm-pilar-utara--30",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -30,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=-30"
+          },
+          {
+            "id": "elm-pilar-utara--26",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -26,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=-26"
+          },
+          {
+            "id": "elm-pilar-utara--22",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -22,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=-22"
+          },
+          {
+            "id": "elm-pilar-utara--18",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -18,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=-18"
+          },
+          {
+            "id": "elm-pilar-utara--14",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -14,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=-14"
+          },
+          {
+            "id": "elm-pilar-utara--10",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -10,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=-10"
+          },
+          {
+            "id": "elm-pilar-utara--6",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -6,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=-6"
+          },
+          {
+            "id": "elm-pilar-utara--2",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -2,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=-2"
+          },
+          {
+            "id": "elm-pilar-utara-2",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              2,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=2"
+          },
+          {
+            "id": "elm-pilar-utara-6",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              6,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=6"
+          },
+          {
+            "id": "elm-pilar-utara-10",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              10,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=10"
+          },
+          {
+            "id": "elm-pilar-utara-14",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              14,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=14"
+          },
+          {
+            "id": "elm-pilar-utara-18",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              18,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=18"
+          },
+          {
+            "id": "elm-pilar-utara-22",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              22,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=22"
+          },
+          {
+            "id": "elm-pilar-utara-26",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              26,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=26"
+          },
+          {
+            "id": "elm-pilar-utara-30",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              30,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=30"
+          },
+          {
+            "id": "elm-pilar-utara-34",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              34,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=34"
+          },
+          {
+            "id": "elm-pilar-utara-38",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              38,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=38"
+          },
+          {
+            "id": "elm-pilar-utara-42",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              42,
+              1.4,
+              -13.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Utara X=42"
+          },
+          {
+            "id": "elm-pilar-selatan--38",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -38,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=-38"
+          },
+          {
+            "id": "elm-pilar-selatan--34",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -34,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=-34"
+          },
+          {
+            "id": "elm-pilar-selatan--30",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -30,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=-30"
+          },
+          {
+            "id": "elm-pilar-selatan--26",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -26,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=-26"
+          },
+          {
+            "id": "elm-pilar-selatan--22",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -22,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=-22"
+          },
+          {
+            "id": "elm-pilar-selatan--18",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -18,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=-18"
+          },
+          {
+            "id": "elm-pilar-selatan--14",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -14,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=-14"
+          },
+          {
+            "id": "elm-pilar-selatan--10",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -10,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=-10"
+          },
+          {
+            "id": "elm-pilar-selatan--6",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -6,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=-6"
+          },
+          {
+            "id": "elm-pilar-selatan--2",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -2,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=-2"
+          },
+          {
+            "id": "elm-pilar-selatan-2",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              2,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=2"
+          },
+          {
+            "id": "elm-pilar-selatan-6",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              6,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=6"
+          },
+          {
+            "id": "elm-pilar-selatan-10",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              10,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=10"
+          },
+          {
+            "id": "elm-pilar-selatan-14",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              14,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=14"
+          },
+          {
+            "id": "elm-pilar-selatan-18",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              18,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=18"
+          },
+          {
+            "id": "elm-pilar-selatan-22",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              22,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=22"
+          },
+          {
+            "id": "elm-pilar-selatan-26",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              26,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=26"
+          },
+          {
+            "id": "elm-pilar-selatan-30",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              30,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=30"
+          },
+          {
+            "id": "elm-pilar-selatan-34",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              34,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=34"
+          },
+          {
+            "id": "elm-pilar-selatan-38",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              38,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=38"
+          },
+          {
+            "id": "elm-pilar-selatan-42",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              42,
+              1.4,
+              32.5
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Selatan X=42"
+          },
+          {
+            "id": "elm-pilar-barat--9.7",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.4,
+              -9.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Barat Z=-9.7"
+          },
+          {
+            "id": "elm-pilar-barat--5.699999999999999",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.4,
+              -5.699999999999999
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Barat Z=-5.699999999999999"
+          },
+          {
+            "id": "elm-pilar-barat--1.6999999999999993",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.4,
+              -1.6999999999999993
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Barat Z=-1.6999999999999993"
+          },
+          {
+            "id": "elm-pilar-barat-2.3000000000000007",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.4,
+              2.3000000000000007
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Barat Z=2.3000000000000007"
+          },
+          {
+            "id": "elm-pilar-barat-6.300000000000001",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.4,
+              6.300000000000001
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Barat Z=6.300000000000001"
+          },
+          {
+            "id": "elm-pilar-barat-10.3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.4,
+              10.3
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Barat Z=10.3"
+          },
+          {
+            "id": "elm-pilar-barat-14.3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.4,
+              14.3
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Barat Z=14.3"
+          },
+          {
+            "id": "elm-pilar-barat-18.3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.4,
+              18.3
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Barat Z=18.3"
+          },
+          {
+            "id": "elm-pilar-barat-22.3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.4,
+              22.3
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Barat Z=22.3"
+          },
+          {
+            "id": "elm-pilar-barat-26.3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.4,
+              26.3
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Barat Z=26.3"
+          },
+          {
+            "id": "elm-pilar-timur--9.7",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.4,
+              -9.7
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Timur Z=-9.7"
+          },
+          {
+            "id": "elm-pilar-timur--5.699999999999999",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.4,
+              -5.699999999999999
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Timur Z=-5.699999999999999"
+          },
+          {
+            "id": "elm-pilar-timur--1.6999999999999993",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.4,
+              -1.6999999999999993
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Timur Z=-1.6999999999999993"
+          },
+          {
+            "id": "elm-pilar-timur-2.3000000000000007",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.4,
+              2.3000000000000007
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Timur Z=2.3000000000000007"
+          },
+          {
+            "id": "elm-pilar-timur-6.300000000000001",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.4,
+              6.300000000000001
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Timur Z=6.300000000000001"
+          },
+          {
+            "id": "elm-pilar-timur-10.3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.4,
+              10.3
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Timur Z=10.3"
+          },
+          {
+            "id": "elm-pilar-timur-14.3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.4,
+              14.3
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Timur Z=14.3"
+          },
+          {
+            "id": "elm-pilar-timur-18.3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.4,
+              18.3
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Timur Z=18.3"
+          },
+          {
+            "id": "elm-pilar-timur-22.3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.4,
+              22.3
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Timur Z=22.3"
+          },
+          {
+            "id": "elm-pilar-timur-26.3",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.4,
+              26.3
+            ],
+            "dimensi": [
+              0.38,
+              2.8,
+              0.38
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Perimeter Timur Z=26.3"
+          },
+          {
+            "id": "elm-pilar-sudut--40--13.7",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.45,
+              -13.7
+            ],
+            "dimensi": [
+              0.46,
+              2.9,
+              0.46
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Sudut Barat-Utara"
+          },
+          {
+            "id": "elm-pilar-sudut-46--13.7",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.45,
+              -13.7
+            ],
+            "dimensi": [
+              0.46,
+              2.9,
+              0.46
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Sudut Timur-Utara"
+          },
+          {
+            "id": "elm-pilar-sudut--40-32.5",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              -40,
+              1.45,
+              32.5
+            ],
+            "dimensi": [
+              0.46,
+              2.9,
+              0.46
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Sudut Barat-Selatan"
+          },
+          {
+            "id": "elm-pilar-sudut-46-32.5",
+            "tipe": "pilar_tembok",
+            "posisi": [
+              46,
+              1.45,
+              32.5
+            ],
+            "dimensi": [
+              0.46,
+              2.9,
+              0.46
+            ],
+            "material": "beton_bertulang_profil",
+            "keterangan": "Pilar Pengaku Sudut Timur-Selatan"
+          }
+        ]
+      },
+      {
+        "id": "zn-BTN-CLS01-A001-pohon",
+        "kategori": "pohon",
+        "nama": "Sabuk Hijau Pohon Peneduh Tropis (Keliling 4 Sisi)",
+        "urutan": 6,
+        "rentangZ": [
+          -20.2,
+          39
+        ],
+        "rentangX": [
+          -46.5,
+          52.5
+        ],
+        "elevasiY": -0.14,
+        "materialUtama": "tanah_rumput_pepohonan",
+        "deskripsi": "Barisan pepohonan tropis rindang peneduh (Trembesi / Ketapang Kencana / Tabebuya) yang ditanam berjajar rapat di sekeliling luar tembok pembatas di ke-4 sisi kawasan sebagai penahan angin, peredam kebisingan, dan kanopi peneduh lingkungan.",
+        "elemen": [
+          {
+            "id": "elm-pohon-utara--37",
+            "tipe": "pohon",
+            "posisi": [
+              -37,
+              0,
+              -16.2
+            ],
+            "dimensi": [
+              4.2,
+              5.8999999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=-37"
+          },
+          {
+            "id": "elm-pohon-utara--32.5",
+            "tipe": "pohon",
+            "posisi": [
+              -32.5,
+              0,
+              -15.75
+            ],
+            "dimensi": [
+              4.2,
+              5.75,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=-32.5"
+          },
+          {
+            "id": "elm-pohon-utara--28",
+            "tipe": "pohon",
+            "posisi": [
+              -28,
+              0,
+              -16.2
+            ],
+            "dimensi": [
+              4.2,
+              5.6,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=-28"
+          },
+          {
+            "id": "elm-pohon-utara--23.5",
+            "tipe": "pohon",
+            "posisi": [
+              -23.5,
+              0,
+              -15.75
+            ],
+            "dimensi": [
+              4.2,
+              6.6499999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=-23.5"
+          },
+          {
+            "id": "elm-pohon-utara--19",
+            "tipe": "pohon",
+            "posisi": [
+              -19,
+              0,
+              -16.2
+            ],
+            "dimensi": [
+              4.2,
+              6.5,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=-19"
+          },
+          {
+            "id": "elm-pohon-utara--14.5",
+            "tipe": "pohon",
+            "posisi": [
+              -14.5,
+              0,
+              -15.75
+            ],
+            "dimensi": [
+              4.2,
+              6.35,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=-14.5"
+          },
+          {
+            "id": "elm-pohon-utara--10",
+            "tipe": "pohon",
+            "posisi": [
+              -10,
+              0,
+              -16.2
+            ],
+            "dimensi": [
+              4.2,
+              6.199999999999999,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=-10"
+          },
+          {
+            "id": "elm-pohon-utara--5.5",
+            "tipe": "pohon",
+            "posisi": [
+              -5.5,
+              0,
+              -15.75
+            ],
+            "dimensi": [
+              4.2,
+              6.05,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=-5.5"
+          },
+          {
+            "id": "elm-pohon-utara--1",
+            "tipe": "pohon",
+            "posisi": [
+              -1,
+              0,
+              -16.2
+            ],
+            "dimensi": [
+              4.2,
+              5.8999999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=-1"
+          },
+          {
+            "id": "elm-pohon-utara-3.5",
+            "tipe": "pohon",
+            "posisi": [
+              3.5,
+              0,
+              -16.349999999999998
+            ],
+            "dimensi": [
+              4.2,
+              6.6499999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=3.5"
+          },
+          {
+            "id": "elm-pohon-utara-8",
+            "tipe": "pohon",
+            "posisi": [
+              8,
+              0,
+              -15.899999999999999
+            ],
+            "dimensi": [
+              4.2,
+              5.6,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=8"
+          },
+          {
+            "id": "elm-pohon-utara-12.5",
+            "tipe": "pohon",
+            "posisi": [
+              12.5,
+              0,
+              -16.349999999999998
+            ],
+            "dimensi": [
+              4.2,
+              5.75,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=12.5"
+          },
+          {
+            "id": "elm-pohon-utara-17",
+            "tipe": "pohon",
+            "posisi": [
+              17,
+              0,
+              -15.899999999999999
+            ],
+            "dimensi": [
+              4.2,
+              5.8999999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=17"
+          },
+          {
+            "id": "elm-pohon-utara-21.5",
+            "tipe": "pohon",
+            "posisi": [
+              21.5,
+              0,
+              -16.349999999999998
+            ],
+            "dimensi": [
+              4.2,
+              6.05,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=21.5"
+          },
+          {
+            "id": "elm-pohon-utara-26",
+            "tipe": "pohon",
+            "posisi": [
+              26,
+              0,
+              -15.899999999999999
+            ],
+            "dimensi": [
+              4.2,
+              6.199999999999999,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=26"
+          },
+          {
+            "id": "elm-pohon-utara-30.5",
+            "tipe": "pohon",
+            "posisi": [
+              30.5,
+              0,
+              -16.349999999999998
+            ],
+            "dimensi": [
+              4.2,
+              6.35,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=30.5"
+          },
+          {
+            "id": "elm-pohon-utara-35",
+            "tipe": "pohon",
+            "posisi": [
+              35,
+              0,
+              -15.899999999999999
+            ],
+            "dimensi": [
+              4.2,
+              6.5,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=35"
+          },
+          {
+            "id": "elm-pohon-utara-39.5",
+            "tipe": "pohon",
+            "posisi": [
+              39.5,
+              0,
+              -16.349999999999998
+            ],
+            "dimensi": [
+              4.2,
+              6.6499999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Utara X=39.5"
+          },
+          {
+            "id": "elm-pohon-selatan--37",
+            "tipe": "pohon",
+            "posisi": [
+              -37,
+              0,
+              35
+            ],
+            "dimensi": [
+              4.2,
+              5.8999999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=-37"
+          },
+          {
+            "id": "elm-pohon-selatan--32.5",
+            "tipe": "pohon",
+            "posisi": [
+              -32.5,
+              0,
+              35.45
+            ],
+            "dimensi": [
+              4.2,
+              5.75,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=-32.5"
+          },
+          {
+            "id": "elm-pohon-selatan--28",
+            "tipe": "pohon",
+            "posisi": [
+              -28,
+              0,
+              35
+            ],
+            "dimensi": [
+              4.2,
+              5.6,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=-28"
+          },
+          {
+            "id": "elm-pohon-selatan--23.5",
+            "tipe": "pohon",
+            "posisi": [
+              -23.5,
+              0,
+              35.45
+            ],
+            "dimensi": [
+              4.2,
+              6.6499999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=-23.5"
+          },
+          {
+            "id": "elm-pohon-selatan--19",
+            "tipe": "pohon",
+            "posisi": [
+              -19,
+              0,
+              35
+            ],
+            "dimensi": [
+              4.2,
+              6.5,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=-19"
+          },
+          {
+            "id": "elm-pohon-selatan--14.5",
+            "tipe": "pohon",
+            "posisi": [
+              -14.5,
+              0,
+              35.45
+            ],
+            "dimensi": [
+              4.2,
+              6.35,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=-14.5"
+          },
+          {
+            "id": "elm-pohon-selatan--10",
+            "tipe": "pohon",
+            "posisi": [
+              -10,
+              0,
+              35
+            ],
+            "dimensi": [
+              4.2,
+              6.199999999999999,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=-10"
+          },
+          {
+            "id": "elm-pohon-selatan--5.5",
+            "tipe": "pohon",
+            "posisi": [
+              -5.5,
+              0,
+              35.45
+            ],
+            "dimensi": [
+              4.2,
+              6.05,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=-5.5"
+          },
+          {
+            "id": "elm-pohon-selatan--1",
+            "tipe": "pohon",
+            "posisi": [
+              -1,
+              0,
+              35
+            ],
+            "dimensi": [
+              4.2,
+              5.8999999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=-1"
+          },
+          {
+            "id": "elm-pohon-selatan-3.5",
+            "tipe": "pohon",
+            "posisi": [
+              3.5,
+              0,
+              34.85
+            ],
+            "dimensi": [
+              4.2,
+              6.6499999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=3.5"
+          },
+          {
+            "id": "elm-pohon-selatan-8",
+            "tipe": "pohon",
+            "posisi": [
+              8,
+              0,
+              35.3
+            ],
+            "dimensi": [
+              4.2,
+              5.6,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=8"
+          },
+          {
+            "id": "elm-pohon-selatan-12.5",
+            "tipe": "pohon",
+            "posisi": [
+              12.5,
+              0,
+              34.85
+            ],
+            "dimensi": [
+              4.2,
+              5.75,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=12.5"
+          },
+          {
+            "id": "elm-pohon-selatan-17",
+            "tipe": "pohon",
+            "posisi": [
+              17,
+              0,
+              35.3
+            ],
+            "dimensi": [
+              4.2,
+              5.8999999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=17"
+          },
+          {
+            "id": "elm-pohon-selatan-21.5",
+            "tipe": "pohon",
+            "posisi": [
+              21.5,
+              0,
+              34.85
+            ],
+            "dimensi": [
+              4.2,
+              6.05,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=21.5"
+          },
+          {
+            "id": "elm-pohon-selatan-26",
+            "tipe": "pohon",
+            "posisi": [
+              26,
+              0,
+              35.3
+            ],
+            "dimensi": [
+              4.2,
+              6.199999999999999,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=26"
+          },
+          {
+            "id": "elm-pohon-selatan-30.5",
+            "tipe": "pohon",
+            "posisi": [
+              30.5,
+              0,
+              34.85
+            ],
+            "dimensi": [
+              4.2,
+              6.35,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=30.5"
+          },
+          {
+            "id": "elm-pohon-selatan-35",
+            "tipe": "pohon",
+            "posisi": [
+              35,
+              0,
+              35.3
+            ],
+            "dimensi": [
+              4.2,
+              6.5,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=35"
+          },
+          {
+            "id": "elm-pohon-selatan-39.5",
+            "tipe": "pohon",
+            "posisi": [
+              39.5,
+              0,
+              34.85
+            ],
+            "dimensi": [
+              4.2,
+              6.6499999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Selatan X=39.5"
+          },
+          {
+            "id": "elm-pohon-barat--9.7",
+            "tipe": "pohon",
+            "posisi": [
+              -42.59,
+              0,
+              -9.7
+            ],
+            "dimensi": [
+              4.2,
+              6.109999999999999,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Barat Z=-9.7"
+          },
+          {
+            "id": "elm-pohon-barat--5.199999999999999",
+            "tipe": "pohon",
+            "posisi": [
+              -42.14,
+              0,
+              -5.199999999999999
+            ],
+            "dimensi": [
+              4.2,
+              5.959999999999999,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Barat Z=-5.199999999999999"
+          },
+          {
+            "id": "elm-pohon-barat--0.6999999999999993",
+            "tipe": "pohon",
+            "posisi": [
+              -42.59,
+              0,
+              -0.6999999999999993
+            ],
+            "dimensi": [
+              4.2,
+              5.81,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Barat Z=-0.6999999999999993"
+          },
+          {
+            "id": "elm-pohon-barat-3.8000000000000007",
+            "tipe": "pohon",
+            "posisi": [
+              -42.56,
+              0,
+              3.8000000000000007
+            ],
+            "dimensi": [
+              4.2,
+              6.74,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Barat Z=3.8000000000000007"
+          },
+          {
+            "id": "elm-pohon-barat-8.3",
+            "tipe": "pohon",
+            "posisi": [
+              -42.11,
+              0,
+              8.3
+            ],
+            "dimensi": [
+              4.2,
+              5.6899999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Barat Z=8.3"
+          },
+          {
+            "id": "elm-pohon-barat-12.8",
+            "tipe": "pohon",
+            "posisi": [
+              -42.56,
+              0,
+              12.8
+            ],
+            "dimensi": [
+              4.2,
+              5.84,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Barat Z=12.8"
+          },
+          {
+            "id": "elm-pohon-barat-17.3",
+            "tipe": "pohon",
+            "posisi": [
+              -42.11,
+              0,
+              17.3
+            ],
+            "dimensi": [
+              4.2,
+              5.99,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Barat Z=17.3"
+          },
+          {
+            "id": "elm-pohon-barat-21.8",
+            "tipe": "pohon",
+            "posisi": [
+              -42.56,
+              0,
+              21.8
+            ],
+            "dimensi": [
+              4.2,
+              6.14,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Barat Z=21.8"
+          },
+          {
+            "id": "elm-pohon-barat-26.3",
+            "tipe": "pohon",
+            "posisi": [
+              -42.11,
+              0,
+              26.3
+            ],
+            "dimensi": [
+              4.2,
+              6.29,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Barat Z=26.3"
+          },
+          {
+            "id": "elm-pohon-timur--9.7",
+            "tipe": "pohon",
+            "posisi": [
+              48.41,
+              0,
+              -9.7
+            ],
+            "dimensi": [
+              4.2,
+              6.109999999999999,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Timur Z=-9.7"
+          },
+          {
+            "id": "elm-pohon-timur--5.199999999999999",
+            "tipe": "pohon",
+            "posisi": [
+              48.86,
+              0,
+              -5.199999999999999
+            ],
+            "dimensi": [
+              4.2,
+              5.959999999999999,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Timur Z=-5.199999999999999"
+          },
+          {
+            "id": "elm-pohon-timur--0.6999999999999993",
+            "tipe": "pohon",
+            "posisi": [
+              48.41,
+              0,
+              -0.6999999999999993
+            ],
+            "dimensi": [
+              4.2,
+              5.81,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Timur Z=-0.6999999999999993"
+          },
+          {
+            "id": "elm-pohon-timur-3.8000000000000007",
+            "tipe": "pohon",
+            "posisi": [
+              48.44,
+              0,
+              3.8000000000000007
+            ],
+            "dimensi": [
+              4.2,
+              6.74,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Timur Z=3.8000000000000007"
+          },
+          {
+            "id": "elm-pohon-timur-8.3",
+            "tipe": "pohon",
+            "posisi": [
+              48.89,
+              0,
+              8.3
+            ],
+            "dimensi": [
+              4.2,
+              5.6899999999999995,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Timur Z=8.3"
+          },
+          {
+            "id": "elm-pohon-timur-12.8",
+            "tipe": "pohon",
+            "posisi": [
+              48.44,
+              0,
+              12.8
+            ],
+            "dimensi": [
+              4.2,
+              5.84,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Timur Z=12.8"
+          },
+          {
+            "id": "elm-pohon-timur-17.3",
+            "tipe": "pohon",
+            "posisi": [
+              48.89,
+              0,
+              17.3
+            ],
+            "dimensi": [
+              4.2,
+              5.99,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Timur Z=17.3"
+          },
+          {
+            "id": "elm-pohon-timur-21.8",
+            "tipe": "pohon",
+            "posisi": [
+              48.44,
+              0,
+              21.8
+            ],
+            "dimensi": [
+              4.2,
+              6.14,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Timur Z=21.8"
+          },
+          {
+            "id": "elm-pohon-timur-26.3",
+            "tipe": "pohon",
+            "posisi": [
+              48.89,
+              0,
+              26.3
+            ],
+            "dimensi": [
+              4.2,
+              6.29,
+              4.2
+            ],
+            "material": "kayu_daun_tropis",
+            "keterangan": "Pohon Peneduh Tropis Sisi Timur Z=26.3"
+          }
+        ]
+      }
+    ]
+  }
+}

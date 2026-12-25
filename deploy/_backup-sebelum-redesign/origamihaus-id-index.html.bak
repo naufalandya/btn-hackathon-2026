@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORIGAMI-HAUS 36 — Kinetic Transformer Micro-House · BTN Housingpreneur</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { overflow: hidden; background: #0f172a; color: #f8fafc; user-select: none; }
+    #canvas-wrap { position: fixed; inset: 0; cursor: grab; }
+    #canvas-wrap:active { cursor: grabbing; }
+    .hud {
+      position: fixed; z-index: 10; pointer-events: none;
+      inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 18px;
+    }
+    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .brand {
+      pointer-events: auto; background: rgba(11, 44, 92, 0.84); backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 16px; padding: 13px 18px; max-width: 390px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    }
+    .brand .tag { font-size: 10px; font-weight: 800; letter-spacing: 1.4px; color: #fbbf24; text-transform: uppercase; }
+    .brand h1 { font-size: 20px; font-weight: 800; color: #ffffff; margin: 2px 0; letter-spacing: -0.3px; }
+    .brand p { font-size: 11.5px; color: #cbd5e1; line-height: 1.4; }
+    .metrics { pointer-events: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .metric {
+      background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 14px; padding: 10px 14px; min-width: 116px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .metric .val { font-size: 18px; font-weight: 800; color: #38bdf8; }
+    .metric .lbl { font-size: 9.8px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+    .controls {
+      pointer-events: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+    }
+    .panel {
+      background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 16px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 11px; box-shadow: 0 12px 32px rgba(0,0,0,0.38);
+    }
+    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    button {
+      border: 1px solid rgba(148, 163, 184, 0.32); background: rgba(30, 41, 59, 0.92); color: #e2e8f0;
+      padding: 8px 13px; border-radius: 10px; font-size: 11.8px; font-weight: 700; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    button:hover { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; transform: translateY(-1px); }
+    button.active { background: linear-gradient(135deg, #0284c7, #0369a1); border-color: #7dd3fc; color: #ffffff; box-shadow: 0 0 18px rgba(2,132,199,0.55); }
+    .sliders { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+    .slider-group { display: flex; flex-direction: column; gap: 4px; min-width: 158px; }
+    .slider-group label { font-size: 11px; color: #cbd5e1; font-weight: 600; display: flex; justify-content: space-between; }
+    input[type=range] { accent-color: #38bdf8; width: 100%; cursor: pointer; }
+    .mode-desc {
+      pointer-events: auto; background: rgba(11, 44, 92, 0.86); backdrop-filter: blur(14px);
+      border-left: 4px solid #fbbf24; border-radius: 12px; padding: 11px 15px; max-width: 350px;
+      font-size: 11.5px; color: #e2e8f0; line-height: 1.42; box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+    }
+    .mode-desc strong { color: #fbbf24; display: block; margin-bottom: 3px; font-size: 12.5px; }
+    .hint { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+    body.shot-mode .hud { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div class="hud">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="tag">BTN Housingpreneur Batch 3 · Housing Design</div>
+        <h1>ORIGAMI-HAUS 36</h1>
+        <p>Rumah Kinetik 36 m² Berubah Wujud 3 Mode (Work · Living · Sleep) + Fasad Origami Venturi · <b>origamihaus-id.my.id</b></p>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="val" id="m-area">72 m²</div><div class="lbl">Ruang Efektif (200%)</div></div>
+        <div class="metric"><div class="val" id="m-temp">25,8 °C</div><div class="lbl">Suhu Dalam (-4,2°C)</div></div>
+        <div class="metric"><div class="val" id="m-wind">1,8 m/s</div><div class="lbl">Angin Venturi</div></div>
+        <div class="metric"><div class="val" style="color:#34d399">Rp118 Jt</div><div class="lbl">RAB Konstruksi MBR</div></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="panel">
+        <div class="btn-row">
+          <button id="btn-work" class="active">01 · PAGI (WORK)</button>
+          <button id="btn-living">02 · SORE (LIVING)</button>
+          <button id="btn-sleep">03 · MALAM (SLEEP)</button>
+          <button id="btn-cutaway">POTONG ATAP (X-RAY)</button>
+          <button id="btn-wind" class="active">ALIRAN ANGIN</button>
+        </div>
+        <div class="sliders">
+          <div class="slider-group">
+            <label><span>Fasad Origami</span><span id="lbl-origami" style="color:#fbbf24">45°</span></label>
+            <input type="range" id="sl-origami" min="5" max="85" value="45" />
+          </div>
+          <div class="slider-group">
+            <label><span>Jam Matahari</span><span id="lbl-hour" style="color:#38bdf8">09:00</span></label>
+            <input type="range" id="sl-hour" min="6" max="21" value="9" step="1" />
+          </div>
+        </div>
+        <div class="hint">Drag mouse untuk putar 360° · Scroll untuk Zoom · Klik mode untuk melihat animasi transformasi ruang!</div>
+      </div>
+      <div class="mode-desc" id="mode-desc">
+        <strong>MODE PAGI — HOME OFFICE &amp; STUDIO</strong>
+        Partisi geser membuka ruang kerja 22 m², meja kerja lipat turun mulus via katrol baja ringan, &amp; fasad origami 45° menangkap cahaya alami tanpa silau.
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from './three.module.min.js';
+
+    const params = new URLSearchParams(location.search);
+    const shot = params.get('shot'); // 'exterior' | 'cutaway' | null
+    if (shot) document.body.classList.add('shot-mode');
+
+    // ================= PROCEDURAL CANVAS TEXTURES =================
+    function makeWoodTex(base = '#c88a4b', grain = '#9e622b', planks = 8) {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+      const pw = 512 / planks;
+      for (let i = 0; i < planks; i++) {
+        g.fillStyle = i % 2 ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
+        g.fillRect(i * pw, 0, pw, 512);
+        g.strokeStyle = 'rgba(60,30,10,0.28)'; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(i * pw, 0); g.lineTo(i * pw, 512); g.stroke();
+      }
+      g.strokeStyle = grain; g.globalAlpha = 0.22;
+      for (let y = 0; y < 512; y += 5) {
+        g.beginPath(); g.moveTo(0, y);
+        g.bezierCurveTo(170, y + (Math.random()-0.5)*10, 340, y + (Math.random()-0.5)*10, 512, y);
+        g.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeSolarTex() {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = '#0f2557'; g.fillRect(0, 0, 512, 512);
+      g.strokeStyle = '#60a5fa'; g.lineWidth = 2;
+      for (let i = 0; i <= 8; i++) {
+        g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, 512); g.stroke();
+      }
+      for (let j = 0; j <= 12; j++) {
+        g.beginPath(); g.moveTo(0, j * 42.6); g.lineTo(512, j * 42.6); g.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makePavingTex() {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = '#64748b'; g.fillRect(0, 0, 512, 512);
+      for (let y = 0; y < 8; y++) {
+        for (let x = 0; x < 8; x++) {
+          const v = 100 + ((x * 13 + y * 7) % 28);
+          g.fillStyle = `rgb(${v},${v+8},${v+18})`;
+          g.fillRect(x * 64 + 3, y * 64 + 3, 58, 58);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 4);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xcce7ff);
+    scene.fog = new THREE.FogExp2(0xcce7ff, 0.015);
+
+    const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 160);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    wrap.appendChild(renderer.domElement);
+
+    // Lights
+    const hemi = new THREE.HemisphereLight(0xf0f9ff, 0x3f6212, 0.72);
+    scene.add(hemi);
+    const sun = new THREE.DirectionalLight(0xfff7ed, 1.8);
+    sun.position.set(12, 16, 11);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.bias = -0.0005;
+    sun.shadow.camera.left = -14; sun.shadow.camera.right = 14;
+    sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -14;
+    scene.add(sun);
+
+    const interiorWarm1 = new THREE.PointLight(0xffb74d, 0.4, 9);
+    interiorWarm1.position.set(1.2, 2.7, -1.8);
+    scene.add(interiorWarm1);
+    const interiorWarm2 = new THREE.PointLight(0xfde68a, 0.3, 8);
+    interiorWarm2.position.set(-1.1, 2.7, 0.4);
+    scene.add(interiorWarm2);
+
+    // Materials
+    const woodTex = makeWoodTex('#d9a066', '#8d5524', 10);
+    const bambooTex = makeWoodTex('#e5b05e', '#b45309', 16);
+    const terraTex = makeWoodTex('#c2410c', '#7c2d12', 12);
+    const solarTex = makeSolarTex();
+    const pavingTex = makePavingTex();
+
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.28 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.8 });
+    const concreteMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.85 });
+    const bambooMat = new THREE.MeshStandardMaterial({ map: bambooTex, roughness: 0.52 });
+    const terraMat = new THREE.MeshStandardMaterial({ map: terraTex, roughness: 0.58 });
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x7dd3fc, transparent: true, opacity: 0.32, roughness: 0.06, metalness: 0.1, transmission: 0.25
+    });
+
+    // Neighborhood Ground & Road
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(120, 120),
+      new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.92 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Sidewalk & Street Strip
+    const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 6), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9 }));
+    road.rotation.x = -Math.PI / 2;
+    road.position.set(0, 0.01, 9.5);
+    scene.add(road);
+
+    // 6x12m Plot Base & Lush Garden
+    const lawn = new THREE.Mesh(
+      new THREE.BoxGeometry(6.8, 0.14, 12.4),
+      new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.9 })
+    );
+    lawn.position.set(0, 0.07, 0);
+    lawn.receiveShadow = true;
+    scene.add(lawn);
+
+    // Low Modern Perimeter Wall
+    const fenceMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.78 });
+    const fenceL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.85, 12.4), fenceMat);
+    fenceL.position.set(-3.35, 0.45, 0); fenceL.castShadow = true; scene.add(fenceL);
+    const fenceR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.85, 12.4), fenceMat);
+    fenceR.position.set(3.35, 0.45, 0); fenceR.castShadow = true; scene.add(fenceR);
+
+    // Textured Carport & Stepping Stones
+    const carport = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.16, 4.7), new THREE.MeshStandardMaterial({ map: pavingTex, roughness: 0.8 }));
+    carport.position.set(-1.55, 0.09, 3.6);
+    carport.receiveShadow = true;
+    scene.add(carport);
+
+    for (let s = 0; s < 4; s++) {
+      const stone = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.16, 0.55), concreteMat);
+      stone.position.set(1.45, 0.09, 2.5 + s * 0.95);
+      stone.receiveShadow = true;
+      scene.add(stone);
+    }
+
+    // House Concrete Plinth + Wood Flooring (6m x 6m = 36 m²)
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.34, 6.2), concreteMat);
+    slab.position.set(0, 0.25, -1.2);
+    slab.castShadow = true; slab.receiveShadow = true;
+    scene.add(slab);
+
+    const woodFloor = new THREE.Mesh(new THREE.BoxGeometry(5.86, 0.05, 5.86), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.55 }));
+    woodFloor.position.set(0, 0.44, -1.2);
+    woodFloor.receiveShadow = true;
+    scene.add(woodFloor);
+
+    // Modern Area Rug
+    const rug = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.02, 1.8), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.95 }));
+    rug.position.set(1.2, 0.47, 0.0);
+    rug.receiveShadow = true;
+    scene.add(rug);
+
+    // Steel Exoskeleton Portal Columns & Perimeter Beams
+    for (const cx of [-2.96, 2.96]) {
+      for (const cz of [-4.16, 1.76]) {
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.55, 0.18), steelMat);
+        col.position.set(cx, 2.15, cz);
+        col.castShadow = true;
+        scene.add(col);
+      }
+    }
+    const topBeamF = new THREE.Mesh(new THREE.BoxGeometry(6.1, 0.16, 0.18), steelMat);
+    topBeamF.position.set(0, 3.85, 1.76); scene.add(topBeamF);
+
+    // Back & Left Solid Walls
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(6.0, 3.4, 0.16), wallMat);
+    backWall.position.set(0, 2.12, -4.16);
+    backWall.castShadow = true; backWall.receiveShadow = true;
+    scene.add(backWall);
+
+    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.4, 6.0), wallMat);
+    leftWall.position.set(-2.96, 2.12, -1.2);
+    leftWall.castShadow = true; leftWall.receiveShadow = true;
+    scene.add(leftWall);
+
+    // Right Wall with Architectural Terracotta Louver Screen
+    const rightLow = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.15, 6.0), wallMat);
+    rightLow.position.set(2.96, 0.98, -1.2);
+    rightLow.castShadow = true; scene.add(rightLow);
+    for (let i = 0; i < 8; i++) {
+      const lv = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.12, 5.7), terraMat);
+      lv.position.set(2.96, 1.70 + i * 0.26, -1.2);
+      lv.rotation.z = 0.25;
+      lv.castShadow = true;
+      scene.add(lv);
+    }
+
+    // Detailed Wet Core (Bathroom + Compact Kitchen Counter)
+    const wetCore = new THREE.Mesh(new THREE.BoxGeometry(2.15, 2.95, 1.95), new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.65 }));
+    wetCore.position.set(-1.82, 1.92, -3.12);
+    wetCore.castShadow = true; scene.add(wetCore);
+
+    const kitchenCounter = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.88, 0.6), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4 }));
+    kitchenCounter.position.set(-1.85, 0.90, -1.85);
+    kitchenCounter.castShadow = true; scene.add(kitchenCounter);
+    const counterTop = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.06, 0.64), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.2 }));
+    counterTop.position.set(-1.85, 1.36, -1.85);
+    scene.add(counterTop);
+
+    // ================= KINETIC MOVING ELEMENTS =================
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(5.7, 0.08, 0.1), steelMat);
+    rail.position.set(0, 3.55, -1.0);
+    scene.add(rail);
+
+    const kineticWall = new THREE.Group();
+    const kwFrame = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.02, 3.45), steelMat);
+    const kwPanel = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.9, 3.32), bambooMat);
+    kwPanel.castShadow = true; kwPanel.receiveShadow = true;
+    kineticWall.add(kwFrame, kwPanel);
+
+    // Built-in Fold-Down Desk + Laptop + Monitor!
+    const deskPivot = new THREE.Group();
+    deskPivot.position.set(0.1, 0.80, 0);
+    const deskBoard = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.07, 1.95), new THREE.MeshStandardMaterial({ color: 0x0b2c5c, roughness: 0.35 }));
+    deskBoard.position.set(0.44, 0, 0); deskBoard.castShadow = true;
+    const laptopBase = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.03, 0.42), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.6 }));
+    laptopBase.position.set(0.42, 0.05, 0);
+    const laptopScr = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.28, 0.42), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.6 }));
+    laptopScr.position.set(0.27, 0.18, 0); laptopScr.rotation.z = 0.18;
+    deskPivot.add(deskBoard, laptopBase, laptopScr);
+    kineticWall.add(deskPivot);
+    kineticWall.position.set(-0.2, 1.95, -1.0);
+    scene.add(kineticWall);
+
+    // Murphy Fold-Down Bed (Detailed with Headboard, Mattress, Blanket & Pillows!)
+    const bed1Pivot = new THREE.Group();
+    bed1Pivot.position.set(1.55, 0.48, -3.96);
+    const bedFrame = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.28, 2.08), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 }));
+    bedFrame.position.set(0, 0.14, 1.04); bedFrame.castShadow = true;
+    const mattress = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.20, 1.96), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.85 }));
+    mattress.position.set(0, 0.36, 1.04);
+    const blanket = new THREE.Mesh(new THREE.BoxGeometry(1.70, 0.21, 1.25), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.9 }));
+    blanket.position.set(0, 0.37, 1.40);
+    const pillow1 = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.14, 0.38), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.9 }));
+    pillow1.position.set(-0.4, 0.50, 0.35);
+    const pillow2 = pillow1.clone(); pillow2.position.x = 0.4;
+    bed1Pivot.add(bedFrame, mattress, blanket, pillow1, pillow2);
+    scene.add(bed1Pivot);
+
+    // Detailed Living Sofa + Coffee Table
+    const sofaGroup = new THREE.Group();
+    const sofaMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.85 });
+    const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.42, 0.92), sofaMat);
+    sofaBase.position.y = 0.21; sofaBase.castShadow = true;
+    const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.52, 0.22), new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.85 }));
+    sofaBack.position.set(0, 0.56, -0.35); sofaBack.castShadow = true;
+    const armL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.56, 0.92), sofaMat); armL.position.set(-1.05, 0.34, 0);
+    const armR = armL.clone(); armR.position.x = 1.05;
+    const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.34, 0.14), new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.9 }));
+    cushion.position.set(-0.65, 0.54, -0.18); cushion.rotation.z = 0.15;
+    sofaGroup.add(sofaBase, sofaBack, armL, armR, cushion);
+    sofaGroup.position.set(1.35, 0.46, 0.35);
+    scene.add(sofaGroup);
+
+    // ================= ORIGAMI VENTURI FACADE (FRONT) =================
+    const origamiPanels = [];
+    const facadeGroup = new THREE.Group();
+    facadeGroup.position.set(0, 2.08, 1.84);
+    const panelCount = 6;
+    const panelW = 0.95;
+    for (let i = 0; i < panelCount; i++) {
+      const pair = new THREE.Group();
+      pair.position.set(-2.85 + i * panelW, 0, 0);
+
+      const leafA = new THREE.Group();
+      const frameA = new THREE.Mesh(new THREE.BoxGeometry(panelW * 0.48, 3.22, 0.06), steelMat);
+      frameA.position.set(panelW * 0.24, 0, 0);
+      const meshA = new THREE.Mesh(new THREE.BoxGeometry(panelW * 0.44, 3.12, 0.07), i % 2 === 0 ? bambooMat : terraMat);
+      meshA.position.set(panelW * 0.24, 0, 0); meshA.castShadow = true;
+      leafA.add(frameA, meshA);
+
+      const leafB = new THREE.Group();
+      leafB.position.set(panelW * 0.48, 0, 0);
+      const frameB = new THREE.Mesh(new THREE.BoxGeometry(panelW * 0.48, 3.22, 0.06), steelMat);
+      frameB.position.set(panelW * 0.24, 0, 0);
+      const meshB = new THREE.Mesh(new THREE.BoxGeometry(panelW * 0.44, 3.12, 0.07), i % 2 === 0 ? terraMat : bambooMat);
+      meshB.position.set(panelW * 0.24, 0, 0); meshB.castShadow = true;
+      leafB.add(frameB, meshB);
+      leafA.add(leafB);
+
+      pair.add(leafA);
+      facadeGroup.add(pair);
+      origamiPanels.push({ leafA, leafB });
+    }
+    scene.add(facadeGroup);
+
+    const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(5.68, 3.16, 0.06), glassMat);
+    frontGlass.position.set(0, 2.04, 1.62);
+    scene.add(frontGlass);
+
+    // ================= BUTTERFLY ORIGAMI ROOF + SOLAR + CLERESTORY =================
+    const roofGroup = new THREE.Group();
+    const roofMat = new THREE.MeshStandardMaterial({ color: 0x0b2c5c, roughness: 0.42, metalness: 0.3 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.6, roughness: 0.25 });
+
+    const roofLeft = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.16, 7.4), roofMat);
+    roofLeft.position.set(-1.72, 4.25, -1.2);
+    roofLeft.rotation.z = 0.26; roofLeft.castShadow = true;
+    roofGroup.add(roofLeft);
+
+    const roofRight = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.16, 7.4), roofMat);
+    roofRight.position.set(1.72, 4.46, -1.2);
+    roofRight.rotation.z = -0.22; roofRight.castShadow = true;
+    roofGroup.add(roofRight);
+
+    const ridgeGlow = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.48, 7.3), goldMat);
+    ridgeGlow.position.set(0, 4.82, -1.2);
+    roofGroup.add(ridgeGlow);
+
+    const solar = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.07, 4.6), new THREE.MeshStandardMaterial({ map: solarTex, metalness: 0.65, roughness: 0.18 }));
+    solar.position.set(1.78, 4.58, -1.2);
+    solar.rotation.z = -0.22;
+    roofGroup.add(solar);
+    scene.add(roofGroup);
+
+    // ================= ANIMATED VENTURI AIRFLOW PARTICLES =================
+    const windGroup = new THREE.Group();
+    scene.add(windGroup);
+    const windParticles = [];
+    const coolWindMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 });
+    const hotWindMat = new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.78 });
+    for (let i = 0; i < 28; i++) {
+      const isHot = i >= 18;
+      const p = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), isHot ? hotWindMat : coolWindMat);
+      p.scale.set(1, 1, 3.2);
+      p.userData = { isHot, t: Math.random(), lane: (Math.random() - 0.5) * 4.4 };
+      windGroup.add(p);
+      windParticles.push(p);
+    }
+
+    // Layered Lush Tropical Trees
+    function addTree(x, z, s = 1) {
+      const g = new THREE.Group();
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11*s, 0.17*s, 2.0*s, 8), new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 }));
+      trunk.position.y = 1.0*s; trunk.castShadow = true;
+      g.add(trunk);
+      const leafCols = [0x15803d, 0x16a34a, 0x22c55e];
+      for (let k = 0; k < 4; k++) {
+        const c = new THREE.Mesh(new THREE.DodecahedronGeometry((0.92 - k*0.1)*s, 1), new THREE.MeshStandardMaterial({ color: leafCols[k%3], roughness: 0.85 }));
+        c.position.set(Math.cos(k*1.6)*0.45*s, (2.2 + k*0.32)*s, Math.sin(k*1.6)*0.45*s);
+        c.castShadow = true;
+        g.add(c);
+      }
+      g.position.set(x, 0.1, z);
+      scene.add(g);
+    }
+    addTree(-4.4, 4.2, 1.05);
+    addTree(4.3, 3.6, 1.15);
+    addTree(4.4, -3.8, 1.0);
+    addTree(-4.5, -3.5, 0.92);
+
+    // ================= STATE & INTERACTION =================
+    let mode = 'work';
+    let cutaway = (shot === 'cutaway');
+    let showWind = true;
+    let origamiAngle = 45;
+    let hour = 9;
+
+    const targets = { wallX: -0.35, deskRot: 0, bedRot: -1.48, sofaZ: 0.55, roofY: 0 };
+
+    const modeInfo = {
+      work: {
+        title: 'MODE PAGI — HOME OFFICE & STUDIO',
+        desc: 'Partisi geser membuka ruang kerja 22 m², meja kerja lipat turun mulus via katrol baja ringan, & fasad origami 45° menangkap cahaya alami tanpa silau.',
+        area: '72 m²', temp: '25,8 °C', wind: '1,8 m/s'
+      },
+      living: {
+        title: 'MODE SORE — RUANG KELUARGA & TAMU 8 ORANG',
+        desc: 'Partisi & kasur terlipat rata dinding, menciptakan aula terbuka 32 m² untuk berkumpul keluarga; fasad origami menahan matahari barat via Efek Venturi.',
+        area: '72 m²', temp: '25,4 °C', wind: '2,2 m/s'
+      },
+      sleep: {
+        title: 'MODE MALAM — 2 KAMAR TIDUR PRIVAT',
+        desc: 'Partisi geser membelah rumah menjadi 2 kamar tidur kedap, kasur Murphy turun otomatis, & pencahayaan hangat malam aktif dengan pendinginan pasif.',
+        area: '72 m²', temp: '24,6 °C', wind: '1,4 m/s'
+      }
+    };
+
+    function updateSun() {
+      const isNight = hour >= 19 || hour <= 6;
+      const isSunset = hour >= 16 && hour < 19;
+      const t = (hour - 6) / 12;
+      const angle = Math.max(0.15, Math.min(Math.PI - 0.15, t * Math.PI));
+      sun.position.set(Math.cos(angle) * 16, Math.sin(angle) * 17, 10);
+      sun.intensity = isNight ? 0.25 : (isSunset ? 1.55 : 1.85);
+      sun.color.setHex(isSunset ? 0xfdba74 : 0xfff7ed);
+      interiorWarm1.intensity = isNight ? 3.2 : (isSunset ? 1.4 : 0.35);
+      interiorWarm2.intensity = isNight ? 2.6 : (isSunset ? 1.0 : 0.25);
+      const bgHex = isNight ? 0x0b1730 : (isSunset ? 0xfed7aa : 0xcce7ff);
+      scene.background.setHex(bgHex);
+      scene.fog.color.setHex(bgHex);
+    }
+
+    function applyMode(m) {
+      mode = m;
+      ['work', 'living', 'sleep'].forEach(k => document.getElementById('btn-' + k).classList.toggle('active', k === m));
+      if (m === 'work') {
+        targets.wallX = -0.35; targets.deskRot = 0; targets.bedRot = -1.48; targets.sofaZ = 0.55;
+        origamiAngle = 45; hour = 9;
+      } else if (m === 'living') {
+        targets.wallX = -2.25; targets.deskRot = -1.52; targets.bedRot = -1.48; targets.sofaZ = -0.45;
+        origamiAngle = 72; hour = 16;
+      } else if (m === 'sleep') {
+        targets.wallX = 0.25; targets.deskRot = -1.52; targets.bedRot = 0; targets.sofaZ = 0.65;
+        origamiAngle = 15; hour = 20;
+      }
+      document.getElementById('sl-origami').value = origamiAngle;
+      document.getElementById('lbl-origami').textContent = origamiAngle + '°';
+      document.getElementById('sl-hour').value = hour;
+      document.getElementById('lbl-hour').textContent = String(hour).padStart(2, '0') + ':00';
+      const info = modeInfo[m];
+      document.getElementById('mode-desc').innerHTML = `<strong>${info.title}</strong>${info.desc}`;
+      document.getElementById('m-area').textContent = info.area;
+      document.getElementById('m-temp').textContent = info.temp;
+      document.getElementById('m-wind').textContent = info.wind;
+      updateSun();
+    }
+
+    document.getElementById('btn-work').onclick = () => applyMode('work');
+    document.getElementById('btn-living').onclick = () => applyMode('living');
+    document.getElementById('btn-sleep').onclick = () => applyMode('sleep');
+    document.getElementById('btn-cutaway').onclick = (e) => {
+      cutaway = !cutaway;
+      e.target.classList.toggle('active', cutaway);
+      targets.roofY = cutaway ? 16 : 0;
+    };
+    document.getElementById('btn-wind').onclick = (e) => {
+      showWind = !showWind;
+      e.target.classList.toggle('active', showWind);
+      windGroup.visible = showWind;
+    };
+    document.getElementById('sl-origami').oninput = (e) => {
+      origamiAngle = +e.target.value;
+      document.getElementById('lbl-origami').textContent = origamiAngle + '°';
+    };
+    document.getElementById('sl-hour').oninput = (e) => {
+      hour = +e.target.value;
+      document.getElementById('lbl-hour').textContent = String(hour).padStart(2, '0') + ':00';
+      updateSun();
+    };
+
+    // Smooth Full Orbit + Pitch + Wheel Zoom
+    let isDrag = false, px = 0, py = 0, yaw = 0.62, pitch = 0.38, dist = 14.2;
+    wrap.addEventListener('pointerdown', e => { isDrag = true; px = e.clientX; py = e.clientY; });
+    window.addEventListener('pointerup', () => isDrag = false);
+    window.addEventListener('pointermove', e => {
+      if (!isDrag) return;
+      yaw -= (e.clientX - px) * 0.007;
+      pitch = Math.max(0.12, Math.min(1.22, pitch + (e.clientY - py) * 0.006));
+      px = e.clientX; py = e.clientY;
+    });
+    wrap.addEventListener('wheel', e => {
+      dist = Math.max(7.5, Math.min(25, dist + e.deltaY * 0.01));
+    }, { passive: true });
+
+    applyMode('work');
+    if (shot === 'exterior') { yaw = 0.55; pitch = 0.32; dist = 13.0; }
+    else if (shot === 'cutaway') { applyMode('sleep'); hour = 11; updateSun(); cutaway = true; targets.roofY = 18; yaw = 0.58; pitch = 0.78; dist = 12.0; }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      kineticWall.position.x += (targets.wallX - kineticWall.position.x) * 0.1;
+      deskPivot.rotation.z += (targets.deskRot - deskPivot.rotation.z) * 0.1;
+      bed1Pivot.rotation.x += (targets.bedRot - bed1Pivot.rotation.x) * 0.1;
+      sofaGroup.position.z += (targets.sofaZ - sofaGroup.position.z) * 0.1;
+      roofGroup.position.y += (targets.roofY - roofGroup.position.y) * 0.1;
+
+      const rad = THREE.MathUtils.degToRad(origamiAngle);
+      for (const p of origamiPanels) {
+        p.leafA.rotation.y += (rad - p.leafA.rotation.y) * 0.14;
+        p.leafB.rotation.y += (-rad * 2 - p.leafB.rotation.y) * 0.14;
+      }
+
+      // Venturi Airflow Particles
+      if (showWind) {
+        for (const p of windParticles) {
+          p.userData.t = (p.userData.t + (p.userData.isHot ? 0.008 : 0.012)) % 1;
+          const t = p.userData.t;
+          if (!p.userData.isHot) {
+            // Cool wind entering through front origami facade
+            p.position.set(p.userData.lane, 1.3 + Math.sin(t * Math.PI) * 0.7, 5.2 - t * 6.8);
+          } else {
+            // Warm air exiting through butterfly roof ridge
+            p.position.set((p.userData.lane) * 0.12, 2.2 + t * 3.8, -1.2 + Math.sin(t * 6) * 0.8);
+          }
+        }
+      }
+
+      camera.position.set(
+        Math.sin(yaw) * Math.cos(pitch) * dist,
+        Math.sin(pitch) * dist + 1.2,
+        Math.cos(yaw) * Math.cos(pitch) * dist - 0.8
+      );
+      camera.lookAt(0, 1.75, -1.0);
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+  </script>
+</body>
+</html>

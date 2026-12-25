@@ -1,0 +1,27 @@
+{
+  "name": "sigap",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SIGAP - Digital Twin As-Built Rumah Subsidi",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "fixtures",
+    "server",
+    "app"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w @sigap/shared",
+    "build": "npm run build -w @sigap/app",
+    "test": "npm run test -w @sigap/shared && npm run test -w @sigap/server",
+    "db:migrate": "node --experimental-strip-types scripts/migrasi-postgres.ts",
+    "check:frasa": "node scripts/check-frasa.mjs",
+    "report": "node --experimental-strip-types scripts/cluster-report.ts",
+    "typecheck": "tsc -p shared/tsconfig.json --noEmit && tsc -p server/tsconfig.json --noEmit && tsc -p app/tsconfig.json --noEmit",
+    "dev": "npm run dev -w @sigap/app",
+    "skrip": "node scripts/skrip-demo.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

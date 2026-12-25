@@ -1,0 +1,630 @@
+/* ============================================================================
+   TAPAK — Kerangka Aplikasi
+   ----------------------------------------------------------------------------
+   Masalah yang diperbaiki: dulu SATU layar memikul 28 panel + 4 kartu melayang
+   yang saling menimpa. Sekarang satu layar = satu tahap siklus hidup rumah.
+
+      rel navigasi (kiri)  |  bar konteks (atas)  |  isi halaman
+                                                     \_ kanvas 3D / dokumen
+                                                     \_ panel samping kanan
+
+   Aturan tata letak:
+   A. Tidak ada kartu melayang yang menimpa kartu lain. Overlay di atas kanvas
+      hanya: bar sudut pandang, pil lokasi, hint kontrol, tooltip hover.
+   B. Modal hanya SATU lapis, selalu di tengah, selalu punya scrim.
+   C. Panel samping memakai satu kolom gulir -- bukan tumpukan absolut.
+   ========================================================================== */
+
+/* ===========================================================================
+   1. KERANGKA
+   ========================================================================= */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--rel) 1fr;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* --- rel navigasi kiri -------------------------------------------------- */
+.rel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s1);
+  padding: var(--s3) var(--s2) var(--s3);
+  background: var(--navy);
+  color: #fff;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Isolasi total tombol rel navigasi agar tidak terpengaruh gaya button global tema.css */
+.rel button,
+.rel button:hover,
+.rel button:focus,
+.rel button:active,
+.rel .rel-merek,
+.rel .rel-tautan {
+  border: 0;
+  box-shadow: none;
+}
+
+.rel button:focus-visible {
+  outline: 2px solid var(--emas-terang);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+.rel .rel-merek,
+.rel button.rel-merek {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px var(--s3);
+  margin-bottom: var(--s2);
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  width: 100%;
+  cursor: pointer;
+  background: transparent !important;
+  border-radius: var(--r-sm);
+  min-height: 0;
+  color: #fff !important;
+  transition: opacity var(--cepat), background var(--cepat);
+}
+.rel .rel-merek:hover:not(:disabled),
+.rel button.rel-merek:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.25) !important;
+  color: #fff !important;
+}
+.rel .rel-merek svg { color: var(--emas-terang); transition: transform var(--cepat); }
+.rel .rel-merek:hover svg { transform: scale(1.05); }
+.rel .rel-merek b {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.18em; color: #fff;
+}
+
+.rel .rel-tautan,
+.rel button.rel-tautan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 56px;
+  padding: var(--s2) 4px;
+  border: 0 !important;
+  border-radius: var(--r);
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.68) !important;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--cepat), color var(--cepat), transform var(--cepat);
+}
+
+.rel .rel-tautan svg,
+.rel button.rel-tautan svg {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color var(--cepat), transform var(--cepat);
+}
+
+/* Hover state: gelap halus elegan, kontras tinggi, teks putih tajam, TIDAK silau! */
+.rel .rel-tautan:hover:not(:disabled),
+.rel button.rel-tautan:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.rel .rel-tautan:hover:not(:disabled) svg,
+.rel button.rel-tautan:hover:not(:disabled) svg {
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Active state */
+.rel .rel-tautan.aktif,
+.rel button.rel-tautan.aktif,
+.rel .rel-tautan.aktif:hover:not(:disabled),
+.rel button.rel-tautan.aktif:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  border-color: transparent !important;
+}
+.rel .rel-tautan.aktif svg,
+.rel button.rel-tautan.aktif svg,
+.rel .rel-tautan.aktif:hover:not(:disabled) svg,
+.rel button.rel-tautan.aktif:hover:not(:disabled) svg {
+  color: var(--emas-terang) !important;
+}
+
+.rel .rel-tautan.aktif::before,
+.rel button.rel-tautan.aktif::before {
+  content: '';
+  position: absolute;
+  left: -8px; top: 50%;
+  width: 3px; height: 26px;
+  margin-top: -13px;
+  border-radius: 0 3px 3px 0;
+  background: var(--emas-terang);
+}
+.rel-tautan svg { flex: 0 0 auto; }
+.rel-sela { flex: 1 1 auto; }
+
+.rel-bawah {
+  width: 100%;
+  padding-top: var(--s2);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+/* --- kolom utama -------------------------------------------------------- */
+.utama {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--kertas);
+}
+
+/* --- bar konteks atas --------------------------------------------------- */
+.bar {
+  flex: 0 0 auto;
+  height: var(--bar);
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: 0 var(--s4);
+  background: var(--kartu);
+  border-bottom: 1px solid var(--garis);
+  z-index: 20;
+}
+.bar-judul { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.bar-judul h2 { font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; }
+.bar-judul span { font-size: 11px; color: var(--tinta-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-sela { flex: 1 1 auto; }
+.bar-alat { display: flex; align-items: center; gap: var(--s2); }
+
+.pilih-unit {
+  display: flex; align-items: center; gap: var(--s2);
+  padding: 4px 4px 4px 10px;
+  border: 1px solid var(--garis);
+  border-radius: var(--r);
+  background: var(--kartu-3);
+}
+.pilih-unit > span { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-3); }
+.pilih-unit select {
+  width: auto; min-width: 162px; min-height: 28px; padding: 4px 26px 4px 8px;
+  font-family: var(--mono); font-size: 12px; font-weight: 600;
+  border-color: var(--garis); background-color: var(--kartu);
+}
+
+/* --- isi halaman -------------------------------------------------------- */
+.isi { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; overflow: hidden; }
+
+/* ===========================================================================
+   2. POLA HALAMAN
+   ========================================================================= */
+
+/* --- A. halaman dokumen (gulir vertikal, lebar terbatas) ---------------- */
+.hal-dok { flex: 1; overflow-y: auto; min-width: 0; }
+.dok-isi { max-width: 1240px; margin: 0 auto; padding: var(--s6) var(--s6) var(--s10); display: flex; flex-direction: column; gap: var(--s5); }
+.dok-isi.lebar { max-width: 1600px; }
+
+.dok-kepala {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: var(--s5); flex-wrap: wrap;
+  padding-bottom: var(--s4);
+  border-bottom: 1px solid var(--garis);
+}
+.dok-kepala > div:first-child { flex: 1 1 420px; min-width: 0; }
+.dok-kepala h1 { font-size: 24px; letter-spacing: -0.03em; }
+.dok-kepala p { margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--tinta-2); max-width: 62ch; }
+/* Blok angka di kanan kepala: kolomnya setara supaya tidak ada sel kosong
+   menggantung, dan lebarnya dibatasi agar judul tidak melompat saat angkanya
+   berubah dari 7 ke 700. */
+.dok-kepala .stat-grid {
+  flex: 1 1 320px;
+  max-width: 420px;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+}
+.dok-kepala .stat { background: var(--kartu); border-color: var(--garis); }
+.dok-kepala .stat .v { font-size: 20px; }
+
+/* `stretch`, bukan `start`: dalam satu baris, semua kartu berakhir di garis
+   bawah yang sama. Itu syarat agar tombol di kaki kartu (".jalan") sejajar,
+   dan itulah yang dulu membuat enam kartu peran terlihat berantakan. */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s4); align-items: stretch; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--s4); align-items: stretch; }
+/* Kolom samping TIDAK diregangkan: kartu pendek di sebelah kartu panjang
+   hanya akan jadi kotak kosong yang tinggi. */
+.grid-sisi { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s4); align-items: start; }
+
+/* Enam kartu peran: kolomnya dipatok tiga, bukan auto-fit. Auto-fit pada
+   layar lebar memberi empat kolom dan menyisakan dua kartu yatim di baris
+   kedua -- blok 3x2 jauh lebih tenang dibaca. */
+.grid-peran {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+  align-items: stretch;
+}
+@media (max-width: 1180px) { .grid-peran { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px)  { .grid-peran { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .grid-sisi { grid-template-columns: 1fr; } }
+
+/* --- B. halaman kerja (kanvas + panel samping) -------------------------- */
+.hal-kerja { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) var(--sisi); min-width: 0; }
+.hal-kerja.tanpa-sisi { grid-template-columns: minmax(0, 1fr); }
+
+.panel-sisi {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--kartu);
+  border-left: 1px solid var(--garis);
+}
+.panel-sisi-kepala {
+  flex: 0 0 auto;
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--garis-tipis);
+  display: flex; flex-direction: column; gap: var(--s2);
+}
+.panel-sisi-isi {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  padding: var(--s4);
+  display: flex; flex-direction: column; gap: var(--s3);
+}
+.panel-sisi-kaki {
+  flex: 0 0 auto;
+  padding: var(--s3) var(--s4);
+  border-top: 1px solid var(--garis-tipis);
+  background: var(--kartu-2);
+}
+
+/* --- tab di dalam panel samping ----------------------------------------- */
+.tab-sisi {
+  display: flex; gap: 2px;
+  border-bottom: 1px solid var(--garis);
+  padding: 0 var(--s3);
+  background: var(--kartu-2);
+  flex: 0 0 auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab-sisi::-webkit-scrollbar { display: none; }
+.tab-sisi button {
+  flex: 1;
+  background: transparent; border: 0; border-bottom: 2px solid transparent;
+  border-radius: 0; min-height: 38px; padding: 8px 6px;
+  font-size: 11.5px; font-weight: 600; color: var(--tinta-3);
+  white-space: nowrap;
+}
+.tab-sisi button:hover { background: transparent; color: var(--tinta); border-color: transparent; border-bottom-color: var(--garis-kuat); }
+.tab-sisi button.aktif { color: var(--navy); border-bottom-color: var(--navy); background: transparent; }
+
+/* ===========================================================================
+   3. KANVAS 3D
+   ========================================================================= */
+
+.kanvas {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 100% at 50% 0%, #EAF1FA 0%, #DDE6F1 55%, #D2DCEA 100%);
+}
+.kanvas.layar-penuh {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9999 !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+.kanvas canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.kanvas canvas:active { cursor: grabbing; }
+
+/* Lapisan overlay kanvas: TIDAK pernah saling menimpa. Tiga zona tetap. */
+.kanvas-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--s3);
+  gap: var(--s2);
+}
+/* Hanya kartu HUD yang menangkap pointer. Kalau seluruh pita baris yang
+   menangkap, pita tak terlihat selebar layar itu akan memblokir drag kanvas
+   dan apa pun yang diletakkan di tengahnya. */
+.kanvas-hud .kartu-hud,
+.kanvas-hud .kanvas-pemilih { pointer-events: auto; }
+.hud-baris { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s2); }
+.hud-baris.bawah { align-items: flex-end; }
+.hud-tengah { pointer-events: none; }
+
+.kartu-hud {
+  display: flex; align-items: center; gap: var(--s2);
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--garis);
+  border-radius: var(--r);
+  box-shadow: var(--bayang-2);
+}
+.kartu-hud.pad { padding: 6px 11px; font-size: 11.5px; font-weight: 600; color: var(--tinta-2); }
+.kartu-hud .titik-lokasi { color: var(--navy); display: inline-flex; }
+.kartu-hud b { color: var(--tinta); }
+
+.hud-segmen { display: flex; gap: 2px; }
+.hud-segmen button {
+  min-height: 30px; padding: 5px 11px; font-size: 11.5px;
+  background: transparent; border-color: transparent; color: var(--tinta-2);
+}
+.hud-segmen button:hover { background: var(--kertas-2); border-color: transparent; }
+.hud-segmen button.aktif { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+.hud-hint {
+  font-size: 11px; color: var(--tinta-2); font-weight: 500;
+  display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap;
+}
+.hud-hint b { color: var(--tinta); font-weight: 700; }
+
+/* --- d-pad jalan kaki (hanya muncul di first-person) -------------------- */
+.dpad { display: grid; grid-template-columns: repeat(3, 38px); gap: 4px; padding: 6px; }
+.dpad button { min-height: 38px; padding: 0; font-size: 11px; font-family: var(--mono); }
+.dpad .kosong-sel { visibility: hidden; }
+.dpad-lari { grid-column: 1 / -1; min-height: 30px; font-size: 10.5px; }
+.dpad-lari.aktif { background: var(--emas-terang); border-color: var(--emas); color: #27190B; }
+
+/* --- strip pindah ruangan ----------------------------------------------- */
+.strip-ruangan { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; max-width: 520px; }
+.strip-ruangan > span { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-3); padding: 0 4px; }
+.strip-ruangan button { min-height: 28px; padding: 4px 10px; font-size: 11.5px; }
+
+/* ===========================================================================
+   4. MODAL (satu lapis, selalu di tengah)
+   ========================================================================= */
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 400;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--s6);
+  background: rgba(13, 27, 42, 0.42);
+  backdrop-filter: blur(3px);
+  animation: muncul 140ms ease-out;
+}
+.modal-kotak {
+  width: min(680px, 100%);
+  max-height: min(84vh, 760px);
+  display: flex; flex-direction: column;
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: var(--r-xl);
+  box-shadow: var(--bayang-3);
+  overflow: hidden;
+  animation: naik 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-kotak.lebar { width: min(960px, 100%); }
+.modal-header {
+  flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  padding: var(--s4) var(--s5);
+  border-bottom: 1px solid var(--garis-tipis);
+}
+.modal-header h3 { font-size: 15px; display: flex; align-items: center; gap: var(--s2); }
+.modal-header p { font-size: 11.5px; color: var(--tinta-3); margin-top: 2px; }
+.modal-isi { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--s5); display: flex; flex-direction: column; gap: var(--s4); }
+.modal-footer {
+  flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: flex-end; gap: var(--s2);
+  padding: var(--s3) var(--s5);
+  border-top: 1px solid var(--garis-tipis);
+  background: var(--kartu-2);
+}
+.modal-tutup { width: 32px; height: 32px; padding: 0; border-color: transparent; background: transparent; color: var(--tinta-3); }
+.modal-tutup:hover { background: var(--kertas-2); color: var(--tinta); border-color: transparent; }
+
+@keyframes muncul { from { opacity: 0; } to { opacity: 1; } }
+@keyframes naik { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+/* ===========================================================================
+   5. BANNER & TOAST
+   ========================================================================= */
+
+.banner {
+  display: flex; align-items: flex-start; gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r);
+  border: 1px solid var(--garis);
+  background: var(--kartu-2);
+  font-size: 12.5px; line-height: 1.5;
+}
+.banner svg { flex: 0 0 auto; margin-top: 1px; }
+.banner b { display: block; margin-bottom: 2px; }
+.banner.bahaya  { background: var(--bahaya-soft);  border-color: var(--bahaya-garis);  color: var(--bahaya); }
+.banner.waspada { background: var(--waspada-soft); border-color: var(--waspada-garis); color: var(--waspada); }
+.banner.aman    { background: var(--aman-soft);    border-color: var(--aman-garis);    color: var(--aman); }
+.banner.info    { background: var(--info-soft);    border-color: var(--info-garis);    color: var(--info); }
+.banner-aksi { margin-left: auto; display: flex; gap: var(--s2); flex: 0 0 auto; }
+
+.toast-dok {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+  z-index: 10005;
+  display: flex; align-items: center; gap: var(--s2);
+  padding: 10px 16px;
+  background: var(--tinta); color: #fff;
+  border-radius: 999px;
+  font-size: 12.5px; font-weight: 600;
+  box-shadow: var(--bayang-3);
+  animation: naik 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.toast-dok svg { color: var(--emas-terang); }
+
+/* ===========================================================================
+   6. KOMPONEN KHUSUS
+   ========================================================================= */
+
+/* --- kartu pilihan peran (beranda) -------------------------------------- */
+.kartu-peran {
+  position: relative;
+  height: 100%;
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2);
+  padding: var(--s5);
+  text-align: left;
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: var(--r-lg);
+  box-shadow: var(--bayang-1);
+  min-height: 0;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform var(--sedang), box-shadow var(--sedang), border-color var(--sedang);
+}
+.kartu-peran::after {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--aksen-peran, var(--navy));
+  opacity: 0; transition: opacity var(--sedang);
+}
+.kartu-peran:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--bayang-2);
+  border-color: var(--garis-kuat);
+  background: var(--kartu);
+}
+.kartu-peran:hover::after { opacity: 1; }
+.kartu-peran .ikon-peran {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: var(--r);
+  background: var(--navy-soft); color: var(--navy);
+  margin-bottom: var(--s1);
+}
+.kartu-peran h3,
+.kartu-peran .judul-peran {
+  display: block;
+  font-size: 15px; font-weight: 700; letter-spacing: -0.012em; color: var(--tinta);
+}
+.kartu-peran .sub { font-size: 11px; font-weight: 600; color: var(--tinta-3); letter-spacing: 0.04em; text-transform: uppercase; }
+.kartu-peran p,
+.kartu-peran .teks-peran {
+  display: block;
+  font-size: 12.5px; color: var(--tinta-2); line-height: 1.55; font-weight: 500;
+}
+/* `margin-top: auto` mendorong ajakan ini ke dasar kartu. Digabung dengan
+   grid `stretch` di atas, semua tombol dalam satu baris sejajar. */
+.kartu-peran .jalan {
+  margin-top: auto;
+  padding-top: var(--s3);
+  font-size: 11.5px; font-weight: 700; color: var(--navy);
+  display: flex; align-items: center; gap: 5px;
+}
+
+/* --- daftar pilih (ganti .termal-daftar) -------------------------------- */
+.daftar-pilih { display: flex; flex-direction: column; gap: 3px; }
+.daftar-pilih button {
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 10px;
+  font-weight: 500;
+  font-size: 12px;
+  background: var(--kartu-2);
+  border-color: var(--garis-tipis);
+  gap: var(--s2);
+}
+.daftar-pilih button:hover { background: var(--kartu-3); border-color: var(--garis-kuat); }
+.daftar-pilih button.aktif { background: var(--navy-soft); border-color: var(--navy-garis); color: var(--navy); }
+.daftar-pilih button.estimasi { border-style: dashed; color: var(--tinta-3); }
+.daftar-pilih em { font-style: normal; color: var(--tinta-3); font-size: 11px; margin-left: auto; }
+
+/* --- legenda jalur (sekarang di panel, bukan melayang) ------------------ */
+.legenda { display: flex; flex-direction: column; gap: var(--s3); }
+.legenda-grup > span {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--tinta-3); display: flex; align-items: center; gap: 6px; margin-bottom: 6px;
+}
+.legenda-baris { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.legenda-baris button {
+  justify-content: flex-start; min-height: 30px; padding: 5px 8px;
+  font-size: 11.5px; font-weight: 500; background: var(--kartu-2); border-color: var(--garis-tipis);
+}
+.legenda-baris button.aktif { background: var(--navy-soft); border-color: var(--navy-garis); color: var(--navy); font-weight: 600; }
+.legenda-swatch { width: 9px; height: 9px; border-radius: 2px; flex: 0 0 auto; }
+
+/* --- mode teknis: label kode fitur -------------------------------------- */
+.kode-fitur {
+  display: none;
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  color: var(--tinta-4); letter-spacing: 0.02em;
+  padding: 1px 4px; border-radius: 3px; background: var(--kertas-2);
+}
+.teknis .kode-fitur { display: inline-block; }
+
+/* --- hanya tampil di mode teknis ---------------------------------------- */
+.khusus-teknis { display: none; }
+.teknis .khusus-teknis { display: revert; }
+.teknis .khusus-teknis.flex { display: flex; }
+
+/* ===========================================================================
+   7. TOOLTIP HOVER (kanvas)
+   ========================================================================= */
+
+.tip-hover {
+  position: fixed; z-index: 300; pointer-events: none;
+  max-width: 280px;
+  padding: 8px 11px;
+  background: var(--tinta); color: #fff;
+  border-radius: var(--r-sm);
+  box-shadow: var(--bayang-3);
+  font-size: 11.5px; line-height: 1.45;
+}
+.tip-hover b { color: #fff; display: block; font-size: 12px; margin-bottom: 2px; }
+.tip-hover .tip-ket { color: rgba(255, 255, 255, 0.72); font-family: var(--mono); font-size: 10.5px; }
+
+/* ===========================================================================
+   8. MODE PAMERAN (layar besar booth)
+   ========================================================================= */
+
+.pameran { font-size: 16px; }
+.pameran .bar-judul h2 { font-size: 18px; }
+.pameran .stat .v { font-size: 22px; }
+.pameran .label-seksi { font-size: 12px; }
+.pameran .catatan { font-size: 13px; }
+.pameran button { font-size: 14px; }
+.pameran { --sisi: 430px; }
+
+/* ===========================================================================
+   9. RESPONSIF
+   ========================================================================= */
+
+@media (max-width: 1280px) { :root { --sisi: 320px; } }
+@media (max-width: 1024px) {
+  .app { grid-template-columns: 64px 1fr; }
+  :root { --rel: 64px; }
+  .rel .rel-tautan, .rel button.rel-tautan { font-size: 0 !important; gap: 0; min-height: 46px; }
+  .rel .rel-tautan svg, .rel button.rel-tautan svg { width: 20px; height: 20px; }
+  .hal-kerja { grid-template-columns: minmax(0, 1fr); }
+  .hal-kerja .panel-sisi { display: none; }
+  .hal-kerja.sisi-paksa { grid-template-rows: 1fr auto; grid-template-columns: 1fr; }
+  .hal-kerja.sisi-paksa .panel-sisi { display: flex; border-left: 0; border-top: 1px solid var(--garis); max-height: 46vh; }
+}
+@media (max-width: 720px) {
+  .dok-isi { padding: var(--s4) var(--s4) var(--s8); }
+  .dok-kepala h1 { font-size: 20px; }
+  .grid-sisi { grid-template-columns: 1fr; }
+}

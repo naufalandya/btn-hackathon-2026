@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>LANTING-NUSA 3D — Rumah Amfibi Modular Nusantara</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #87ceeb; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from '/three.module.min.js';
+
+const params = new URLSearchParams(window.location.search);
+const view = params.get('view') || 'unit';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(view === 'cluster' ? '#a8d5f0' : '#b8dff5');
+scene.fog = new THREE.FogExp2(view === 'cluster' ? '#b8dff5' : '#cce8f8', 0.0095);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 300);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+document.body.appendChild(renderer.domElement);
+
+// Warm Tropical Lighting
+scene.add(new THREE.HemisphereLight('#e0f2fe', '#0e7490', 0.95));
+const sun = new THREE.DirectionalLight('#fff4d6', 2.2);
+sun.position.set(22, 26, 18);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.near = 2;
+sun.shadow.camera.far = 110;
+sun.shadow.camera.left = -35;
+sun.shadow.camera.right = 35;
+sun.shadow.camera.top = 35;
+sun.shadow.camera.bottom = -35;
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+
+const fill = new THREE.DirectionalLight('#bae6fd', 0.55);
+fill.position.set(-18, 12, -14);
+scene.add(fill);
+
+// Materials
+const matWater = new THREE.MeshStandardMaterial({
+  color: '#0c7fa8', roughness: 0.16, metalness: 0.35, transparent: true, opacity: 0.88
+});
+const matSeabed = new THREE.MeshStandardMaterial({ color: '#164e63', roughness: 0.95 });
+const matTimber = new THREE.MeshStandardMaterial({ color: '#8b4513', roughness: 0.72 });
+const matDarkWood = new THREE.MeshStandardMaterial({ color: '#4a2511', roughness: 0.75 });
+const matBamboo = new THREE.MeshStandardMaterial({ color: '#e6c79c', roughness: 0.65 });
+const matRoof = new THREE.MeshStandardMaterial({ color: '#7c2d12', roughness: 0.58, metalness: 0.12 });
+const matPontoon = new THREE.MeshStandardMaterial({ color: '#0369a1', roughness: 0.35, metalness: 0.15 });
+const matBio = new THREE.MeshStandardMaterial({ color: '#059669', roughness: 0.4 });
+const matSteel = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.4, metalness: 0.7 });
+const matGold = new THREE.MeshStandardMaterial({ color: '#e8a317', roughness: 0.35, metalness: 0.6 });
+const matTerra = new THREE.MeshStandardMaterial({ color: '#c25934', roughness: 0.8 });
+const matGlass = new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.1, metalness: 0.75, transparent: true, opacity: 0.7 });
+const matFoliage1 = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.85 });
+const matFoliage2 = new THREE.MeshStandardMaterial({ color: '#166534', roughness: 0.88 });
+const matWarmGlow = new THREE.MeshBasicMaterial({ color: '#fef08a' });
+
+// Water & Seabed
+const seabed = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), matSeabed);
+seabed.rotation.x = -Math.PI / 2;
+seabed.position.y = -1.6;
+scene.add(seabed);
+
+const water = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), matWater);
+water.rotation.x = -Math.PI / 2;
+water.position.y = 0;
+water.receiveShadow = true;
+scene.add(water);
+
+// Helper: Mangrove Tree
+function makeMangrove(x, z, s = 1.0) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  // Stilt mangrove roots
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const root = new THREE.Mesh(new THREE.CylinderGeometry(0.04 * s, 0.06 * s, 1.3 * s, 6), matDarkWood);
+    root.position.set(Math.cos(a) * 0.32 * s, 0.25 * s, Math.sin(a) * 0.32 * s);
+    root.rotation.z = -Math.cos(a) * 0.35;
+    root.rotation.x = Math.sin(a) * 0.35;
+    root.castShadow = true;
+    g.add(root);
+  }
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11 * s, 0.16 * s, 2.2 * s, 7), matDarkWood);
+  trunk.position.y = 1.6 * s;
+  trunk.castShadow = true;
+  g.add(trunk);
+  const crowns = [
+    [0, 3.0, 0, 1.35], [0.8, 2.6, 0.4, 0.95], [-0.7, 2.7, -0.4, 1.0], [0.2, 2.5, -0.7, 0.85]
+  ];
+  crowns.forEach(([cx, cy, cz, r], idx) => {
+    const c = new THREE.Mesh(new THREE.DodecahedronGeometry(r * s, 1), idx % 2 === 0 ? matFoliage1 : matFoliage2);
+    c.position.set(cx * s, cy * s, cz * s);
+    c.castShadow = true;
+    c.receiveShadow = true;
+    g.add(c);
+  });
+  return g;
+}
+
+// Helper: Complete Amphibious LANTING-NUSA House (6m x 6m deck + serambi)
+function makeLantingHouse(x, z, rotY = 0) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  g.rotation.y = rotY;
+
+  // 1. 4 Corner Vertical Guide Piles (anchored into seabed, rising above deck)
+  const pilePos = [[-3.35, -3.55], [3.35, -3.55], [-3.35, 3.55], [3.35, 3.55]];
+  for (const [px, pz] of pilePos) {
+    const pile = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 6.2, 10), matSteel);
+    pile.position.set(px, 1.4, pz);
+    pile.castShadow = true;
+    g.add(pile);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.14, 10), matGold);
+    cap.position.set(px, 4.52, pz);
+    g.add(cap);
+    // Sliding mooring collar around pile at deck level
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.34, 10), matGold);
+    collar.position.set(px, 0.36, pz);
+    collar.castShadow = true;
+    g.add(collar);
+  }
+
+  // 2. Buoyant Recycled HDPE Pontoon Modules underneath deck
+  for (let ix = -2.4; ix <= 2.4; ix += 1.6) {
+    for (let iz = -2.4; iz <= 2.4; iz += 2.4) {
+      const isBio = (ix > 1.5 && iz < -1.0);
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 2.0, 12), isBio ? matBio : matPontoon);
+      p.rotation.x = Math.PI / 2;
+      p.position.set(ix, -0.05, iz);
+      p.castShadow = true;
+      g.add(p);
+    }
+  }
+
+  // 3. Laminated Bamboo & Timber Floating Deck (6.6m x 7.0m)
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.24, 7.0), matTimber);
+  deck.position.y = 0.36;
+  deck.castShadow = true;
+  deck.receiveShadow = true;
+  g.add(deck);
+
+  // Serambi Front Railing (Timber slats)
+  for (let rx = -3.1; rx <= 3.1; rx += 0.5) {
+    if (Math.abs(rx) < 0.7) continue; // Entrance opening
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.85, 0.07), matDarkWood);
+    post.position.set(rx, 0.9, 3.4);
+    g.add(post);
+  }
+  const railL = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.08, 0.09), matDarkWood);
+  railL.position.set(-2.0, 1.32, 3.4);
+  g.add(railL);
+  const railR = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.08, 0.09), matDarkWood);
+  railR.position.set(2.0, 1.32, 3.4);
+  g.add(railR);
+
+  // 4. Lightweight Bamboo Composite House Core (5.6m x 5.0m, shifted slightly back for front serambi)
+  const core = new THREE.Mesh(new THREE.BoxGeometry(5.6, 2.7, 5.0), matBamboo);
+  core.position.set(0, 1.83, -0.6);
+  core.castShadow = true;
+  core.receiveShadow = true;
+  g.add(core);
+
+  // Warm interior glow strip & front timber door + glass windows
+  const door = new THREE.Mesh(new THREE.BoxGeometry(1.0, 2.1, 0.08), matDarkWood);
+  door.position.set(-0.9, 1.53, 1.92);
+  g.add(door);
+
+  const win1 = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.25, 0.08), matGlass);
+  win1.position.set(1.1, 1.9, 1.92);
+  g.add(win1);
+
+  // Terracotta ventilation louvers on left & right walls
+  for (let i = 0; i < 6; i++) {
+    const louv = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 1.8), matTerra);
+    louv.position.set(2.83, 1.45 + i * 0.24, -0.4);
+    g.add(louv);
+    const louvL = louv.clone();
+    louvL.position.x = -2.83;
+    g.add(louvL);
+  }
+
+  // Serambi Support Columns (Laminated Bamboo)
+  for (const cx of [-2.7, 0, 2.7]) {
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 2.7, 8), matDarkWood);
+    col.position.set(cx, 1.83, 3.15);
+    col.castShadow = true;
+    g.add(col);
+  }
+
+  // 5. Iconic Curved Nusantara Phinisi / Lanting Pitched Roof with wide eaves + Ridge Vent
+  const roofL = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.14, 8.2), matRoof);
+  roofL.position.set(-1.78, 3.92, 0.1);
+  roofL.rotation.z = 0.44;
+  roofL.castShadow = true;
+  roofL.receiveShadow = true;
+  g.add(roofL);
+
+  const roofR = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.14, 8.2), matRoof);
+  roofR.position.set(1.78, 3.92, 0.1);
+  roofR.rotation.z = -0.44;
+  roofR.castShadow = true;
+  roofR.receiveShadow = true;
+  g.add(roofR);
+
+  // Elevated Nusantara Ridge Vent Cap (clerestory hot air exhaust)
+  const ridgeCapL = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.10, 8.5), matDarkWood);
+  ridgeCapL.position.set(-0.42, 4.92, 0.1);
+  ridgeCapL.rotation.z = 0.35;
+  g.add(ridgeCapL);
+  const ridgeCapR = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.10, 8.5), matDarkWood);
+  ridgeCapR.position.set(0.42, 4.92, 0.1);
+  ridgeCapR.rotation.z = -0.35;
+  g.add(ridgeCapR);
+
+  // Warm veranda pendant lantern
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), matWarmGlow);
+  lamp.position.set(0, 2.85, 2.55);
+  g.add(lamp);
+
+  return g;
+}
+
+if (view === 'unit') {
+  // HERO UNIT VIEW: 1 LANTING-NUSA floating + hinged gangway + timber dock + mangroves
+  scene.add(makeLantingHouse(0, 0, 0));
+
+  // Raised Timber Boardwalk (Dermaga Komunal) in front
+  const dock = new THREE.Mesh(new THREE.BoxGeometry(14, 0.22, 2.4), matTimber);
+  dock.position.set(0, 0.85, 7.6);
+  dock.castShadow = true;
+  dock.receiveShadow = true;
+  scene.add(dock);
+  for (let dx = -6; dx <= 6; dx += 3) {
+    const dp = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 2.6, 8), matDarkWood);
+    dp.position.set(dx, -0.3, 6.7);
+    scene.add(dp);
+    const dp2 = dp.clone();
+    dp2.position.z = 8.5;
+    scene.add(dp2);
+  }
+  // Hinged Floating Gangway Ramp connecting dock to house serambi
+  const ramp = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.12, 3.1), matBamboo);
+  ramp.position.set(0, 0.60, 4.95);
+  ramp.rotation.x = 0.16;
+  ramp.castShadow = true;
+  scene.add(ramp);
+
+  // Mangroves framing the coastal scene
+  scene.add(makeMangrove(-6.5, -3.5, 1.35));
+  scene.add(makeMangrove(-8.5, 1.5, 1.1));
+  scene.add(makeMangrove(7.2, -2.5, 1.4));
+  scene.add(makeMangrove(8.8, 3.2, 1.0));
+  scene.add(makeMangrove(-4.0, -7.5, 1.5));
+  scene.add(makeMangrove(4.5, -7.0, 1.25));
+
+  camera.position.set(9.8, 5.4, 12.6);
+  camera.lookAt(0, 1.8, 0.5);
+} else {
+  // CLUSTER VIEW: Kampung Lanting Nusantara (6 houses + central boardwalk + floating pendopo + mangroves)
+  // Central Spine Boardwalk
+  const spine = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.24, 34), matTimber);
+  spine.position.set(0, 0.9, 0);
+  spine.castShadow = true;
+  spine.receiveShadow = true;
+  scene.add(spine);
+
+  // 6 Amphibious Houses flanking both sides of the boardwalk
+  const layout = [
+    [-7.8, -10, Math.PI / 2],
+    [-7.8,   0, Math.PI / 2],
+    [-7.8,  10, Math.PI / 2],
+    [ 7.8, -10, -Math.PI / 2],
+    [ 7.8,   0, -Math.PI / 2],
+    [ 7.8,  10, -Math.PI / 2],
+  ];
+  for (const [hx, hz, rot] of layout) {
+    scene.add(makeLantingHouse(hx, hz, rot));
+    // Gangway ramp from spine to each house
+    const ramp = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.12, 1.3), matBamboo);
+    ramp.position.set(hx > 0 ? 2.8 : -2.8, 0.64, hz);
+    ramp.rotation.z = hx > 0 ? -0.14 : 0.14;
+    ramp.castShadow = true;
+    scene.add(ramp);
+  }
+
+  // Central Floating Community Pendopo Pavilion at far end
+  const pendopoDeck = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.4, 0.28, 8), matTimber);
+  pendopoDeck.position.set(0, 0.55, -19.5);
+  pendopoDeck.castShadow = true;
+  scene.add(pendopoDeck);
+  const pendopoRoof = new THREE.Mesh(new THREE.ConeGeometry(5.2, 2.4, 8), matRoof);
+  pendopoRoof.position.set(0, 4.1, -19.5);
+  pendopoRoof.castShadow = true;
+  scene.add(pendopoRoof);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const pc = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.10, 2.6, 8), matDarkWood);
+    pc.position.set(Math.cos(a) * 3.5, 1.9, -19.5 + Math.sin(a) * 3.5);
+    scene.add(pc);
+  }
+
+  // Coastal Mangrove Green Belt surrounding the cluster
+  const trees = [
+    [-14, -14, 1.5], [-15, -5, 1.3], [-14, 6, 1.4], [-14, 14, 1.2],
+    [14, -14, 1.4], [15, -4, 1.5], [14, 6, 1.3], [14, 14, 1.2],
+    [-6, -23, 1.6], [6, -23, 1.5], [0, -26, 1.7]
+  ];
+  for (const [tx, tz, ts] of trees) scene.add(makeMangrove(tx, tz, ts));
+
+  camera.position.set(22, 17, 25);
+  camera.lookAt(0, 1.2, -3);
+}
+
+renderer.render(scene, camera);
+</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>BAJO-SUNDA 3D — Sunken Jakarta 2050 Semi-Submerged Sanctuary</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0c4a6e; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from '/three.module.min.js';
+
+const params = new URLSearchParams(window.location.search);
+const view = params.get('view') || 'unit';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(view === 'cluster' ? '#1e3a5f' : '#93c5fd');
+scene.fog = new THREE.FogExp2(view === 'cluster' ? '#2c4c70' : '#bae6fd', view === 'cluster' ? 0.011 : 0.012);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 300);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+// Golden-Hour / Twilight Coastal Lighting
+scene.add(new THREE.HemisphereLight(view === 'cluster' ? '#fde68a' : '#e0f2fe', '#0c4a6e', view === 'cluster' ? 0.75 : 1.0));
+const sun = new THREE.DirectionalLight('#ffedd5', view === 'cluster' ? 1.9 : 2.3);
+sun.position.set(24, 18, 20);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.near = 2;
+sun.shadow.camera.far = 120;
+sun.shadow.camera.left = -35;
+sun.shadow.camera.right = 35;
+sun.shadow.camera.top = 35;
+sun.shadow.camera.bottom = -35;
+scene.add(sun);
+
+// Materials
+const matWater = new THREE.MeshStandardMaterial({
+  color: '#0284c7', roughness: 0.12, metalness: 0.35, transparent: true, opacity: 0.62
+});
+const matSeabed = new THREE.MeshStandardMaterial({ color: '#0f2942', roughness: 0.95 });
+const matHull = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.55, metalness: 0.25 });
+const matTimber = new THREE.MeshStandardMaterial({ color: '#8b4513', roughness: 0.7 });
+const matDarkWood = new THREE.MeshStandardMaterial({ color: '#451a03', roughness: 0.75 });
+const matBamboo = new THREE.MeshStandardMaterial({ color: '#f3d8b1', roughness: 0.62 });
+const matRoof = new THREE.MeshStandardMaterial({ color: '#9a3412', roughness: 0.5, metalness: 0.15 });
+const matSolar = new THREE.MeshStandardMaterial({ color: '#1e3a8a', roughness: 0.2, metalness: 0.8 });
+const matSteel = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.35, metalness: 0.75 });
+const matGold = new THREE.MeshStandardMaterial({ color: '#f59e0b', roughness: 0.3, metalness: 0.7 });
+const matWarmGlass = new THREE.MeshStandardMaterial({
+  color: '#fde68a', emissive: '#f59e0b', emissiveIntensity: 0.85, roughness: 0.15, transparent: true, opacity: 0.88
+});
+const matAcrylic = new THREE.MeshStandardMaterial({
+  color: '#fef08a', emissive: '#fbbf24', emissiveIntensity: 0.95, roughness: 0.1, transparent: true, opacity: 0.9
+});
+const matTerra = new THREE.MeshStandardMaterial({ color: '#c25934', roughness: 0.78 });
+const matFoliage = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.85 });
+const matCoral = new THREE.MeshStandardMaterial({ color: '#14b8a6', roughness: 0.8 });
+
+// Seabed & Translucent Sea Water (so underwater lounge glows visibly beneath the waterline!)
+const seabed = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), matSeabed);
+seabed.rotation.x = -Math.PI / 2;
+seabed.position.y = -2.4;
+scene.add(seabed);
+
+const water = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), matWater);
+water.rotation.x = -Math.PI / 2;
+water.position.y = 0;
+water.receiveShadow = true;
+scene.add(water);
+
+function makeMangrove(x, z, s = 1.0) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.04 * s, 0.06 * s, 1.4 * s, 6), matDarkWood);
+    r.position.set(Math.cos(a) * 0.3 * s, 0.2 * s, Math.sin(a) * 0.3 * s);
+    r.rotation.z = -Math.cos(a) * 0.35;
+    r.rotation.x = Math.sin(a) * 0.35;
+    g.add(r);
+  }
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(0.11 * s, 0.15 * s, 2.0 * s, 7), matDarkWood);
+  t.position.y = 1.5 * s;
+  g.add(t);
+  const c = new THREE.Mesh(new THREE.DodecahedronGeometry(1.3 * s, 1), matFoliage);
+  c.position.y = 2.8 * s;
+  c.castShadow = true;
+  g.add(c);
+  return g;
+}
+
+// Complete BAJO-SUNDA Semi-Submerged Sanctuary Villa
+function makeBajoVilla(x, z, rotY = 0) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  g.rotation.y = rotY;
+
+  // 1. 4 Corner Vertical Mooring Guide Piles
+  for (const [px, pz] of [[-3.4, -3.6], [3.4, -3.6], [-3.4, 3.6], [3.4, 3.6]]) {
+    const pile = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 7.2, 10), matSteel);
+    pile.position.set(px, 1.2, pz);
+    pile.castShadow = true;
+    g.add(pile);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.16, 10), matGold);
+    cap.position.set(px, 4.82, pz);
+    g.add(cap);
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.35, 10), matGold);
+    collar.position.set(px, 0.25, pz);
+    g.add(collar);
+  }
+
+  // 2. LEVEL -1: SEMI-SUBMERGED FEROCEMENT HULL (-1.4m underwater!)
+  const hull = new THREE.Mesh(new THREE.BoxGeometry(5.8, 1.55, 6.2), matHull);
+  hull.position.y = -0.68;
+  g.add(hull);
+
+  // Glowing Panoramic Underwater Acrylic Windows (visible through clear turquoise water!)
+  const uwFront = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.85, 0.12), matAcrylic);
+  uwFront.position.set(0, -0.62, 3.12);
+  g.add(uwFront);
+  const uwSideR = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.85, 4.4), matAcrylic);
+  uwSideR.position.set(2.92, -0.62, 0);
+  g.add(uwSideR);
+  const uwSideL = uwSideR.clone();
+  uwSideL.position.x = -2.92;
+  g.add(uwSideL);
+
+  // 3. LEVEL 0: WATERLINE TIMBER SERAMBI DECK
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.24, 7.2), matTimber);
+  deck.position.y = 0.25;
+  deck.castShadow = true;
+  deck.receiveShadow = true;
+  g.add(deck);
+
+  // Main Bamboo & Glass Eco-Stay Pavilion
+  const body = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.6, 4.6), matBamboo);
+  body.position.set(0, 1.67, -0.7);
+  body.castShadow = true;
+  body.receiveShadow = true;
+  g.add(body);
+
+  // Warm Glowing Glass Frontage (Luxury Nusantara Eco-Stay vibe)
+  const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.05, 0.1), matWarmGlass);
+  frontGlass.position.set(0, 1.55, 1.62);
+  g.add(frontGlass);
+
+  // Terracotta Louver Accents on Sides
+  for (let i = 0; i < 6; i++) {
+    const lv = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.15, 2.0), matTerra);
+    lv.position.set(2.64, 1.15 + i * 0.26, -0.6);
+    g.add(lv);
+    const lv2 = lv.clone();
+    lv2.position.x = -2.64;
+    g.add(lv2);
+  }
+
+  // Serambi Front Columns
+  for (const cx of [-2.8, 2.8]) {
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 2.65, 8), matDarkWood);
+    col.position.set(cx, 1.68, 3.15);
+    col.castShadow = true;
+    g.add(col);
+  }
+
+  // 4. LEVEL +1: ICONIC PHINISI SAIL CURVED ROOF + SOLAR PV
+  const rL = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.14, 8.4), matRoof);
+  rL.position.set(-1.85, 3.78, 0.15);
+  rL.rotation.z = 0.48;
+  rL.castShadow = true;
+  g.add(rL);
+  const rR = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.14, 8.4), matRoof);
+  rR.position.set(1.85, 3.78, 0.15);
+  rR.rotation.z = -0.48;
+  rR.castShadow = true;
+  g.add(rR);
+
+  // Solar Panel Array on Right Roof Slope
+  const solar = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.08, 5.2), matSolar);
+  solar.position.set(1.95, 3.92, -0.2);
+  solar.rotation.z = -0.48;
+  g.add(solar);
+
+  // Sweeping Ridge Crest
+  const crest = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.18, 9.2), matGold);
+  crest.position.set(0, 4.90, 0.15);
+  g.add(crest);
+
+  // Artificial Coral Pods around hull underwater
+  for (const [cx, cz] of [[-4.2, 1.5], [4.2, 2.0], [3.8, -2.5]]) {
+    const cor = new THREE.Mesh(new THREE.DodecahedronGeometry(0.65, 1), matCoral);
+    cor.position.set(cx, -1.9, cz);
+    g.add(cor);
+  }
+
+  return g;
+}
+
+if (view === 'unit') {
+  scene.add(makeBajoVilla(0, 0, 0));
+  // Floating Timber Pier
+  const pier = new THREE.Mesh(new THREE.BoxGeometry(14, 0.22, 2.2), matTimber);
+  pier.position.set(0, 0.55, 7.4);
+  pier.castShadow = true;
+  scene.add(pier);
+  const ramp = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.12, 2.8), matBamboo);
+  ramp.position.set(0, 0.42, 4.9);
+  ramp.rotation.x = 0.10;
+  scene.add(ramp);
+
+  scene.add(makeMangrove(-7.0, -3.0, 1.3));
+  scene.add(makeMangrove(7.5, -2.5, 1.4));
+  scene.add(makeMangrove(-5.0, -7.5, 1.5));
+
+  camera.position.set(9.6, 4.4, 12.2);
+  camera.lookAt(0, 0.9, 0.4);
+} else {
+  // CLUSTER VIEW: Sanctuary Teluk Jakarta 2050
+  const spine = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.24, 36), matTimber);
+  spine.position.set(0, 0.65, 0);
+  spine.castShadow = true;
+  scene.add(spine);
+
+  const layout = [
+    [-8.2, -10.5, Math.PI / 2],
+    [-8.2,   0.0, Math.PI / 2],
+    [-8.2,  10.5, Math.PI / 2],
+    [ 8.2, -10.5, -Math.PI / 2],
+    [ 8.2,   0.0, -Math.PI / 2],
+    [ 8.2,  10.5, -Math.PI / 2],
+  ];
+  for (const [hx, hz, rot] of layout) {
+    scene.add(makeBajoVilla(hx, hz, rot));
+    const ramp = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.12, 1.3), matBamboo);
+    ramp.position.set(hx > 0 ? 3.0 : -3.0, 0.46, hz);
+    ramp.rotation.z = hx > 0 ? -0.10 : 0.10;
+    scene.add(ramp);
+  }
+
+  // Central Glowing Maritime Pendopo Pavilion
+  const pDeck = new THREE.Mesh(new THREE.CylinderGeometry(4.8, 4.8, 0.3, 8), matTimber);
+  pDeck.position.set(0, 0.45, -20.5);
+  scene.add(pDeck);
+  const pGlow = new THREE.Mesh(new THREE.CylinderGeometry(2.8, 2.8, 2.2, 8), matWarmGlass);
+  pGlow.position.set(0, 1.7, -20.5);
+  scene.add(pGlow);
+  const pRoof = new THREE.Mesh(new THREE.ConeGeometry(5.6, 2.5, 8), matRoof);
+  pRoof.position.set(0, 4.05, -20.5);
+  scene.add(pRoof);
+
+  for (const [tx, tz, ts] of [[-14.5, -14, 1.5], [-15, 0, 1.4], [-14.5, 13, 1.3], [14.5, -14, 1.4], [15, 0, 1.5], [14.5, 13, 1.3], [0, -27, 1.7]]) {
+    scene.add(makeMangrove(tx, tz, ts));
+  }
+
+  camera.position.set(22, 16, 25);
+  camera.lookAt(0, 0.8, -3);
+}
+
+renderer.render(scene, camera);
+</script>
+</body>
+</html>

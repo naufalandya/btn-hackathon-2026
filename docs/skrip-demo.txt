@@ -1,0 +1,114 @@
+SIGAP - SKRIP DEMO 90 DETIK
+==========================================================================
+Detik 25-60 adalah INTI. Kalau juri buru-buru, jalankan hanya itu.
+
+  [0 ]  detik  0  Dollhouse / first-person
+        "Rumah subsidi tipe 36. Hijau nyata di meja ini, biru tersimulasi."
+
+  [2 ]  detik 10  Overlay kabel as-built
+        "Tidak ada rumah subsidi yang punya dokumentasi jalur kabel seperti ini."
+
+  [J ]  detik 20  Mode jalur instalasi (dinding tembus pandang)
+
+  [1 ]  detik 40  Layer keselamatan
+        "Gas bocor: buzzer bunyi, twin merah, sirkuit dapur diputus. Penerangan TIDAK diputus."
+
+  [4 ]  detik 60  Skenario korsleting + lokalisasi segmen
+        "Bukan sekadar rumahnya bermasalah. Segmen ini, sekian meter dari panel, di dinding kamar. Itu yang dibutuhkan tukang."
+
+  [9 ]  detik 75  Portofolio 500 unit
+        "Ini yang dibeli BTN. Bukan satu rumah, tapi kesehatan seluruh agunan."
+
+--------------------------------------------------------------------------
+SEMUA HOTKEY
+--------------------------------------------------------------------------
+  [0 ]  Dollhouse / first-person
+  [1 ]  Layer keselamatan
+  [2 ]  Overlay kabel as-built
+  [3 ]  Layer termal dan udara
+  [4 ]  Skenario korsleting + lokalisasi segmen
+  [9 ]  Portofolio 500 unit
+  [H ]  Bangkitkan riwayat 24 jam (simulasi)
+  [X ]  Mode pameran (teks diperbesar)
+  [R ]  Reset demo ke state bersih (< 3 detik)
+  [J ]  Mode jalur instalasi (dinding tembus pandang)
+
+  Skenario (F112):
+  [G ]  Kebocoran regulator LPG di dapur
+  [P ]  Lonjakan sensor sesaat (ALARM PALSU, tidak boleh berbunyi)
+  [K ]  Laju kenaikan suhu cepat di kamar
+  [T ]  Suhu siang ekstrem, naik lambat (tidak boleh jadi alarm kebakaran)
+  [M ]  MCB penerangan dinaikkan ke 25A pada kabel 1,5 mm2
+  [L ]  Sambungan longgar di cabang outlet kamar 1
+  [S ]  Sumur kurang dari 2 m dari septic tank
+  [O ]  Gas bocor saat WiFi dan PLN mati
+  [I ]  Pintu dicongkel lalu gerak di ruang tamu (rumah kosong)
+
+--------------------------------------------------------------------------
+KALAU ADA YANG SALAH (F123)
+--------------------------------------------------------------------------
+  [R ]  Reset demo. State bersih, di bawah 3 detik. Pakai tanpa ragu.
+
+  Tingkat 1 - WiFi venue mati atau penuh  [SUDAH DIUJI]
+        Tidak ada yang perlu dilakukan. Twin, chatbot, dan 8 intent kritis
+        jalan penuh tanpa jaringan sejak awal -- WiFi venue memang tidak
+        dipakai.
+
+  Tingkat 2 - ESP32 utama mati  [butuh barang]
+        Tukar dengan unit kedua yang sudah di-flash. Target di bawah 30
+        detik. Registry menerimanya lewat metode yang sama, tanpa
+        konfigurasi ulang.
+
+  Tingkat 3 - Seluruh hardware mati  [SUDAH DIUJI]
+        Jalankan node simulasi penuh. Twin tetap jalan, seluruh badge jadi
+        biru. Katakan apa adanya -- lihat KALIMAT_TINGKAT_3.
+
+  Tingkat 4 - LLM tidak merespons  [SUDAH DIUJI]
+        Tidak ada yang perlu dilakukan. Delapan intent demo-kritis
+        dicocokkan di perangkat dan tidak pernah memanggil model (F102
+        aturan 2).
+
+  Tingkat 5 - Laptop crash  [butuh barang]
+        Laptop kedua, atau putar video rekaman demo live. Video wajib
+        menampilkan servo bergerak -- itu bagian yang tidak bisa
+        disimulasikan di layar.
+
+  Tingkat 6 - Listrik booth mati  [butuh barang]
+        Laptop baterai + ESP32 baterai + powerbank. Twin tidak butuh daya
+        lain.
+
+  KALAU HARDWARE MATI, BACAKAN INI -- jangan mengarang:
+    "Kotak perangkat kami sedang bermasalah, jadi ini mode simulasi
+     penuh. Semua badge biru, dan itu memang yang seharusnya Anda
+     lihat. Yang penting: node simulasi adalah klien protokol yang sama
+     dengan ESP32 -- mendaftar, mengirim telemetri, menerima perintah,
+     membalas ack. Tidak ada satu baris kode pun yang berbeda di jalur
+     ini antara simulasi dan perangkat nyata, dan itu bisa Anda periksa
+     di test paritasnya."
+
+--------------------------------------------------------------------------
+CEKLIS TAS
+--------------------------------------------------------------------------
+  [!] Laptop utama + charger  (tingkat 1,3,4)
+  [!] Laptop kedua atau tablet (minimal untuk memutar video)  (tingkat 5)
+  [!] ESP32 kedua SUDAH DI-FLASH  (tingkat 2)
+  [!] Kotak demo + komponen cadangan (servo, sensor gas, kabel)  (tingkat 2)
+  [!] Video rekaman demo live, di laptop DAN di HP  (tingkat 5)
+  [!] Skrip demo tercetak (npm run skrip)  (tingkat 1,2,3,4,5,6)
+  [+] Powerbank terisi penuh (2 buah)  (tingkat 6)
+  [+] Kabel USB data cadangan (3 buah, bukan hanya charge)  (tingkat 2)
+  [+] Hotspot HP + kuota  (tingkat 5)
+  [+] Pemantik gas (tidak dinyalakan) + cadangan  (tingkat 2)
+  [+] Deck tercetak, untuk jika semuanya gagal  (tingkat 5,6)
+  [ ] Obeng kecil, lakban, kabel tie  (tingkat 2)
+
+  [!] kritis -- demo tidak bisa jalan tanpa ini.
+
+--------------------------------------------------------------------------
+YANG TIDAK BOLEH DIKATAKAN
+--------------------------------------------------------------------------
+  Jangan pernah menyebut sistem ini mencegah kebakaran, mendeteksi
+  gangguan busur api, atau menggantikan proteksi listrik tersertifikasi.
+  Yang benar: peringatan dini pola beban, dan melengkapi proteksi yang ada.
+  Daftar lengkap: docs/features/F024-deteksi-anomali-listrik.md
+  Pemeriksa otomatis: npm run check:frasa

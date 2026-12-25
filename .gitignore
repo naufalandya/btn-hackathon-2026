@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+.env
+*.db
+*.db-journal
+.DS_Store
+fixtures/generated/
+docs/_b.txt
+docs/_batch.txt

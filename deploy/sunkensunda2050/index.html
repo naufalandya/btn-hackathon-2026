@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#04182b" />
+  <meta name="description" content="SUNKEN-SUNDA 2050 — rumah kapsul semi-bawah-air yang naik sendiri saat air pasang. Demo 3D interaktif BTN Housingpreneur Batch 3." />
+  <title>SUNKEN-SUNDA 2050 — Rumah Kapsul Semi-Bawah-Air · BTN Housingpreneur</title>
+  <style>
+    :root{
+      --ink:#eef7fd; --muted:#9fb9d2; --dim:#6f8ca8;
+      --glass:rgba(6,22,43,.82); --glass-2:rgba(8,27,51,.94);
+      --line:rgba(125,200,245,.20); --line-2:rgba(125,200,245,.38);
+      --cyan:#38bdf8; --teal:#2dd4bf; --amber:#fbbf24; --coral:#fb7185;
+      --r:16px; --r-sm:11px; --r-xs:8px;
+      --sh:0 20px 52px rgba(0,10,24,.55), 0 2px 10px rgba(0,10,24,.4);
+      --pad:16px;
+      --fs: ui-sans-serif, "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:var(--fs); background:#04182b; color:var(--ink);
+      overflow:hidden; user-select:none; -webkit-font-smoothing:antialiased;
+      font-variant-numeric:tabular-nums;
+    }
+    #stage{position:fixed;inset:0;cursor:grab;touch-action:none}
+    #stage:active{cursor:grabbing}
+
+    .card{
+      background:var(--glass); backdrop-filter:blur(18px) saturate(140%);
+      -webkit-backdrop-filter:blur(18px) saturate(140%);
+      border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh);
+    }
+    .eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+
+    .hud{
+      position:fixed; inset:0; z-index:20; pointer-events:none;
+      display:flex; flex-direction:column; justify-content:space-between;
+      padding:var(--pad); gap:10px;
+    }
+    .hud > .row{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
+    .hud .row.bottom{align-items:flex-end}
+    .hud .card, .hud button, .hud input{pointer-events:auto}
+
+    .brand{display:flex; gap:13px; padding:13px 17px 14px; max-width:440px; align-items:flex-start}
+    .brand-mark{
+      flex:0 0 auto; width:38px; height:38px; border-radius:11px; margin-top:2px;
+      background:linear-gradient(145deg,#0e5a73,#07293f);
+      border:1px solid rgba(125,211,252,.45); display:grid; place-items:center;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .brand-mark svg{width:21px;height:21px}
+    .brand h1{font-size:19.5px;font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:3px 0 4px}
+    .brand h1 span{color:var(--cyan)}
+    .brand p{font-size:11.5px;line-height:1.45;color:var(--muted)}
+    .brand p b{color:#dcecf9;font-weight:650}
+    .brand .url{
+      display:inline-flex;align-items:center;gap:5px;margin-top:7px;
+      font-size:10px;font-weight:700;letter-spacing:.03em;color:var(--teal);
+      background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.3);
+      border-radius:999px;padding:3px 9px;
+    }
+
+    .metrics{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .metric{
+      padding:9px 13px 10px;min-width:112px;border-radius:var(--r-sm);
+      background:var(--glass);backdrop-filter:blur(16px);
+      border:1px solid var(--line);box-shadow:var(--sh);pointer-events:auto;
+    }
+    .metric .val{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+    .metric .lbl{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.09em;margin-top:3px;font-weight:700}
+    .metric .sub{font-size:9.5px;color:var(--muted);margin-top:2px}
+    .metric.cyan .val{color:var(--cyan)} .metric.teal .val{color:var(--teal)}
+    .metric.amber .val{color:var(--amber)} .metric.coral .val{color:var(--coral)}
+
+    .col-left{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
+    .col-right{display:flex;flex-direction:column;gap:10px;align-items:flex-end;min-width:0}
+
+    /* section diagram */
+    .sect{padding:11px 13px 9px;width:228px}
+    .sect-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+    .sect-head .t{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .sect-head .m{font-size:9.5px;color:var(--amber);font-weight:800}
+    .sect svg{display:block;width:100%;height:auto;border-radius:var(--r-xs);background:rgba(2,14,28,.6)}
+    .sect .lv{font:800 7px var(--fs);fill:#cfe6f7;letter-spacing:.05em}
+    .sect .dim{font:700 6.5px var(--fs);fill:#6f8ca8}
+    #sect-cap{transition:transform .5s cubic-bezier(.4,0,.2,1)}
+    #sect-water{transition:transform .5s cubic-bezier(.4,0,.2,1)}
+
+    .dock{padding:12px 13px 13px;display:flex;flex-direction:column;gap:11px;max-width:min(560px,92vw)}
+    .seg{display:flex;gap:5px;background:rgba(2,14,28,.65);padding:4px;border-radius:var(--r-sm);border:1px solid var(--line)}
+    .seg button{
+      flex:1;display:flex;align-items:center;gap:8px;text-align:left;
+      background:transparent;border:1px solid transparent;border-radius:8px;
+      color:var(--muted);padding:7px 10px;cursor:pointer;font-family:inherit;
+      transition:background .18s,color .18s,border-color .18s;
+    }
+    .seg button svg{width:16px;height:16px;flex:0 0 auto;opacity:.85}
+    .seg button > span{display:block;min-width:0}
+    .seg button .n{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1.15;color:inherit}
+    .seg button .s{display:block;font-size:9px;font-weight:600;color:var(--dim);letter-spacing:.04em;margin-top:1px}
+    .seg button:hover{background:rgba(56,189,248,.1);color:#d7ecfa}
+    .seg button[aria-pressed=true]{
+      background:linear-gradient(160deg,#0e7490,#0c4a6e);color:#fff;
+      border-color:rgba(125,211,252,.5);box-shadow:0 6px 16px rgba(4,40,60,.6),inset 0 1px 0 rgba(255,255,255,.16);
+    }
+    .seg button[aria-pressed=true] .s{color:#9fd8ef}
+    .seg button[aria-pressed=true] svg{opacity:1}
+
+    .chips{display:flex;gap:6px;flex-wrap:wrap}
+    .chip{
+      display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-family:inherit;
+      background:rgba(2,14,28,.65);border:1px solid var(--line);border-radius:999px;
+      color:var(--muted);padding:6px 12px 6px 9px;font-size:10.5px;font-weight:700;transition:all .18s;
+    }
+    .chip svg{width:14px;height:14px;opacity:.8}
+    .chip:hover{border-color:var(--line-2);color:#d7ecfa;background:rgba(56,189,248,.1)}
+    .chip[aria-pressed=true]{background:rgba(45,212,191,.16);border-color:rgba(45,212,191,.55);color:#99f6e4}
+    .chip[aria-pressed=true] svg{opacity:1}
+
+    .sl{display:flex;flex-direction:column;gap:5px}
+    .sl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+    .sl .k{font-size:9.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+    .sl .v{font-size:11.5px;font-weight:800;color:var(--amber)}
+    input[type=range]{
+      -webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:99px;cursor:pointer;
+      background:linear-gradient(90deg,var(--amber) var(--p,50%), rgba(125,200,245,.22) var(--p,50%));outline:none;
+    }
+    input[type=range]::-webkit-slider-thumb{
+      -webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+      background:#fff;border:3px solid #0c4a6e;box-shadow:0 2px 6px rgba(0,0,0,.5);cursor:grab;
+    }
+    input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #0c4a6e;cursor:grab}
+    .ticks{display:flex;justify-content:space-between;font-size:8.5px;color:var(--dim);font-weight:700;margin-top:-1px}
+    .hint{font-size:9.8px;color:var(--dim);line-height:1.5;display:flex;gap:10px;flex-wrap:wrap}
+    .hint kbd{font:700 9px var(--fs);background:rgba(125,200,245,.14);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:#cfe6f7}
+
+    .narr{padding:13px 16px 14px;max-width:330px;border-left:3px solid var(--cyan)}
+    .narr .t{font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:-.01em;line-height:1.25;margin-bottom:7px}
+    .narr ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+    .narr li{font-size:11px;line-height:1.46;color:#d8e9f6;position:relative;padding-left:14px}
+    .narr li::before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 2.5px rgba(45,212,191,.18)}
+    .narr li b{color:#fff;font-weight:700}
+    .narr .ft{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:10px;color:var(--dim);line-height:1.45}
+
+    #labels{position:fixed;inset:0;z-index:12;pointer-events:none;overflow:hidden}
+    .hs{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}
+    .hs-dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;
+      background:var(--cyan);border:2px solid #fff;box-shadow:0 0 0 3px rgba(2,14,28,.6),0 0 14px rgba(56,189,248,.85)}
+    .hs.int .hs-dot{background:var(--amber);box-shadow:0 0 0 3px rgba(2,14,28,.6),0 0 14px rgba(251,191,36,.85)}
+    .hs.uw .hs-dot{background:var(--teal);box-shadow:0 0 0 3px rgba(2,14,28,.6),0 0 14px rgba(45,212,191,.85)}
+    .hs-line{position:absolute;left:4px;top:-.5px;width:16px;height:1px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,255,255,.8),rgba(255,255,255,.18))}
+    .hs-pill{
+      position:absolute;left:22px;top:0;transform:translateY(-50%);
+      background:rgba(4,18,35,.92);backdrop-filter:blur(12px);
+      border:1px solid var(--line-2);border-radius:9px;padding:5px 10px 6px;
+      white-space:nowrap;box-shadow:0 10px 26px rgba(0,10,24,.55);
+    }
+    .hs-pill .n{font-size:10.5px;font-weight:800;color:#fff;display:block;letter-spacing:-.01em}
+    .hs-pill .d{font-size:9.5px;color:var(--muted);margin-top:1px;display:block;max-width:214px;white-space:normal;line-height:1.35}
+    .hs.flip .hs-pill{left:auto;right:22px}
+    .hs.flip .hs-line{left:auto;right:4px;background:linear-gradient(270deg,rgba(255,255,255,.8),rgba(255,255,255,.18))}
+    .hs.hide{display:none}
+
+    .sheet{
+      position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:22px;
+      background:radial-gradient(90% 90% at 50% 40%,rgba(3,22,40,.74),rgba(1,10,20,.93));
+      backdrop-filter:blur(7px);transition:opacity .35s ease,visibility .35s;
+    }
+    .sheet[hidden]{display:none}
+    .sheet.out{opacity:0;visibility:hidden}
+    .sheet-in{width:min(640px,100%);max-height:88vh;overflow:auto;padding:26px 28px 24px;
+      background:var(--glass-2);border:1px solid var(--line-2);border-radius:20px;box-shadow:var(--sh)}
+    .sheet h2{font-size:21px;font-weight:800;letter-spacing:-.03em;margin:7px 0 9px}
+    .sheet h2 span{color:var(--cyan)}
+    .sheet .lead{font-size:13px;line-height:1.6;color:#cfe3f3}
+    .sheet .lead b{color:#fff}
+    .sheet .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 6px}
+    .sheet .g{background:rgba(2,14,28,.6);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+    .sheet .g .n{font-size:11px;font-weight:800;color:#fff;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+    .sheet .g .n i{width:7px;height:7px;border-radius:50%;display:block;font-style:normal}
+    .sheet .g p{font-size:10.5px;line-height:1.48;color:var(--muted)}
+    .cta{margin-top:20px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .btn-primary{
+      background:linear-gradient(160deg,#0891b2,#0c4a6e);color:#fff;border:1px solid rgba(125,211,252,.5);
+      padding:11px 22px;border-radius:11px;font:800 12.5px var(--fs);cursor:pointer;
+      box-shadow:0 10px 26px rgba(4,50,80,.55),inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .btn-primary:hover{filter:brightness(1.12)}
+    .btn-ghost{background:transparent;border:1px solid var(--line-2);color:var(--muted);padding:11px 16px;border-radius:11px;font:700 11.5px var(--fs);cursor:pointer}
+    .btn-ghost:hover{color:#fff;border-color:var(--cyan)}
+    .keys{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:10px;color:var(--dim)}
+    .keys b{font:700 9px var(--fs);background:rgba(125,200,245,.14);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#cfe6f7}
+
+    #help{
+      position:fixed;z-index:22;right:var(--pad);top:50%;transform:translateY(-50%);
+      width:34px;height:34px;border-radius:50%;cursor:pointer;
+      background:var(--glass);border:1px solid var(--line);color:var(--muted);
+      font:800 14px var(--fs);box-shadow:var(--sh);backdrop-filter:blur(14px);
+    }
+    #help:hover{color:#fff;border-color:var(--cyan)}
+
+    #loader{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#04182b;transition:opacity .5s ease;text-align:center}
+    #loader.out{opacity:0;pointer-events:none}
+    #loader .bar{width:168px;height:3px;border-radius:9px;background:rgba(125,200,245,.18);overflow:hidden;margin:14px auto 0}
+    #loader .bar i{display:block;height:100%;width:40%;border-radius:9px;background:var(--cyan);animation:sl 1.1s ease-in-out infinite}
+    @keyframes sl{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
+    #loader .t{font-size:13px;font-weight:800;letter-spacing:-.02em}
+    #loader .s{font-size:10.5px;color:var(--dim);margin-top:5px}
+    #err{position:fixed;z-index:70;left:50%;top:22px;transform:translateX(-50%);
+      background:#7f1d1d;border:1px solid #fca5a5;color:#fff;padding:11px 16px;border-radius:11px;
+      font:600 11.5px/1.5 var(--fs);max-width:min(560px,92vw);display:none;box-shadow:var(--sh)}
+
+    body.shot .hud, body.shot #help, body.shot .sheet{display:none !important}
+
+    @media (max-width:980px){ .sect{display:none} .narr{max-width:300px} .brand{max-width:330px} }
+    @media (max-width:760px){
+      :root{--pad:10px}
+      .hud .row.bottom{flex-direction:column;align-items:stretch}
+      .col-right{align-items:stretch;order:-1}
+      .narr{max-width:none}
+      .brand{max-width:none;padding:10px 13px 11px}
+      .brand h1{font-size:17px} .brand p{font-size:10.5px} .brand .url{display:none}
+      .metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:150px}
+      .metric{min-width:0;padding:7px 10px 8px}
+      .metric .val{font-size:13.5px} .metric .lbl{font-size:7.6px} .metric .sub{display:none}
+      .seg{flex-direction:column} .seg button .s{display:none}
+      .dock{max-width:none} .hint{display:none}
+      #help{top:auto;bottom:calc(var(--pad) + 2px);right:var(--pad);transform:none}
+      .hs-pill .d{display:none} .narr .ft{display:none}
+    }
+    @media (max-height:620px){ .sect{display:none} }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="labels"></div>
+
+  <div class="hud" id="hud">
+    <div class="row top">
+      <div class="brand card">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17c1.6 0 1.6 1.4 3.2 1.4S7.8 17 9.4 17s1.6 1.4 3.2 1.4S14.2 17 15.8 17s1.6 1.4 3.2 1.4S20.6 17 22 17"/>
+            <path d="M12 3v8"/><path d="M12 4.5 17 11H7Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="eyebrow">BTN Housingpreneur B3 · Rumah Nusantara</div>
+          <h1>SUNKEN-SUNDA <span>2050</span></h1>
+          <p>Rumah kapsul <b>mengapung &amp; semi-bawah-air</b> untuk pesisir Jakarta yang terus tenggelam — naik sendiri mengikuti air pasang di 4 tiang pandu.</p>
+          <span class="url">
+            <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
+            sunkensunda2050.my.id
+          </span>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric amber"><div class="val" id="m-rise">+1,5 m</div><div class="lbl">Muka air teluk</div><div class="sub" id="m-year">vs 2026</div></div>
+        <div class="metric teal"><div class="val">25,6°C</div><div class="lbl">Suhu kamar bawah</div><div class="sub">didinginkan laut, −60% AC</div></div>
+        <div class="metric cyan"><div class="val">GM +0,68 m</div><div class="lbl">Stabilitas apung</div><div class="sub">titik berat di bawah titik apung</div></div>
+        <div class="metric coral"><div class="val">Rp245 jt</div><div class="lbl">Biaya 1 unit</div><div class="sub">24 m² ruang + 35 m² dek</div></div>
+      </div>
+    </div>
+
+    <div class="row bottom">
+      <div class="col-left">
+        <div class="sect card" id="sect">
+          <div class="sect-head">
+            <div class="t">Potongan kapsul</div>
+            <div class="m" id="sect-year">2050</div>
+          </div>
+          <svg viewBox="0 0 170 200" aria-label="Potongan vertikal kapsul">
+            <!-- fixed: seabed + pile -->
+            <rect x="0" y="176" width="170" height="24" fill="rgba(60,80,95,.55)"/>
+            <path d="M0 176 Q 30 171 58 176 T 118 176 T 170 175 L170 200 L0 200Z" fill="rgba(40,58,72,.9)"/>
+            <rect x="42" y="36" width="3.4" height="141" fill="rgba(140,165,190,.55)"/>
+            <rect x="124" y="36" width="3.4" height="141" fill="rgba(140,165,190,.55)"/>
+            <text class="dim" x="4" y="190">dasar laut</text>
+            <!-- 2026 reference line -->
+            <line id="ref26" x1="0" y1="115" x2="170" y2="115" stroke="rgba(148,178,220,.45)" stroke-width="1" stroke-dasharray="4 4"/>
+            <text class="dim" x="4" y="112">air 2026</text>
+            <!-- moving water -->
+            <g id="sect-water">
+              <rect x="0" y="88" width="170" height="88" fill="rgba(14,116,170,.34)"/>
+              <path d="M0 88 q 12 -3 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 26 0" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+            </g>
+            <!-- moving capsule -->
+            <g id="sect-cap">
+              <!-- roof -->
+              <path d="M24 52 Q 85 28 146 52 L146 56 Q 85 33 24 56 Z" fill="#9a3412" stroke="#f0a81e" stroke-width="1.2"/>
+              <rect x="83" y="40" width="4" height="12" fill="#f0a81e"/>
+              <!-- posts -->
+              <rect x="40" y="56" width="2.6" height="26" fill="rgba(200,160,110,.8)"/>
+              <rect x="128" y="56" width="2.6" height="26" fill="rgba(200,160,110,.8)"/>
+              <!-- pendopo -->
+              <rect x="42" y="56" width="87" height="26" fill="rgba(125,211,252,.20)" stroke="rgba(125,211,252,.6)" stroke-width="1"/>
+              <text class="lv" x="52" y="72">PENDOPO · RUANG KELUARGA</text>
+              <!-- deck -->
+              <rect x="22" y="82" width="126" height="7" rx="2" fill="#9a4b16" stroke="#f0a81e" stroke-width="1"/>
+              <text class="lv" x="5" y="88" style="fill:#fbbf24">0</text>
+            <text class="dim" x="5" y="97">dek</text>
+            <text class="lv" x="5" y="118" style="fill:#2dd4bf">−1</text>
+              <!-- dome -->
+              <path d="M38 89 L38 102 Q 85 150 132 102 L132 89 Z" fill="rgba(30,41,59,.92)" stroke="rgba(125,211,252,.4)" stroke-width="1"/>
+              <rect x="38" y="96" width="94" height="15" fill="rgba(125,211,252,.33)" stroke="rgba(125,211,252,.75)" stroke-width="1"/>
+              <text class="lv" x="47" y="125" style="fill:#2dd4bf">KAMAR BAWAH AIR</text>
+              <text class="dim" x="47" y="134">jendela akrilik 360°</text>
+              <!-- keel -->
+              <path d="M74 137 h22 l-4 8 h-14 z" fill="#0f172a" stroke="#f0a81e" stroke-width="1"/>
+              <text class="dim" x="99" y="145">pemberat</text>
+              <!-- collars -->
+              <rect x="40" y="80" width="7.4" height="6" rx="1.6" fill="#f0a81e"/>
+              <rect x="122" y="80" width="7.4" height="6" rx="1.6" fill="#f0a81e"/>
+            </g>
+            <text class="lv" x="5" y="44" style="fill:#fbbf24">+1</text>
+            <text class="dim" x="5" y="53">atap</text>
+          </svg>
+        </div>
+
+        <div class="dock card">
+          <div class="seg" id="seg" role="group" aria-label="Sudut pandang">
+            <button id="btn-hero" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18h18"/><path d="M5 18V9l7-5 7 5v9"/><path d="M9 18v-5h6v5"/></svg>
+              <span><span class="n">Atas air</span><span class="s">Dek &amp; pendopo</span></span>
+            </button>
+            <button id="btn-dive" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8c1.6 0 1.6 1.5 3.2 1.5S6.8 8 8.4 8 10 9.5 11.6 9.5 13.2 8 14.8 8s1.6 1.5 3.2 1.5S19.6 8 21 8"/><path d="M2 14c1.6 0 1.6 1.5 3.2 1.5S6.8 14 8.4 14s1.6 1.5 3.2 1.5S13.2 14 14.8 14s1.6 1.5 3.2 1.5S19.6 14 21 14"/><path d="M2 20c1.6 0 1.6 1.5 3.2 1.5"/></svg>
+              <span><span class="n">Bawah air</span><span class="s">Kamar −1,5 m</span></span>
+            </button>
+            <button id="btn-cluster" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="17" r="3"/><path d="M9.6 9.6 11 14.6M14.4 9.6 13 14.6M10 8h4"/></svg>
+              <span><span class="n">Kampung</span><span class="s">6 unit koperasi</span></span>
+            </button>
+          </div>
+
+          <div class="chips">
+            <button class="chip" id="btn-xray" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+              Lihat ke dalam
+            </button>
+            <button class="chip" id="btn-labels" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5 10 3l11 4.5v9L10 21 3 16.5Z"/><circle cx="10" cy="12" r="2"/></svg>
+              Nama ruang
+            </button>
+            <button class="chip" id="btn-life" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M16 12c-2.5 3.5-6 5-9.5 4.5C5 15 4 13.5 4 12s1-3 2.5-4.5C10 7 13.5 8.5 16 12Z"/><path d="M16 12l4-3v6Z"/><circle cx="8.5" cy="11" r=".9" fill="currentColor"/></svg>
+              Ikan &amp; gelembung
+            </button>
+          </div>
+
+          <div class="sl">
+            <label><span class="k">Tahun &amp; kenaikan muka air Jakarta Utara</span><span class="v" id="lbl-year">2050 · +1,5 m</span></label>
+            <input type="range" id="sl-year" min="2026" max="2075" value="2050" step="1" />
+            <div class="ticks"><span>2026</span><span>2040</span><span>2050</span><span>2060</span><span>2075</span></div>
+          </div>
+
+          <div class="hint">
+            <span><kbd>Drag</kbd> putar 360°</span>
+            <span><kbd>Scroll</kbd> zoom</span>
+            <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> sudut pandang</span>
+            <span><kbd>X</kbd> lihat ke dalam</span>
+            <span><kbd>?</kbd> bantuan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="narr card" id="narr"></div>
+      </div>
+    </div>
+  </div>
+
+  <button id="help" title="Apa ini? (tekan ?)">?</button>
+
+  <div class="sheet" id="intro">
+    <div class="sheet-in">
+      <div class="eyebrow">BTN Housingpreneur Batch 3 · Kategori Rumah Nusantara</div>
+      <h2>Apa yang kamu lihat di sini? <span>SUNKEN-SUNDA 2050</span></h2>
+      <p class="lead">
+        Ini <b>maket 3D sebuah rumah untuk warga pesisir Jakarta Utara</b> — kawasan yang turun
+        ±6 cm tiap tahun dan diperkirakan terendam permanen sebelum 2050.
+        Daripada meninggikan rumah terus-menerus, rumah ini <b>dibuat mengapung</b>:
+        badannya naik-turun sendiri di 4 tiang pandu mengikuti pasang-surut, jadi lantainya
+        <b>selalu kering berapa pun tinggi airnya</b>.
+      </p>
+      <div class="grid">
+        <div class="g"><div class="n"><i style="background:#fbbf24"></i>+1 · Atap layar Phinisi</div><p>Lengkung kayu seperti layar kapal Bugis. Menadah 2,2 kWp panel surya dan memanen 1.000 L air hujan.</p></div>
+        <div class="g"><div class="n"><i style="background:#38bdf8"></i>0 · Dek &amp; pendopo</div><p>Dek kayu segi-8 ala rumah Suku Bajo + ruang keluarga terbuka berdinding kaca. Dapur, sofa, meja makan.</p></div>
+        <div class="g"><div class="n"><i style="background:#2dd4bf"></i>−1 · Kamar bawah air</div><p>Kubah ferosemen terbalik dengan jendela akrilik 360°. Air laut 25–26°C mendinginkan kamar tanpa AC.</p></div>
+        <div class="g"><div class="n"><i style="background:#fb7185"></i>Pemberat &amp; tiang pandu</div><p>Lunas berat di dasar kapsul menjaga agar tidak terguling; 4 tiang menahan agar tidak hanyut.</p></div>
+      </div>
+      <p class="lead" style="margin-top:14px;font-size:12px">
+        <b>Cara pakai:</b> geser slider <b>tahun</b> untuk melihat air naik dan rumahnya ikut naik;
+        klik <b>Bawah air</b> untuk menyelam ke kamar bawah; tekan <b>“Lihat ke dalam”</b>
+        untuk menembus dinding dan melihat seluruh isi rumah beserta namanya.
+      </p>
+      <div class="cta">
+        <button class="btn-primary" id="intro-go">Mulai jelajahi rumahnya</button>
+        <button class="btn-ghost" id="intro-tour">Putar otomatis</button>
+      </div>
+      <div class="keys">
+        <span><b>1 2 3</b> sudut pandang</span><span><b>X</b> lihat ke dalam</span>
+        <span><b>L</b> nama ruang</span><span><b>R</b> putar otomatis</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="loader">
+    <div>
+      <div class="t">SUNKEN-SUNDA 2050</div>
+      <div class="s">Menyiapkan maket 3D…</div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+  <div id="err"></div>
+
+  <script>
+    window.addEventListener('error', e => {
+      const n = document.getElementById('err');
+      n.style.display = 'block';
+      n.textContent = 'Gagal memuat demo 3D: ' + (e.message || e.type) + ' — pastikan file three.module.min.js ada di folder yang sama.';
+      document.getElementById('loader').classList.add('out');
+    });
+  </script>
+
+  <script type="module">
+    import * as THREE from './three.module.min.js';
+
+    /* ========== shorthands ========== */
+    const $ = id => document.getElementById(id);
+    const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+    const CY = (rt, rb, h, s = 16, o, op, l) => new THREE.CylinderGeometry(rt, rb, h, s, 1, !!o, op, l);
+    const SP = (r, a = 16, b = 12) => new THREE.SphereGeometry(r, a, b);
+    const mat = o => new THREE.MeshStandardMaterial(o);
+    function M(geo, material, x = 0, y = 0, z = 0, parent) {
+      const m = new THREE.Mesh(geo, material);
+      m.position.set(x, y, z);
+      m.castShadow = true; m.receiveShadow = true;
+      (parent || scene).add(m);
+      return m;
+    }
+
+    const params = new URLSearchParams(location.search);
+    const shot = params.get('shot');   // hero | dive | cluster | interior
+    if (shot) document.body.classList.add('shot');
+
+    /* ========== textures ========== */
+    function woodTex(base, grain, planks, rep = 1) {
+      const c = document.createElement('canvas'); c.width = c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+      const pw = 512 / planks;
+      for (let i = 0; i < planks; i++) {
+        g.fillStyle = i % 2 ? 'rgba(0,0,0,.07)' : 'rgba(255,255,255,.05)';
+        g.fillRect(i * pw, 0, pw, 512);
+        g.strokeStyle = 'rgba(30,12,0,.36)'; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(i * pw, 0); g.lineTo(i * pw, 512); g.stroke();
+      }
+      g.strokeStyle = grain; g.globalAlpha = .2;
+      for (let y = 0; y < 512; y += 6) {
+        g.beginPath(); g.moveTo(0, y); g.lineTo(512, y + (Math.random() - .5) * 9); g.stroke();
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep);
+      t.colorSpace = THREE.SRGBColorSpace; return t;
+    }
+    function solarTex() {
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = '#0b1c42'; g.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 8; j++) {
+        g.fillStyle = '#122a5c'; g.fillRect(i * 42.6 + 2, j * 32 + 2, 38, 28);
+        g.strokeStyle = 'rgba(120,180,255,.5)'; g.lineWidth = 1.2;
+        g.strokeRect(i * 42.6 + 2, j * 32 + 2, 38, 28);
+      }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    }
+
+    /* ========== renderer / scene ========== */
+    const stage = $('stage');
+    const scene = new THREE.Scene();
+    const SKY = 0x9ec9e4, SKY_DUSK = 0x7fb4d6, UNDER = 0x0b5c80;
+    scene.background = new THREE.Color(SKY);
+    scene.fog = new THREE.FogExp2(SKY, 0.009);
+
+    const camera = new THREE.PerspectiveCamera(44, innerWidth / innerHeight, 0.1, 220);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.16;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    stage.appendChild(renderer.domElement);
+
+    const hemi = new THREE.HemisphereLight(0xcdeafd, 0x07324a, 0.95); scene.add(hemi);
+    const sun = new THREE.DirectionalLight(0xfff0d8, 1.8);
+    sun.position.set(15, 22, 13); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.left = -14; sun.shadow.camera.right = 14;
+    sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -14;
+    sun.shadow.camera.far = 70; sun.shadow.bias = -0.0006;
+    scene.add(sun);
+    const rim = new THREE.DirectionalLight(0x4cc3f7, 0.7); rim.position.set(-14, 8, -12); scene.add(rim);
+
+    /* ========== materials ========== */
+    const texDeck   = woodTex('#a0531b', '#5c2808', 14, 3);
+    const texTimber = woodTex('#c08a4a', '#6b3f14', 10, 1);
+    const texBamboo = woodTex('#edd2a0', '#bb873c', 18, 1);
+    const texSail   = woodTex('#9a3412', '#5c1808', 9, 1);
+    const texSolar  = solarTex();
+
+    const ferroMat   = mat({ color: 0x33475f, roughness: .66, metalness: .18 });
+    const ferroInMat = mat({ color: 0x526c8c, roughness: .8 });
+    const deckMat    = mat({ color: 0xffffff, map: texDeck, roughness: .62 });
+    const timberMat  = mat({ color: 0xffffff, map: texTimber, roughness: .6 });
+    const bambooMat  = mat({ color: 0xffffff, map: texBamboo, roughness: .55 });
+    const sailMat    = mat({ color: 0xffffff, map: texSail, roughness: .5, side: THREE.DoubleSide });
+    const sailUnder  = mat({ color: 0xd8b98a, roughness: .78, side: THREE.DoubleSide });
+    const goldMat    = mat({ color: 0xf0a81e, metalness: .7, roughness: .24 });
+    const pileMat    = mat({ color: 0x8c9bab, metalness: .55, roughness: .38 });
+    const chromeMat  = mat({ color: 0xd8dee8, metalness: .9, roughness: .18 });
+    const darkMat    = mat({ color: 0x0f172a, roughness: .7 });
+    const whiteMat   = mat({ color: 0xf5f8fb, roughness: .3 });
+    const linenMat   = mat({ color: 0xf8fafc, roughness: .95 });
+    const blanketMat = mat({ color: 0x0e7490, roughness: .92 });
+    const pillowMat  = mat({ color: 0xfef3c7, roughness: .95 });
+    const sofaMat    = mat({ color: 0x0f766e, roughness: .9 });
+    const sofa2Mat   = mat({ color: 0x115e59, roughness: .9 });
+    const skinMat    = mat({ color: 0xd8a47f, roughness: .85 });
+    const shirtA     = mat({ color: 0xb45309, roughness: .9 });
+    const shirtB     = mat({ color: 0x1d4ed8, roughness: .9 });
+    const shirtC     = mat({ color: 0xbe123c, roughness: .9 });
+    const hairMat    = mat({ color: 0x1c1917, roughness: .9 });
+    const leafMat    = mat({ color: 0x15803d, roughness: .88 });
+    const acrylicMat = new THREE.MeshPhysicalMaterial({ color: 0x9fdcff, transparent: true, opacity: .22, roughness: .03, metalness: .05, side: THREE.DoubleSide });
+    const glassMat   = new THREE.MeshPhysicalMaterial({ color: 0xbfeaff, transparent: true, opacity: .16, roughness: .05, metalness: .05, side: THREE.DoubleSide });
+    const solarMat   = mat({ color: 0xffffff, map: texSolar, metalness: .7, roughness: .2 });
+    const lampMat    = mat({ color: 0xfff3cd, emissive: 0xfcd34d, emissiveIntensity: 1.3 });
+
+    /* ========== sea & seabed ========== */
+    const SEABED = -4.9;
+    const seabed = M(new THREE.PlaneGeometry(260, 260, 1, 1), mat({ color: 0x123349, roughness: .96 }), 0, SEABED, 0);
+    seabed.rotation.x = -Math.PI / 2; seabed.castShadow = false;
+    // sandy patch under the capsule
+    const sand = M(new THREE.CircleGeometry(16, 40), mat({ color: 0x2b5169, roughness: .95 }), 0, SEABED + .02, 0);
+    sand.rotation.x = -Math.PI / 2; sand.castShadow = false;
+
+    const waterGeo = new THREE.PlaneGeometry(260, 260, 56, 56);
+    const waterMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0f7ab0, transparent: true, opacity: .74, roughness: .14, metalness: .35,
+      side: THREE.DoubleSide, clearcoat: .6, clearcoatRoughness: .2
+    });
+    const water = new THREE.Mesh(waterGeo, waterMat);
+    water.rotation.x = -Math.PI / 2; scene.add(water);
+
+    /* ========== drowned Jakarta skyline ========== */
+    (function skyline() {
+      const g = new THREE.Group(); scene.add(g);
+      const bm = mat({ color: 0x0e2f4a, roughness: .86, transparent: true, opacity: .42 });
+      const lm = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+      for (let i = 0; i < 26; i++) {
+        const a = -Math.PI * .92 + (i / 25) * Math.PI * .84;
+        const r = 66 + (i % 4) * 7;
+        const h = 7 + ((i * 19) % 20), w = 2.4 + (i % 3) * 1.2;
+        const b = M(B(w, h, w), bm, Math.cos(a) * r, h / 2 - 4.4, Math.sin(a) * r, g);
+        b.castShadow = false;
+        if (i % 2 === 0) M(B(w * .55, .3, w * .55), lm, b.position.x, h - 4.5, b.position.z, g).castShadow = false;
+      }
+    })();
+
+    /* =========================================================
+       CAPSULE BUILDER
+       ========================================================= */
+    const floaters = [];      // groups that ride the water
+    const ghostMats = [];     // {m, hi, lo}
+    function registerGhost(m, lo) {
+      if (!ghostMats.some(g => g.m === m)) { ghostMats.push({ m, hi: m.opacity, lo }); m.transparent = true; }
+      return m;
+    }
+
+    function person(parent, x, y, z, rot, shirt, pose) {
+      const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rot; parent.add(g);
+      if (pose === 'sit') {
+        M(new THREE.CapsuleGeometry(.14, .3, 6, 12), shirt, 0, .72, 0, g);
+        M(SP(.125, 16, 12), skinMat, 0, 1.0, 0, g);
+        M(SP(.129, 16, 12), hairMat, 0, 1.04, -.02, g).scale.set(1, .7, 1);
+        M(new THREE.CapsuleGeometry(.08, .3, 6, 10), darkMat, .1, .46, .2, g).rotation.x = Math.PI / 2.1;
+        M(new THREE.CapsuleGeometry(.08, .3, 6, 10), darkMat, -.1, .46, .2, g).rotation.x = Math.PI / 2.1;
+        M(new THREE.CapsuleGeometry(.07, .26, 6, 10), darkMat, .1, .2, .38, g);
+        M(new THREE.CapsuleGeometry(.07, .26, 6, 10), darkMat, -.1, .2, .38, g);
+      } else {
+        M(new THREE.CapsuleGeometry(.08, .62, 6, 10), darkMat, .11, .42, 0, g);
+        M(new THREE.CapsuleGeometry(.08, .62, 6, 10), darkMat, -.11, .42, 0, g);
+        M(new THREE.CapsuleGeometry(.155, .42, 6, 14), shirt, 0, 1.08, 0, g);
+        M(new THREE.CapsuleGeometry(.055, .4, 6, 10), shirt, .22, 1.06, 0, g).rotation.z = .12;
+        M(new THREE.CapsuleGeometry(.055, .4, 6, 10), shirt, -.22, 1.06, 0, g).rotation.z = -.12;
+        M(SP(.128, 16, 12), skinMat, 0, 1.45, 0, g);
+        M(SP(.132, 16, 12), hairMat, 0, 1.49, -.02, g).scale.set(1, .72, 1);
+      }
+      return g;
+    }
+
+    function buildCapsule(cx, cz, scale, hero) {
+      const root = new THREE.Group();
+      root.position.set(cx, 0, cz); root.scale.setScalar(scale);
+      scene.add(root);
+
+      /* --- 4 fixed guide piles (slim, stop just above max tide) --- */
+      for (const px of [-2.95, 2.95]) for (const pz of [-2.95, 2.95]) {
+        M(CY(.085, .095, 7.8, 12), pileMat, px, -1.0, pz, root);
+        M(CY(.145, .125, .2, 12), goldMat, px, 2.9, pz, root);
+      }
+
+      const floater = new THREE.Group(); root.add(floater); floaters.push(floater);
+
+      /* --- sliding collars --- */
+      for (const px of [-2.95, 2.95]) for (const pz of [-2.95, 2.95]) {
+        M(CY(.2, .2, .34, 14), goldMat, px, .2, pz, floater);
+        M(B(.95, .1, .14), goldMat, px * .905, .2, pz * .905, floater).rotation.y = -Math.atan2(pz, px);
+      }
+
+      /* =========== LEVEL −1 · UNDERWATER CHAMBER =========== */
+      // inverted catenary ferrocement bowl
+      const bowl = M(new THREE.SphereGeometry(2.95, 36, 18, 0, Math.PI * 2, Math.PI * .66, Math.PI * .34), ferroMat, 0, .02, 0, floater);
+      bowl.scale.set(1, .92, 1);
+      // inner shell so the room reads as enclosed
+      const bowlIn = M(new THREE.SphereGeometry(2.80, 32, 16, 0, Math.PI * 2, Math.PI * .68, Math.PI * .32), ferroInMat, 0, .02, 0, floater);
+      bowlIn.scale.set(1, .92, 1); bowlIn.material.side = THREE.BackSide;
+
+      // 360° acrylic viewport + mullions (fills the gap between dome rim and deck)
+      M(CY(2.42, 2.60, 1.30, 36, true), acrylicMat, 0, -.64, 0, floater);
+      registerGhost(acrylicMat, .07);
+      for (let m = 0; m < 10; m++) {
+        const a = (m / 10) * Math.PI * 2;
+        const rib = M(B(.1, 1.34, .13), ferroMat, Math.cos(a) * 2.52, -.64, Math.sin(a) * 2.52, floater);
+        rib.rotation.y = -a;
+      }
+      M(new THREE.TorusGeometry(2.44, .07, 8, 36), goldMat, 0, -.02, 0, floater).rotation.x = Math.PI / 2;
+      M(new THREE.TorusGeometry(2.60, .07, 8, 36), goldMat, 0, -1.30, 0, floater).rotation.x = Math.PI / 2;
+
+      // ballast keel
+      M(CY(1.3, .9, .38, 22), darkMat, 0, -2.76, 0, floater);
+      M(new THREE.TorusGeometry(1.32, .055, 8, 26), goldMat, 0, -2.56, 0, floater).rotation.x = Math.PI / 2;
+
+      if (hero) {
+        /* ---- underwater room fit-out ---- */
+        const uw = new THREE.Group(); floater.add(uw);
+        const UY = -1.95;                       // lantai kamar: tinggi bersih ~2,0 m ke dek
+        M(CY(2.0, 1.86, .1, 32), deckMat, 0, UY, 0, uw);
+        M(CY(2.0, 2.0, .02, 32), mat({ color: 0xcdc3ae, roughness: .98 }), .15, UY + .06, .1, uw);
+
+        // round bed + headboard niche
+        M(CY(.98, 1.02, .3, 24), mat({ color: 0x6b4423, roughness: .7 }), .5, UY + .2, .35, uw);
+        M(CY(.92, .92, .18, 24), linenMat, .5, UY + .41, .35, uw);
+        M(CY(.93, .93, .14, 24, false, 0, Math.PI * 1.15), blanketMat, .5, UY + .46, .35, uw);
+        M(B(.52, .16, .34), pillowMat, .22, UY + .55, -.3, uw).rotation.y = .3;
+        M(B(.52, .16, .34), pillowMat, .82, UY + .55, -.22, uw).rotation.y = -.2;
+        M(CY(1.05, 1.05, .9, 24, true, Math.PI * 1.1, Math.PI * .55), mat({ color: 0x7c5a33, roughness: .7 }), .5, UY + .6, .35, uw);
+
+        // bedside table + lamp
+        M(CY(.22, .2, .42, 14), mat({ color: 0x6b4423, roughness: .7 }), -.55, UY + .21, -.25, uw);
+        M(SP(.13, 14, 12), lampMat, -.55, UY + .55, -.25, uw);
+
+        // built-in bench along the window
+        M(CY(1.86, 1.80, .34, 32, true, Math.PI * .15, Math.PI * .8), mat({ color: 0x8a6b43, roughness: .75 }), 0, UY + .17, 0, uw);
+        M(CY(1.84, 1.80, .16, 32, true, Math.PI * .15, Math.PI * .8), sofaMat, 0, UY + .4, 0, uw);
+        for (let i = 0; i < 4; i++) {
+          const a = Math.PI * .28 + i * .42;
+          M(B(.3, .28, .12), [pillowMat, sofa2Mat, pillowMat, sofa2Mat][i], Math.cos(a) * 1.66, UY + .58, Math.sin(a) * 1.66, uw).rotation.y = -a;
+        }
+
+        // study nook
+        M(B(.86, .05, .42), timberMat, -1.5, UY + .72, .5, uw).rotation.y = .9;
+        M(B(.05, .7, .05), chromeMat, -1.66, UY + .37, .72, uw);
+        M(B(.05, .7, .05), chromeMat, -1.3, UY + .3, .28, uw);
+        M(B(.26, .02, .34), mat({ color: 0xb6bec9, metalness: .6, roughness: .3 }), -1.5, UY + .76, .5, uw).rotation.y = .9;
+
+        // spiral stair to the deck
+        const stair = new THREE.Group(); stair.position.set(-1.0, 0, -1.0); uw.add(stair);
+        M(CY(.11, .11, 2.9, 12), chromeMat, 0, UY + 1.45, 0, stair);
+        for (let i = 0; i < 13; i++) {
+          const a = i * .5, y = UY + .19 + i * .19;
+          const tr = M(B(.78, .05, .3), timberMat, Math.cos(a) * .42, y, Math.sin(a) * .42, stair);
+          tr.rotation.y = -a;
+        }
+        // deck hatch opening ring
+        M(new THREE.TorusGeometry(.72, .05, 8, 22), goldMat, -1.0, .04, -1.0, floater).rotation.x = Math.PI / 2;
+
+        // pendant lantern + lights
+        M(CY(.012, .012, .8, 6), chromeMat, .5, UY + 1.5, .35, uw);
+        M(SP(.22, 16, 14), lampMat, .5, UY + 1.08, .35, uw);
+        const uwLight = new THREE.PointLight(0xffc96b, 7.5, 10); uwLight.position.set(.3, UY + .95, .2); uw.add(uwLight);
+        const uwGlow = new THREE.PointLight(0x7dd3fc, 3.4, 12); uwGlow.position.set(0, UY + .5, 2.4); uw.add(uwGlow);
+        const uwFill = new THREE.PointLight(0xfff0cf, 3.0, 8); uwFill.position.set(-1.1, UY + 1.1, -.9); uw.add(uwFill);
+
+        // person gazing out of the window
+        person(uw, -.1, UY + .05, 1.5, Math.PI, shirtB, 'stand');
+      }
+
+      /* =========== LEVEL 0 · DECK =========== */
+      const deck = M(CY(3.5, 3.4, .26, 8), deckMat, 0, .16, 0, floater);
+      M(new THREE.TorusGeometry(3.46, .05, 6, 8), goldMat, 0, .3, 0, floater).rotation.set(Math.PI / 2, 0, Math.PI / 8);
+      // railing
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+        if (i === 2) continue;                    // opening toward the pier
+        M(B(.09, .95, .09), timberMat, Math.cos(a) * 3.24, .76, Math.sin(a) * 3.24, floater).rotation.y = -a;
+      }
+      for (const ry of [.62, 1.02]) {
+        const ring = M(new THREE.TorusGeometry(3.24, .035, 6, 8), timberMat, 0, ry, 0, floater);
+        ring.rotation.set(Math.PI / 2, 0, Math.PI / 8);
+      }
+
+      /* =========== LEVEL 0 · PENDOPO (living pavilion) =========== */
+      const PH = 2.25;                              // post height
+      const PR = 2.08;                              // pendopo radius
+      // timber kerb + floor
+      M(CY(PR + .06, PR + .06, .12, 8), timberMat, 0, .33, 0, floater);
+      M(CY(PR, PR, .04, 8), deckMat, 0, .4, 0, floater);
+      // 8 corner posts
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+        M(B(.12, PH, .12), timberMat, Math.cos(a) * PR, .4 + PH / 2, Math.sin(a) * PR, floater).rotation.y = -a;
+      }
+      // glass skin + OPEN octagonal ring beam (a solid disc would hide the whole room)
+      M(CY(PR, PR, PH - .5, 8, true), glassMat, 0, .4 + (PH - .5) / 2 + .2, 0, floater);
+      registerGhost(glassMat, .05);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const beam = M(B(PR * .82, .14, .18), timberMat, Math.cos(a) * PR, .4 + PH, Math.sin(a) * PR, floater);
+        beam.rotation.y = -a + Math.PI / 2;
+      }
+      M(CY(PR - .02, PR - .02, .34, 8), bambooMat, 0, .57, 0, floater);     // low solid balustrade
+
+      if (hero) {
+        const pd = new THREE.Group(); floater.add(pd);
+        const DY = .42;
+        // rattan rug
+        M(CY(1.3, 1.3, .02, 24), mat({ color: 0xd9c9a3, roughness: .98 }), .2, DY + .02, .25, pd);
+        // low sofa facing the sea
+        M(B(1.7, .22, .78), sofaMat, .25, DY + .2, 1.0, pd);
+        M(B(1.7, .5, .18), sofa2Mat, .25, DY + .45, 1.38, pd);
+        M(B(.18, .42, .78), sofaMat, -.52, DY + .34, 1.0, pd);
+        M(B(.18, .42, .78), sofaMat, 1.02, DY + .34, 1.0, pd);
+        M(B(.3, .28, .12), pillowMat, -.1, DY + .46, 1.28, pd).rotation.z = .16;
+        M(B(.3, .28, .12), mat({ color: 0xfb923c, roughness: .9 }), .6, DY + .46, 1.28, pd).rotation.z = -.14;
+        // low table
+        M(B(.8, .05, .5), timberMat, .25, DY + .36, .3, pd);
+        for (const lx of [-.1, .6]) for (const lz of [.12, .48])
+          M(B(.05, .34, .05), darkMat, .25 + (lx - .25), DY + .18, lz, pd);
+        M(CY(.09, .07, .14, 12), whiteMat, .1, DY + .45, .3, pd);
+        M(CY(.09, .07, .14, 12), whiteMat, .4, DY + .45, .3, pd);
+        // kitchenette along the back
+        M(B(1.9, .82, .56), mat({ color: 0x1f3b55, roughness: .45 }), -.1, DY + .41, -1.4, pd);
+        M(B(1.94, .06, .6), whiteMat, -.1, DY + .85, -1.4, pd);
+        M(B(.46, .08, .34), chromeMat, -.72, DY + .85, -1.4, pd);
+        M(CY(.02, .02, .26, 8), chromeMat, -.72, DY + .99, -1.52, pd);
+        M(B(.5, .04, .34), darkMat, .36, DY + .88, -1.4, pd);
+        for (const bx of [.22, .5]) M(CY(.09, .09, .03, 12), darkMat, bx, DY + .91, -1.4, pd);
+        // upper shelf + jars
+        M(B(1.5, .04, .24), timberMat, -.1, DY + 1.42, -1.6, pd);
+        for (let i = 0; i < 4; i++)
+          M(CY(.06, .06, .16, 10), mat({ color: [0xf59e0b, 0xfcd34d, 0xfb7185, 0x34d399][i], roughness: .5 }), -.6 + i * .32, DY + 1.52, -1.6, pd);
+        // dining spot
+        M(CY(.46, .46, .05, 20), timberMat, -1.25, DY + .66, .6, pd);
+        M(CY(.06, .06, .64, 10), darkMat, -1.25, DY + .33, .6, pd);
+        M(CY(.28, .28, .04, 16), darkMat, -1.25, DY + .02, .6, pd);
+        for (const [sx, sz] of [[-1.25, 1.16], [-1.72, .35]]) {
+          M(CY(.16, .16, .05, 12), timberMat, sx, DY + .42, sz, pd);
+          M(CY(.05, .05, .4, 8), darkMat, sx, DY + .2, sz, pd);
+          M(CY(.15, .15, .03, 12), darkMat, sx, DY + .01, sz, pd);
+        }
+        // plant + lantern
+        M(CY(.18, .14, .3, 14), mat({ color: 0xb45309, roughness: .8 }), 1.5, DY + .15, -.5, pd);
+        for (let i = 0; i < 6; i++) {
+          const a = i * 1.1, h = .5 + (i % 3) * .2;
+          const l = M(B(.12, h, .03), leafMat, 1.5 + Math.cos(a) * .1, DY + .32 + h / 2, -.5 + Math.sin(a) * .1, pd);
+          l.rotation.z = Math.cos(a) * .44; l.rotation.x = Math.sin(a) * .44;
+        }
+        M(CY(.012, .012, .5, 6), chromeMat, .2, DY + 1.74, .3, pd);
+        M(CY(.2, .1, .22, 14, true), goldMat, .2, DY + 1.4, .3, pd);
+        M(SP(.07, 10, 8), lampMat, .2, DY + 1.34, .3, pd);
+        const pdLight = new THREE.PointLight(0xffd7a0, 2.0, 7); pdLight.position.set(.2, DY + 1.2, .3); pd.add(pdLight);
+
+        // two people living here
+        person(pd, -.3, DY, .95, .2, shirtA, 'sit');
+        person(pd, 1.35, DY, 1.55, -1.1, shirtC, 'stand');
+      }
+
+      /* =========== LEVEL +1 · PHINISI SAIL ROOF =========== */
+      // 8 posts carrying the roof
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+        M(B(.09, .95, .09), timberMat, Math.cos(a) * (PR - .02), .4 + PH + .47, Math.sin(a) * (PR - .02), floater).rotation.y = -a;
+      }
+      const roofGeo = new THREE.PlaneGeometry(6.9, 5.8, 26, 20);
+      const rp = roofGeo.attributes.position;
+      for (let i = 0; i < rp.count; i++) {
+        const x = rp.getX(i), y = rp.getY(i);
+        rp.setZ(i, 1.0 * (1 - Math.abs(x) / 3.55) + .064 * y * y);
+      }
+      roofGeo.computeVertexNormals();
+      const roofTop = M(roofGeo, sailMat, 0, 3.05, 0, floater);
+      roofTop.rotation.x = -Math.PI / 2;
+      registerGhost(sailMat, .26);
+      const roofBot = M(roofGeo, sailUnder, 0, 2.98, 0, floater);
+      roofBot.rotation.x = -Math.PI / 2; roofBot.castShadow = false;
+      registerGhost(sailUnder, .2);
+      M(B(.2, .2, 6.0), goldMat, 0, 4.1, 0, floater);
+      M(CY(.055, .055, 7.0, 8), timberMat, 0, 3.8, 0, floater).rotation.x = Math.PI / 2;
+
+      const solar = M(B(1.8, .06, 3.0), solarMat, 1.55, 3.70, 0, floater);
+      solar.rotation.z = -.3;
+      // rainwater tank on the deck
+      M(CY(.34, .34, .95, 16), mat({ color: 0x1e4034, roughness: .7 }), -2.6, .82, 1.5, floater);
+      M(CY(.37, .37, .07, 16), darkMat, -2.6, 1.33, 1.5, floater);
+
+      /* =========== reef on the seabed =========== */
+      const reefCols = [0x10b981, 0x14b8a6, 0x38bdf8, 0xf59e0b, 0xf43f5e, 0xa78bfa];
+      for (let r = 0; r < 10; r++) {
+        const a = (r / 10) * Math.PI * 2 + .3, rad = 5.2 + (r % 3) * .9;
+        const c = reefCols[r % reefCols.length];
+        const reef = M(new THREE.DodecahedronGeometry(.3 + (r % 3) * .12, 1),
+          mat({ color: c, roughness: .8, emissive: c, emissiveIntensity: .1 }),
+          Math.cos(a) * rad, SEABED + .32, Math.sin(a) * rad, root);
+        reef.castShadow = false;
+        if (r % 3 === 0) {
+          const fan = M(B(.06, .9, .7), mat({ color: 0xf472b6, roughness: .8, emissive: 0xdb2777, emissiveIntensity: .12 }),
+            Math.cos(a) * (rad + .6), SEABED + .5, Math.sin(a) * (rad + .6), root);
+          fan.rotation.y = -a; fan.castShadow = false;
+        }
+      }
+      return root;
+    }
+
+    /* ========== build hero + cluster ========== */
+    const hero = buildCapsule(0, 0, 1, true);
+    const clusterRefs = [];
+    for (const [x, z] of [[-10.2, -6.2], [10.2, -6.2], [-11.4, 5.0], [11.4, 5.0], [0, -12.8]])
+      clusterRefs.push(buildCapsule(x, z, .9, false));
+
+    /* ========== timber pier (cluster view) ========== */
+    const pier = new THREE.Group(); scene.add(pier);
+    // spine runs only between the capsules, never through one
+    M(B(2.1, .24, 6.7), deckMat, 0, .16, -6.55, pier);
+    M(B(23.0, .24, 1.9), deckMat, 0, .16, -6.2, pier);
+    for (let i = -2; i <= 2; i++) {
+      M(B(.13, 1.0, .13), timberMat, -1.0, .72, -6.55 + i * 1.5, pier);
+      M(B(.13, 1.0, .13), timberMat, 1.0, .72, -6.55 + i * 1.5, pier);
+    }
+    for (const ry of [.7, 1.08]) {
+      M(B(.07, .07, 6.7), timberMat, -1.0, ry, -6.55, pier);
+      M(B(.07, .07, 6.7), timberMat, 1.0, ry, -6.55, pier);
+      M(B(23.0, .07, .07), timberMat, 0, ry, -7.1, pier);
+      M(B(23.0, .07, .07), timberMat, 0, ry, -5.3, pier);
+    }
+    for (let i = -7; i <= 7; i++) {
+      M(B(.13, 1.0, .13), timberMat, i * 1.55, .72, -7.1, pier);
+      M(B(.13, 1.0, .13), timberMat, i * 1.55, .72, -5.3, pier);
+    }
+
+    /* ========== water-level gauge ========== */
+    const gauge = new THREE.Group(); gauge.position.set(9.6, 0, 5.6); scene.add(gauge);
+    M(CY(.05, .06, 7.6, 10), mat({ color: 0x8c9bab, metalness: .55, roughness: .38 }), 0, -1.1, 0, gauge);
+    const staffW = whiteMat, staffR = mat({ color: 0xe11d48, roughness: .55 });
+    for (let i = 0; i < 13; i++) {
+      const y = -3.0 + i * .5;
+      M(B(.2, .5, .03), i % 2 ? staffR : staffW, .13, y, .04, gauge);
+    }
+    const gaugeBand = M(B(.34, .06, .1), mat({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: .9 }), .13, 0, .09, gauge);
+
+    /* ========== mangrove belt (far out, fades near camera) ========== */
+    const mangroves = [];
+    function addMangrove(x, z, s) {
+      const g = new THREE.Group(); g.position.set(x, -1.15, z); g.scale.setScalar(s); scene.add(g);
+      const ms = [];
+      const rm = mat({ color: 0x6b4423, roughness: .9, transparent: true, opacity: 1 }); ms.push(rm);
+      for (let i = 0; i < 8; i++) {
+        const r = M(CY(.05, .09, 3.0, 5), rm, Math.cos(i * .8) * .5, -.7, Math.sin(i * .8) * .5, g);
+        r.rotation.z = (i % 2 ? .28 : -.28); r.rotation.x = (i % 3 ? .2 : -.2);
+      }
+      for (let k = 0; k < 3; k++) {
+        const cm = mat({ color: k % 2 ? 0x047857 : 0x10b981, roughness: .88, transparent: true, opacity: 1 }); ms.push(cm);
+        M(new THREE.DodecahedronGeometry(1.25 - k * .2, 1), cm, (k - 1) * .55, 1.5 + k * .35, (k % 2 ? .3 : -.3), g);
+      }
+      mangroves.push({ g, ms });
+    }
+    [[-17.5, 7.5, 1.1], [17.5, 7.8, 1.0], [-20, -5, 1.05], [20, -5, .95],
+     [-18.5, -15, 1.0], [18.5, -15, 1.05], [0, 16.5, 1.1], [-9, 17, .9], [9, 17, .95]
+    ].forEach(([x, z, s]) => addMangrove(x, z, s));
+
+    /* ========== fish + bubbles ========== */
+    const life = new THREE.Group(); scene.add(life);
+    const fishes = [];
+    const fishCols = [0xfbbf24, 0x38bdf8, 0xfb7185, 0x34d399, 0xa78bfa];
+    for (let i = 0; i < 18; i++) {
+      const g = new THREE.Group();
+      const fm = mat({ color: fishCols[i % 5], emissive: fishCols[i % 5], emissiveIntensity: .32, roughness: .6 });
+      const body = M(new THREE.ConeGeometry(.07, .26, 7), fm, 0, 0, 0, g); body.rotation.z = Math.PI / 2; body.castShadow = false;
+      const tail = M(new THREE.ConeGeometry(.06, .13, 4), fm, -.17, 0, 0, g); tail.rotation.z = -Math.PI / 2; tail.castShadow = false;
+      const fin = M(B(.07, .1, .015), fm, 0, .06, 0, g); fin.castShadow = false;
+      life.add(g);
+      g.userData = { r: 3.1 + Math.random() * 2.6, a: Math.random() * 6.28, y: -1.0 - Math.random() * 2.4, sp: .006 + Math.random() * .008, tail };
+      fishes.push(g);
+    }
+    const bubbles = [];
+    const bubbleMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: .5 });
+    for (let i = 0; i < 30; i++) {
+      const b = new THREE.Mesh(SP(.032 + Math.random() * .026, 6, 5), bubbleMat);
+      b.castShadow = false; life.add(b);
+      b.userData = { x: (Math.random() - .5) * 9, z: (Math.random() - .5) * 9, y: SEABED + Math.random() * 4, sp: .012 + Math.random() * .016 };
+      bubbles.push(b);
+    }
+
+    /* =========================================================
+       LABELS
+       ========================================================= */
+    const labelLayer = $('labels');
+    const V = new THREE.Vector3(), tmp = new THREE.Vector3();
+    const hotspots = [];
+
+    // Leader-line layout: nudge colliding pills down and re-aim their leader lines,
+    // so a dense annotation never turns into an unreadable pile.
+    function placeLabels(items, W) {
+      items.sort((a, b) => a.sy - b.sy);
+      const placed = [];
+      for (const it of items) {
+        const h = it.h;
+        if (!h.ph) h.ph = h.pill.offsetHeight || 34;   // measured once, reset on resize
+        let dy = 0;
+        for (let k = 0; k < 26; k++) {
+          let hit = false;
+          for (const q of placed)
+            if (Math.abs(it.sy + dy - q.y) < (h.ph + q.h) / 2 + 7 && Math.abs(it.sx - q.x) < 244) { hit = true; break; }
+          if (!hit) break;
+          dy += 12;
+        }
+        placed.push({ x: it.sx, y: it.sy + dy, h: h.ph });
+        const flip = it.sx > W - 268;
+        h.el.style.transform = `translate(${it.sx.toFixed(1)}px,${it.sy.toFixed(1)}px)`;
+        h.el.classList.toggle('flip', flip);
+        h.el.style.zIndex = String(2000 - Math.round(it.dist * 20));
+        h.el.style.opacity = it.dim ? '.45' : '1';
+        h.pill.style.top = dy.toFixed(0) + 'px';
+        const ang = Math.atan2(dy, 18) * (flip ? -1 : 1);
+        h.line.style.width = Math.hypot(18, dy).toFixed(1) + 'px';
+        h.line.style.transformOrigin = flip ? '100% 50%' : '0 50%';
+        h.line.style.transform = `rotate(${ang.toFixed(3)}rad)`;
+      }
+    }
+
+    function HS(o) {
+      const el = document.createElement('div');
+      el.className = 'hs ' + (o.kind || 'ext');
+      el.innerHTML = `<span class="hs-dot"></span><span class="hs-line"></span>
+        <span class="hs-pill"><span class="n">${o.n}</span>${o.d ? `<span class="d">${o.d}</span>` : ''}</span>`;
+      labelLayer.appendChild(el);
+      const h = { el, pill: el.querySelector('.hs-pill'), line: el.querySelector('.hs-line'), ...o };
+      hotspots.push(h); return h;
+    }
+    const F = floaters[0];   // hero floater — most labels ride it
+    HS({ n: 'Atap layar Phinisi', d: 'Lengkung kayu khas kapal Bugis + panel surya 2,2 kWp', kind: 'ext', o: F, off: [-1.9, 3.5, 0], on: ['hero', 'cluster'] });
+    HS({ n: 'Panel surya 2,2 kWp', d: 'Listrik mandiri + baterai 10 kWh', kind: 'ext', o: F, off: [1.55, 3.75, 0], on: ['hero'] });
+    HS({ n: 'Pendopo · ruang keluarga', d: 'Sofa, dapur, meja makan — berdinding kaca menghadap laut', kind: 'ext', o: F, off: [0, 1.6, 2.3], on: ['hero'] });
+    HS({ n: 'Dek kayu segi-8 ala Suku Bajo', d: 'Teras 35 m² untuk jemur, memancing, menambat perahu', kind: 'ext', o: F, off: [-3.0, .4, 1.6], on: ['hero', 'cluster'] });
+    HS({ n: 'Tiang pandu + kolar luncur', d: 'Kapsul naik-turun bebas, tapi tidak bisa hanyut', kind: 'ext', o: F, off: [2.95, 1.6, 2.95], on: ['hero'] });
+    HS({ n: 'Jendela akrilik 50 mm', d: 'Panorama 360° ke terumbu buatan', kind: 'uw', o: F, off: [0, -.64, 2.62], on: ['hero', 'dive'] });
+    HS({ n: 'Kamar bawah air', d: 'Kasur bundar, bangku jendela, meja baca — suhu stabil 25–26 °C', kind: 'uw', o: F, off: [.2, -1.35, -.6], on: ['dive'], needInt: true });
+    HS({ n: 'Tangga putar', d: 'Satu-satunya penghubung dek dan kamar bawah', kind: 'uw', o: F, off: [-1.0, -1.1, -1.0], on: ['dive'], needInt: true });
+    HS({ n: 'Lunas pemberat', d: 'Titik berat di bawah titik apung → kapsul tidak terguling', kind: 'uw', o: F, off: [0, -2.85, 0], on: ['dive', 'hero'] });
+    HS({ n: 'Terumbu buatan', d: 'Reef-ball beton: rumah ikan + pemecah gelombang', kind: 'uw', p: [3.3, SEABED + .5, 2.2], on: ['dive'] });
+    HS({ n: 'Muka air saat ini', d: 'Geser slider tahun untuk melihat air naik', kind: 'int', o: gaugeBand, off: [.35, .1, 0], on: ['hero', 'dive', 'cluster'] });
+    HS({ n: 'Dermaga kayu bersama', d: 'Menghubungkan unit-unit ke daratan & pasar ikan', kind: 'ext', p: [-7.5, 1.2, -6.2], on: ['cluster'] });
+    HS({ n: 'Sabuk mangrove', d: 'Peredam ombak alami milik koperasi warga', kind: 'ext', p: [-17.5, 2.6, 7.5], on: ['cluster'] });
+
+    /* =========================================================
+       STATE
+       ========================================================= */
+    let view = 'hero', xray = false, lifeOn = true, labelsOn = true, autoRot = false;
+    let year = 2050, rise = 1.49, seaLevel = 0, ghost = 0, targetGhost = 0;
+
+    const VIEWS = {
+      hero: {
+        t: 'ATAS AIR — DEK, PENDOPO & ATAP PHINISI',
+        li: [
+          '<b>Dek kayu segi-8</b> seluas 35 m² — teras serbaguna ala rumah panggung Suku Bajo.',
+          '<b>Pendopo berdinding kaca</b> berisi dapur, sofa, dan meja makan, terbuka ke laut.',
+          '<b>Atap layar Phinisi</b> menadah panel surya 2,2 kWp & memanen 1.000 L air hujan.',
+          '<b>4 tiang pandu</b> membuat kapsul naik-turun mengikuti pasang, tanpa pernah hanyut.'
+        ],
+        ft: '24 m² ruang tertutup + 35 m² dek terbuka, ditumpuk di 3 lantai — setara rumah tipe 36 beserta halamannya.'
+      },
+      dive: {
+        t: 'BAWAH AIR — KAMAR UTAMA DI KEDALAMAN −1,5 M',
+        li: [
+          '<b>Kubah ferosemen terbalik</b> dengan jendela akrilik 50 mm mengelilingi 360°.',
+          'Isinya kamar sungguhan: <b>kasur bundar, bangku jendela, meja baca, tangga putar</b>.',
+          'Air laut 25–26 °C mendinginkan dinding kubah → <b>hemat ±60% biaya AC</b>.',
+          '<b>Lunas pemberat</b> di dasar menahan kapsul tetap tegak saat ombak.'
+        ],
+        ft: 'Pemandangan terumbu buatan jadi daya tarik eco-stay — sumber penghasilan tambahan.'
+      },
+      cluster: {
+        t: 'KAMPUNG APUNG 2050 — 6 UNIT MILIK KOPERASI',
+        li: [
+          '<b>6 kapsul</b> dirangkai dermaga kayu bersama menuju daratan dan pasar ikan.',
+          '<b>Sabuk mangrove</b> mengelilingi kampung sebagai peredam ombak alami.',
+          'Dikelola <b>koperasi warga pesisir</b>, dibiayai lewat skema KUR / KPR BTN.',
+          'Tiap unit bisa disewakan sebagian sebagai <b>eco-stay</b> untuk menutup cicilan.'
+        ],
+        ft: 'Model relokasi tanpa menggusur: warga tetap di laut yang jadi sumber nafkahnya.'
+      }
+    };
+
+    function setSliderFill(el) {
+      el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%');
+    }
+    const id2 = n => n.toFixed(1).replace('.', ',');
+
+    function setYear(y) {
+      year = y;
+      rise = (y - 2026) * 0.062;
+      seaLevel = rise - 1.49;                       // 2050 = datum 0
+      $('lbl-year').textContent = `${y} · +${id2(rise)} m`;
+      $('m-rise').textContent = `+${id2(rise)} m`;
+      $('m-year').textContent = y <= 2026 ? 'kondisi hari ini' : `proyeksi ${y}`;
+      $('sect-year').textContent = y;
+      const dy = (-seaLevel * 18).toFixed(1);
+      $('sect-cap').setAttribute('transform', `translate(0,${dy})`);
+      $('sect-water').setAttribute('transform', `translate(0,${dy})`);
+    }
+
+    function renderNarr() {
+      const v = VIEWS[view];
+      $('narr').innerHTML = `<div class="t">${v.t}</div><ul>${v.li.map(x => `<li>${x}</li>`).join('')}</ul><div class="ft">${v.ft}</div>`;
+    }
+
+    const camState = { yaw: .74, pitch: .3, dist: 13.6, lookY: .7, lookZ: 0 };
+    const camGoal = { yaw: .74, pitch: .3, dist: 13.6, lookY: .7, lookZ: 0 };
+
+    function setView(v) {
+      view = v;
+      for (const k of ['hero', 'dive', 'cluster']) $('btn-' + k).setAttribute('aria-pressed', String(k === v));
+      const cl = v === 'cluster';
+      clusterRefs.forEach(c => c.visible = cl);
+      pier.visible = cl;
+      if (v === 'hero') {
+        camGoal.pitch = .24; camGoal.dist = 14.2; camGoal.lookY = 1.0; camGoal.lookZ = 0;
+        scene.fog.density = .0135;
+      } else if (v === 'dive') {
+        camGoal.pitch = -.04; camGoal.dist = 8.2; camGoal.lookY = -1.05; camGoal.lookZ = 0;
+        scene.fog.density = .028;
+      } else {
+        camGoal.pitch = .42; camGoal.dist = 31; camGoal.lookY = .6; camGoal.lookZ = -4.2;
+        scene.fog.density = .011;
+      }
+      renderNarr();
+    }
+
+    function setXray(v) {
+      xray = v; targetGhost = v ? 1 : 0;
+      $('btn-xray').setAttribute('aria-pressed', String(v));
+    }
+
+    /* ========== UI wiring ========== */
+    $('btn-hero').onclick = () => setView('hero');
+    $('btn-dive').onclick = () => setView('dive');
+    $('btn-cluster').onclick = () => setView('cluster');
+    $('btn-xray').onclick = () => setXray(!xray);
+    $('btn-labels').onclick = () => { labelsOn = !labelsOn; $('btn-labels').setAttribute('aria-pressed', String(labelsOn)); };
+    $('btn-life').onclick = () => { lifeOn = !lifeOn; $('btn-life').setAttribute('aria-pressed', String(lifeOn)); life.visible = lifeOn; };
+    $('sl-year').oninput = e => { setYear(+e.target.value); setSliderFill(e.target); };
+
+    const intro = $('intro');
+    // ?intro=0 melewati kartu pembuka (berguna untuk mode kios saat presentasi)
+    if (params.get('intro') === '0') intro.hidden = true;
+    const closeIntro = () => { intro.classList.add('out'); setTimeout(() => intro.hidden = true, 380); };
+    $('intro-go').onclick = closeIntro;
+    $('intro-tour').onclick = () => { autoRot = true; closeIntro(); };
+    $('help').onclick = () => { intro.hidden = false; requestAnimationFrame(() => intro.classList.remove('out')); };
+    intro.addEventListener('click', e => { if (e.target === intro) closeIntro(); });
+
+    addEventListener('keydown', e => {
+      const k = e.key.toLowerCase();
+      if (k === '1') setView('hero');
+      else if (k === '2') setView('dive');
+      else if (k === '3') setView('cluster');
+      else if (k === 'x') setXray(!xray);
+      else if (k === 'l') $('btn-labels').click();
+      else if (k === 'f') $('btn-life').click();
+      else if (k === 'r') autoRot = !autoRot;
+      else if (k === '?' || k === '/') $('help').click();
+      else if (k === 'escape' && !intro.hidden) closeIntro();
+    });
+
+    /* ========== camera control ========== */
+    let drag = false, px = 0, py = 0, moved = 0;
+    stage.addEventListener('pointerdown', e => { drag = true; moved = 0; px = e.clientX; py = e.clientY; stage.setPointerCapture(e.pointerId); });
+    addEventListener('pointerup', () => drag = false);
+    addEventListener('pointermove', e => {
+      if (!drag) return;
+      moved += Math.abs(e.clientX - px) + Math.abs(e.clientY - py);
+      if (moved > 6) autoRot = false;
+      camGoal.yaw -= (e.clientX - px) * .007;
+      camGoal.pitch = Math.max(-.35, Math.min(1.15, camGoal.pitch + (e.clientY - py) * .006));
+      px = e.clientX; py = e.clientY;
+    });
+    stage.addEventListener('wheel', e => { camGoal.dist = Math.max(5.2, Math.min(42, camGoal.dist + e.deltaY * .013)); }, { passive: true });
+    let pinch = 0;
+    stage.addEventListener('touchmove', e => {
+      if (e.touches.length !== 2) return;
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      if (pinch) camGoal.dist = Math.max(5.2, Math.min(42, camGoal.dist - (d - pinch) * .04));
+      pinch = d;
+    }, { passive: true });
+    stage.addEventListener('touchend', () => pinch = 0);
+
+    /* ========== boot ========== */
+    setSliderFill($('sl-year'));
+    setYear(2050);
+    setView('hero');
+    if (shot) {
+      intro.hidden = true;
+      if (shot === 'dive') setView('dive');
+      else if (shot === 'cluster') setView('cluster');
+      else if (shot === 'interior') { setXray(true); camGoal.pitch = .14; camGoal.dist = 10.5; ghost = 1; }
+      Object.assign(camState, camGoal);
+    }
+
+    /* ========== animation ========== */
+    let clock = 0, first = true;
+    const bgTmp = new THREE.Color();
+    function animate() {
+      requestAnimationFrame(animate);
+      clock += .016;
+
+      // ocean surface
+      const wp = waterGeo.attributes.position;
+      for (let i = 0; i < wp.count; i++) {
+        const x = wp.getX(i), y = wp.getY(i);
+        wp.setZ(i, Math.sin(x * .26 + clock * 1.6) * .1 + Math.cos(y * .22 + clock * 1.2) * .08);
+      }
+      wp.needsUpdate = true;
+
+      water.position.y += (seaLevel - water.position.y) * .07;
+      const bob = Math.sin(clock * 1.35) * .05;
+      const roll = Math.sin(clock * .9) * .007;
+      for (const f of floaters) { f.position.y = water.position.y + bob; f.rotation.z = roll; f.rotation.x = roll * .6; }
+      pier.position.y = water.position.y;
+      gaugeBand.position.y = water.position.y;
+
+      // in the dive view the guide piles would cut straight across the room
+      const pileA = view === 'dive' ? .28 : 1;
+      pileMat.opacity += (pileA - pileMat.opacity) * .08;
+      pileMat.transparent = pileMat.opacity < .99;
+
+      // ghosting
+      ghost += (targetGhost - ghost) * .09;
+      for (const g of ghostMats) {
+        g.m.opacity = g.hi - (g.hi - g.lo) * ghost;
+        g.m.depthWrite = g.m.opacity > .9;
+      }
+      for (const m of [ferroMat, ferroInMat, deckMat, bambooMat]) {
+        m.opacity = 1 - .58 * ghost;
+        m.transparent = ghost > .01;
+        m.depthWrite = m.opacity > .9;
+      }
+
+      // fish + bubbles
+      if (lifeOn) {
+        for (const f of fishes) {
+          const u = f.userData;
+          u.a += u.sp;
+          f.position.set(Math.cos(u.a) * u.r, water.position.y + u.y + Math.sin(clock * 2 + u.a) * .13, Math.sin(u.a) * u.r);
+          f.rotation.y = -u.a;
+          u.tail.rotation.y = Math.sin(clock * 12 + u.a) * .38;
+        }
+        for (const b of bubbles) {
+          const u = b.userData;
+          u.y += u.sp;
+          if (u.y > water.position.y - .12) u.y = SEABED + .2;
+          b.position.set(u.x + Math.sin(clock + u.y) * .11, u.y, u.z);
+        }
+      }
+
+      // camera
+      if (autoRot) camGoal.yaw += .0025;
+      for (const k of ['yaw', 'pitch', 'dist', 'lookY', 'lookZ'])
+        camState[k] += (camGoal[k] - camState[k]) * .1;
+
+      const baseY = water.position.y;
+      camera.position.set(
+        Math.sin(camState.yaw) * Math.cos(camState.pitch) * camState.dist,
+        Math.sin(camState.pitch) * camState.dist + baseY + (view === 'dive' ? .2 : 1.2),
+        Math.cos(camState.yaw) * Math.cos(camState.pitch) * camState.dist + camState.lookZ
+      );
+      camera.lookAt(0, baseY + camState.lookY, camState.lookZ);
+
+      // underwater tint
+      const under = camera.position.y < water.position.y + .15;
+      scene.background.lerp(bgTmp.setHex(under ? UNDER : (view === 'cluster' ? SKY_DUSK : SKY)), .07);
+      scene.fog.color.copy(scene.background);
+      scene.fog.density += ((under ? .028 : (view === 'cluster' ? .011 : .0135)) - scene.fog.density) * .07;
+      hemi.intensity += ((under ? .85 : .95) - hemi.intensity) * .07;
+      sun.intensity += ((under ? .95 : 1.8) - sun.intensity) * .07;
+
+      // fade mangroves standing between camera and the capsule
+      const camR = Math.hypot(camera.position.x, camera.position.z);
+      for (const mg of mangroves) {
+        const d = camera.position.distanceTo(mg.g.position);
+        const t = d < camR * .78 ? .1 : 1;
+        for (const m of mg.ms) { m.opacity += (t - m.opacity) * .14; m.transparent = m.opacity < .99; }
+      }
+
+      // labels
+      const W = innerWidth, H = innerHeight;
+      const vis = [];
+      for (const h of hotspots) {
+        let show = labelsOn && (!h.on || h.on.includes(view));
+        if (show && h.needInt && ghost < .3 && view !== 'dive') show = false;
+        if (show && h.kind === 'ext' && ghost > .7) show = false;
+        if (!show) { h.el.classList.add('hide'); continue; }
+        if (h.o) { h.o.getWorldPosition(tmp); tmp.x += h.off[0]; tmp.y += h.off[1]; tmp.z += h.off[2]; V.copy(tmp); }
+        else V.set(h.p[0], h.p[1], h.p[2]);
+        const dist = V.distanceTo(camera.position);
+        V.project(camera);
+        if (V.z > 1 || Math.abs(V.x) > 1.08 || Math.abs(V.y) > 1.08) { h.el.classList.add('hide'); continue; }
+        h.el.classList.remove('hide');
+        vis.push({ h, sx: (V.x * .5 + .5) * W, sy: (-V.y * .5 + .5) * H, dist, dim: dist > 34 });
+      }
+      placeLabels(vis, W);
+
+      renderer.render(scene, camera);
+      if (first) {
+        first = false;
+        $('loader').classList.add('out');
+        setTimeout(() => $('loader').style.display = 'none', 600);
+      }
+    }
+    animate();
+
+    addEventListener('resize', () => {
+      for (const h of hotspots) h.ph = 0;
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+  </script>
+</body>
+</html>

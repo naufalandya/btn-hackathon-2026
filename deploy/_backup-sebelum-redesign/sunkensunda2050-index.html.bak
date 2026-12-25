@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUNKEN-SUNDA 2050 — Semi-Underwater Nusantara Sanctuary · BTN Housingpreneur</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { overflow: hidden; background: #021324; color: #f8fafc; user-select: none; }
+    #canvas-wrap { position: fixed; inset: 0; cursor: grab; }
+    #canvas-wrap:active { cursor: grabbing; }
+    .hud {
+      position: fixed; z-index: 10; pointer-events: none;
+      inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 18px;
+    }
+    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .brand {
+      pointer-events: auto; background: rgba(7, 25, 52, 0.84); backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 16px; padding: 13px 18px; max-width: 410px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+    }
+    .brand .tag { font-size: 10px; font-weight: 800; letter-spacing: 1.4px; color: #38bdf8; text-transform: uppercase; }
+    .brand h1 { font-size: 20px; font-weight: 800; color: #ffffff; margin: 2px 0; }
+    .brand p { font-size: 11.5px; color: #cbd5e1; line-height: 1.4; }
+    .metrics { pointer-events: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .metric {
+      background: rgba(7, 25, 52, 0.84); backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.34); border-radius: 14px; padding: 10px 14px; min-width: 116px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .metric .val { font-size: 17px; font-weight: 800; color: #38bdf8; }
+    .metric .lbl { font-size: 9.8px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px; }
+    .controls {
+      pointer-events: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+    }
+    .panel {
+      background: rgba(7, 25, 52, 0.88); backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.36); border-radius: 16px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 11px; box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    button {
+      border: 1px solid rgba(148, 163, 184, 0.32); background: rgba(15, 42, 74, 0.92); color: #e2e8f0;
+      padding: 8px 13px; border-radius: 10px; font-size: 11.8px; font-weight: 700; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    button:hover { background: rgba(56, 189, 248, 0.24); border-color: #38bdf8; transform: translateY(-1px); }
+    button.active { background: linear-gradient(135deg, #0284c7, #0f766e); border-color: #7dd3fc; color: #ffffff; box-shadow: 0 0 18px rgba(2,132,199,0.55); }
+    .slider-group { display: flex; flex-direction: column; gap: 4px; min-width: 300px; }
+    .slider-group label { font-size: 11.5px; color: #e0f2fe; font-weight: 700; display: flex; justify-content: space-between; }
+    input[type=range] { accent-color: #fbbf24; width: 100%; cursor: pointer; }
+    .mode-desc {
+      pointer-events: auto; background: rgba(7, 25, 52, 0.88); backdrop-filter: blur(14px);
+      border-left: 4px solid #38bdf8; border-radius: 12px; padding: 11px 15px; max-width: 355px;
+      font-size: 11.5px; color: #e2e8f0; line-height: 1.42; box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+    }
+    .mode-desc strong { color: #fbbf24; display: block; margin-bottom: 3px; font-size: 12.5px; }
+    .hint { font-size: 10px; color: #94a3b8; }
+    body.shot-mode .hud { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div class="hud">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="tag">BTN Housingpreneur Batch 3 · Rumah Nusantara</div>
+        <h1>SUNKEN-SUNDA 2050</h1>
+        <p>Kapsul Semi-Underwater Kubah Catenary × Layar Phinisi × Suku Bajo · <b>sunkensunda2050.my.id</b></p>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="val" id="m-rise">+1,5 m</div><div class="lbl">Muka Air Teluk</div></div>
+        <div class="metric"><div class="val" style="color:#34d399">25,6 °C</div><div class="lbl">Hydro-Thermal (-60% AC)</div></div>
+        <div class="metric"><div class="val" style="color:#fbbf24">GM +0,68m</div><div class="lbl">Stabilitas (G &lt; B)</div></div>
+        <div class="metric"><div class="val">Rp245 Jt</div><div class="lbl">180× vs Dubai</div></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="panel">
+        <div class="btn-row">
+          <button id="btn-hero" class="active">01 · ATAS AIR (PHINISI)</button>
+          <button id="btn-dive">02 · DIVE BAWAH AIR (-1,5 m)</button>
+          <button id="btn-cluster">03 · SANCTUARY 2050 (6 VILLA)</button>
+        </div>
+        <div class="slider-group">
+          <label><span>Simulasi Kenaikan Air Jakarta Utara</span><span id="lbl-year" style="color:#fbbf24">Tahun 2050 (+1,5 m)</span></label>
+          <input type="range" id="sl-year" min="2026" max="2075" value="2050" step="1" />
+        </div>
+        <div class="hint">Drag mouse untuk putar 360° · Scroll untuk Zoom · Klik DIVE untuk menyelam ke kamar bawah air!</div>
+      </div>
+      <div class="mode-desc" id="mode-desc">
+        <strong>KAPSUL SEMI-UNDERWATER NUSANTARA</strong>
+        Geser slider Tahun 2026→2075 untuk melihat kapsul naik otomatis di 4 Tiang Tambat Lanting, atau klik <b>DIVE BAWAH AIR</b> untuk menatap kamar bawah air &amp; taman karang!
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from './three.module.min.js';
+
+    const params = new URLSearchParams(location.search);
+    const shot = params.get('shot'); // 'hero' | 'dive' | 'cluster' | null
+    if (shot) document.body.classList.add('shot-mode');
+
+    // Procedural Textures
+    function makeWoodTex(base = '#92400e', grain = '#5c2405') {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 12; i++) {
+        g.fillStyle = i % 2 ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.05)';
+        g.fillRect(i * 42.6, 0, 42.6, 512);
+        g.strokeStyle = 'rgba(30,10,0,0.35)'; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(i * 42.6, 0); g.lineTo(i * 42.6, 512); g.stroke();
+      }
+      g.strokeStyle = grain; g.globalAlpha = 0.2;
+      for (let y = 0; y < 512; y += 6) {
+        g.beginPath(); g.moveTo(0, y); g.lineTo(512, y + (Math.random()-0.5)*8); g.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeSolarTex() {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = '#0c1e4a'; g.fillRect(0, 0, 256, 256);
+      g.strokeStyle = '#38bdf8'; g.lineWidth = 1.5;
+      for (let i = 0; i <= 6; i++) { g.beginPath(); g.moveTo(i*42.6, 0); g.lineTo(i*42.6, 256); g.stroke(); }
+      for (let j = 0; j <= 8; j++) { g.beginPath(); g.moveTo(0, j*32); g.lineTo(256, j*32); g.stroke(); }
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+    }
+
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b3b60);
+    scene.fog = new THREE.FogExp2(0x0b3b60, 0.014);
+
+    const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 180);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    wrap.appendChild(renderer.domElement);
+
+    // Rich Tropical Golden-Hour & Underwater Lighting
+    const hemi = new THREE.HemisphereLight(0xbae6fd, 0x062840, 0.92);
+    scene.add(hemi);
+    const sun = new THREE.DirectionalLight(0xffedd5, 1.75);
+    sun.position.set(16, 20, 14);
+    sun.castShadow = true;
+    scene.add(sun);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.65);
+    rimLight.position.set(-14, 8, -12);
+    scene.add(rimLight);
+
+    // Seabed with subtle ripples
+    const seabed = new THREE.Mesh(
+      new THREE.PlaneGeometry(180, 180),
+      new THREE.MeshStandardMaterial({ color: 0x0a2235, roughness: 0.96 })
+    );
+    seabed.rotation.x = -Math.PI / 2;
+    seabed.position.y = -4.6;
+    scene.add(seabed);
+
+    // Animated Wavy Translucent Ocean Surface!
+    const waterGeo = new THREE.PlaneGeometry(180, 180, 48, 48);
+    const waterMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0284c7, transparent: true, opacity: 0.54,
+      roughness: 0.12, metalness: 0.18, side: THREE.DoubleSide
+    });
+    const waterMesh = new THREE.Mesh(waterGeo, waterMat);
+    waterMesh.rotation.x = -Math.PI / 2;
+    scene.add(waterMesh);
+
+    // Distant Sunken Jakarta 2050 Skyline Silhouette on the Horizon!
+    const skylineGroup = new THREE.Group();
+    const bldgMat = new THREE.MeshStandardMaterial({ color: 0x0f2942, roughness: 0.85, transparent: true, opacity: 0.72 });
+    const winLightMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+    for (let i = 0; i < 22; i++) {
+      const ang = -Math.PI * 0.85 + (i / 21) * Math.PI * 0.7;
+      const rad = 58 + (i % 3) * 6;
+      const bh = 6 + ((i * 19) % 18);
+      const bw = 2.2 + (i % 3) * 1.1;
+      const bldg = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bw), bldgMat);
+      bldg.position.set(Math.cos(ang) * rad, bh / 2 - 4.2, Math.sin(ang) * rad);
+      skylineGroup.add(bldg);
+      if (i % 2 === 0) {
+        const beacon = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.6, 0.35, bw * 0.6), winLightMat);
+        beacon.position.set(bldg.position.x, bh - 4.3, bldg.position.z);
+        skylineGroup.add(beacon);
+      }
+    }
+    scene.add(skylineGroup);
+
+    // Materials
+    const deckWoodTex   = makeWoodTex('#9a4b16', '#5c2808');
+    const bambooTex     = makeWoodTex('#f3d59b', '#c28538');
+    const phinisiTex    = makeWoodTex('#9a3412', '#5c1808');
+    const solarTex      = makeSolarTex();
+
+    const ferocementMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.68, metalness: 0.18 });
+    const deckWoodMat   = new THREE.MeshStandardMaterial({ map: deckWoodTex, roughness: 0.58 });
+    const bambooMat     = new THREE.MeshStandardMaterial({ map: bambooTex, roughness: 0.52 });
+    const phinisiRoofMat= new THREE.MeshStandardMaterial({ map: phinisiTex, roughness: 0.48, side: THREE.DoubleSide });
+    const goldMat       = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.72, roughness: 0.22 });
+    const pileMat       = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.45, roughness: 0.42 });
+    const acrylicMat    = new THREE.MeshPhysicalMaterial({
+      color: 0x7dd3fc, transparent: true, opacity: 0.28, roughness: 0.04, metalness: 0.1, side: THREE.DoubleSide
+    });
+    const solarMat      = new THREE.MeshStandardMaterial({ map: solarTex, metalness: 0.72, roughness: 0.18 });
+
+    // Build 1 Museum-Grade SUNKEN-SUNDA Capsule!
+    const floatingUnits = [];
+    function buildCapsule(cx, cz, scale = 1, isHero = false) {
+      const root = new THREE.Group();
+      root.position.set(cx, 0, cz);
+      root.scale.setScalar(scale);
+      scene.add(root);
+
+      // 4 FIXED Vertical Guide Piles + Gold Mooring Caps
+      for (const px of [-2.85, 2.85]) {
+        for (const pz of [-2.85, 2.85]) {
+          const pile = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.14, 10.6, 14), pileMat);
+          pile.position.set(px, 0.5, pz);
+          root.add(pile);
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.18, 0.18, 14), goldMat);
+          cap.position.set(px, 5.82, pz);
+          root.add(cap);
+        }
+      }
+
+      const floater = new THREE.Group();
+      root.add(floater);
+      floatingUnits.push(floater);
+
+      // 4 Golden Sliding Collars
+      for (const px of [-2.85, 2.85]) {
+        for (const pz of [-2.85, 2.85]) {
+          const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.36, 14), goldMat);
+          collar.position.set(px, 0.20, pz);
+          floater.add(collar);
+        }
+      }
+
+      // LEVEL -1: INVERTED CATENARY FEROCEMENT DOME (Lower half + Top Ring)
+      const lowerBowl = new THREE.Mesh(
+        new THREE.SphereGeometry(2.55, 32, 16, 0, Math.PI * 2, Math.PI * 0.68, Math.PI * 0.32),
+        ferocementMat
+      );
+      lowerBowl.scale.set(1.0, 0.88, 1.0);
+      lowerBowl.position.y = 0.02;
+      floater.add(lowerBowl);
+
+      // Heavy Hydro-Ballast Keel Ring (G < B)
+      const keel = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 0.85, 0.34, 20), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 }));
+      keel.position.y = -2.22;
+      floater.add(keel);
+      const keelTrim = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.05, 8, 24), goldMat);
+      keelTrim.rotation.x = Math.PI / 2; keelTrim.position.y = -2.06;
+      floater.add(keelTrim);
+
+      // Structural Steel Window Mullions around 360° Underwater Sanctuary
+      for (let m = 0; m < 8; m++) {
+        const ang = (m / 8) * Math.PI * 2;
+        const rib = new THREE.Mesh(new THREE.BoxGeometry(0.11, 1.25, 0.14), ferocementMat);
+        rib.position.set(Math.cos(ang) * 2.38, -0.78, Math.sin(ang) * 2.38);
+        rib.rotation.y = -ang;
+        floater.add(rib);
+      }
+
+      // 360° Panoramic Cast Acrylic Underwater Viewport
+      const viewportBand = new THREE.Mesh(new THREE.CylinderGeometry(2.44, 2.32, 1.18, 32, 1, true), acrylicMat);
+      viewportBand.position.y = -0.76;
+      floater.add(viewportBand);
+
+      // DETAILED UNDERWATER SANCTUARY INTERIOR (Visible through acrylic!)
+      const uwFloor = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 1.95, 0.12, 24), deckWoodMat);
+      uwFloor.position.y = -1.32;
+      floater.add(uwFloor);
+
+      // Cozy Round Underwater Bed / Lounge
+      const uwBed = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.0, 0.26, 20), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.8 }));
+      uwBed.position.set(0.35, -1.14, 0.35);
+      floater.add(uwBed);
+      const uwBlanket = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.14, 20, 1, false, 0, Math.PI * 1.2), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.85 }));
+      uwBlanket.position.set(0.35, -1.06, 0.35);
+      floater.add(uwBlanket);
+
+      // Warm Glowing Pendant Lantern Inside Underwater Chamber
+      const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 1.6 }));
+      lantern.position.set(0, -0.38, 0);
+      floater.add(lantern);
+
+      // Central Wooden Column / Spiral Staircase Core
+      const stairCore = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 2.6, 12), deckWoodMat);
+      stairCore.position.set(-0.65, 0.0, -0.65);
+      floater.add(stairCore);
+
+      if (isHero) {
+        const uwLight = new THREE.PointLight(0xfbbf24, 4.5, 11);
+        uwLight.position.set(0, -0.75, 0);
+        floater.add(uwLight);
+        const uwGlowOut = new THREE.PointLight(0x38bdf8, 2.2, 12);
+        uwGlowOut.position.set(0, -1.6, 2.6);
+        floater.add(uwGlowOut);
+      }
+
+      // LEVEL 0: OCTAGONAL SUKU BAJO TIMBER DECK + RAILING POSTS
+      const deck = new THREE.Mesh(new THREE.CylinderGeometry(3.65, 3.55, 0.24, 8), deckWoodMat);
+      deck.position.y = 0.16;
+      deck.castShadow = true; deck.receiveShadow = true;
+      floater.add(deck);
+
+      // Warm Deck Perimeter LED Trim
+      const deckTrim = new THREE.Mesh(new THREE.TorusGeometry(3.58, 0.04, 6, 8), goldMat);
+      deckTrim.rotation.x = Math.PI / 2; deckTrim.rotation.z = Math.PI / 8; deckTrim.position.y = 0.28;
+      floater.add(deckTrim);
+
+      // Upper Bamboo Pendopo Pavilion
+      const upperRoom = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.2, 1.9, 8), bambooMat);
+      upperRoom.position.y = 1.20;
+      upperRoom.castShadow = true;
+      floater.add(upperRoom);
+
+      const upperGlass = new THREE.Mesh(new THREE.CylinderGeometry(2.18, 2.24, 1.15, 8, 1, true), acrylicMat);
+      upperGlass.position.y = 1.24;
+      floater.add(upperGlass);
+
+      // LEVEL +1: ICONIC SWEEPING PHINISI SAIL ROOF (Curved Saddle + Gold Ridge!)
+      const roofGeo = new THREE.PlaneGeometry(6.8, 5.6, 24, 18);
+      const pos = roofGeo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const z = 1.05 * (1 - Math.abs(x) / 3.5) + 0.16 * (y * y) * 0.40;
+        pos.setZ(i, z);
+      }
+      roofGeo.computeVertexNormals();
+      const phinisiRoof = new THREE.Mesh(roofGeo, phinisiRoofMat);
+      phinisiRoof.rotation.x = -Math.PI / 2;
+      phinisiRoof.position.y = 2.28;
+      phinisiRoof.castShadow = true;
+      floater.add(phinisiRoof);
+
+      const spine = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 5.75), goldMat);
+      spine.position.y = 3.38;
+      floater.add(spine);
+
+      const solar = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.06, 2.9), solarMat);
+      solar.position.set(1.48, 2.95, 0);
+      solar.rotation.z = -0.29;
+      floater.add(solar);
+
+      // Branching Coral Reef-Balls on Seabed around each unit
+      const reefColors = [0x10b981, 0x14b8a6, 0x38bdf8, 0xf59e0b, 0xf43f5e];
+      for (let r = 0; r < 8; r++) {
+        const ang = (r / 8) * Math.PI * 2;
+        const reef = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.45 + (r % 3) * 0.16, 1),
+          new THREE.MeshStandardMaterial({ color: reefColors[r % reefColors.length], roughness: 0.72, emissive: reefColors[r % reefColors.length], emissiveIntensity: 0.18 })
+        );
+        reef.position.set(Math.cos(ang) * 3.8, -4.15, Math.sin(ang) * 3.8);
+        root.add(reef);
+      }
+      return root;
+    }
+
+    // Hero Capsule + 5 Surrounding Sanctuary Capsules
+    buildCapsule(0, 0, 1.0, true);
+    const clusterCoords = [[-9.8, -5.8], [9.8, -5.8], [-10.8, 4.8], [10.8, 4.8], [0, -12.0]];
+    const clusterGroupRefs = [];
+    for (const [cx, cz] of clusterCoords) {
+      clusterGroupRefs.push(buildCapsule(cx, cz, 0.92, false));
+    }
+
+    // Floating Suku Bajo Timber Pier
+    const pierGroup = new THREE.Group();
+    scene.add(pierGroup);
+    const mainPier = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.24, 16.5), deckWoodMat);
+    mainPier.position.set(0, 0.16, -6.4);
+    pierGroup.add(mainPier);
+    const crossPier = new THREE.Mesh(new THREE.BoxGeometry(20.6, 0.24, 1.8), deckWoodMat);
+    crossPier.position.set(0, 0.16, -5.8);
+    pierGroup.add(crossPier);
+
+    // Swimming Fish School + Rising Underwater Bubbles!
+    const fishes = [];
+    const fishCols = [0xfbbf24, 0x38bdf8, 0xfb7185, 0x34d399];
+    for (let i = 0; i < 24; i++) {
+      const fg = new THREE.Group();
+      const fm = new THREE.MeshStandardMaterial({ color: fishCols[i%4], emissive: fishCols[i%4], emissiveIntensity: 0.35 });
+      const body = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.34, 6), fm);
+      body.rotation.z = Math.PI / 2;
+      const tail = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.16, 4), fm);
+      tail.rotation.z = -Math.PI / 2; tail.position.x = -0.22;
+      fg.add(body, tail);
+      fg.userData = { r: 3.1 + Math.random() * 2.8, a: Math.random() * Math.PI * 2, y: -0.55 - Math.random() * 2.2, speed: 0.007 + Math.random() * 0.008, tail };
+      scene.add(fg);
+      fishes.push(fg);
+    }
+
+    const bubbles = [];
+    const bubbleMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.55 });
+    for (let i = 0; i < 40; i++) {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.045 + Math.random()*0.03, 6, 6), bubbleMat);
+      b.userData = { x: (Math.random()-0.5)*11, z: (Math.random()-0.5)*11, y: -4.2 + Math.random()*3.8, sp: 0.012 + Math.random()*0.015 };
+      scene.add(b);
+      bubbles.push(b);
+    }
+
+    // Multi-Root Mangrove Belt
+    function addMangrove(x, z) {
+      const mg = new THREE.Group();
+      for (let i = 0; i < 7; i++) {
+        const root = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.07, 2.8, 5), deckWoodMat);
+        root.position.set(Math.cos(i*0.9)*0.45, -0.5, Math.sin(i*0.9)*0.45);
+        root.rotation.z = (i%2 ? 0.3 : -0.3);
+        mg.add(root);
+      }
+      for (let k = 0; k < 3; k++) {
+        const canopy = new THREE.Mesh(new THREE.DodecahedronGeometry(1.3 - k*0.2, 1), new THREE.MeshStandardMaterial({ color: k%2 ? 0x059669 : 0x10b981, roughness: 0.85 }));
+        canopy.position.set((k-1)*0.55, 1.55 + k*0.35, (k%2 ? 0.3 : -0.3));
+        mg.add(canopy);
+      }
+      mg.position.set(x, 0, z);
+      scene.add(mg);
+    }
+    [[-6.8, 3.8], [6.8, 4.0], [-15.5, -2], [15.5, -2], [-14.5, -10.5], [14.5, -10.5]].forEach(([x, z]) => addMangrove(x, z));
+
+    // ================= INTERACTIVE CAMERA & SEA-LEVEL RISE =================
+    let view = shot || 'hero';
+    let year = 2050;
+    let seaLevel = 0.0;
+
+    const viewInfo = {
+      hero: {
+        title: 'ATAS AIR — PHINISI DECK & GUIDE PILES',
+        desc: 'Atap lengkung Layar Phinisi menampung panel surya 2,2 kWp & panen air hujan 1.000L. 4 Tiang Tambat Lanting menjaga kapsul naik-turun mulus saat pasang rob.'
+      },
+      dive: {
+        title: 'DIVE BAWAH AIR (-1,5 m) — UNDERWATER SANCTUARY',
+        desc: 'Kubah terbalik ferosemen + jendela akrilik 50 mm menatap langsung terumbu buatan & ikan. Air laut 25–26°C mendinginkan kamar secara pasif (-60% AC)!'
+      },
+      cluster: {
+        title: 'MASTERPLAN — SANCTUARY TELUK JAKARTA 2050',
+        desc: '6 Villa Semi-Underwater terhubung dermaga kayu Suku Bajo & sabuk mangrove pemecah ombak — aset Eco-Stay produktif milik koperasi warga pesisir via KUR BTN.'
+      }
+    };
+
+    const camState = { yaw: 0.72, pitch: 0.36, dist: 11.2, lookY: 0.4, lookZ: 0 };
+    const camGoal  = { yaw: 0.72, pitch: 0.36, dist: 11.2, lookY: 0.4, lookZ: 0 };
+
+    function setView(v) {
+      view = v;
+      ['hero', 'dive', 'cluster'].forEach(k => document.getElementById('btn-' + k).classList.toggle('active', k === v));
+      const showCluster = (v === 'cluster');
+      clusterGroupRefs.forEach(c => c.visible = showCluster);
+      pierGroup.visible = showCluster;
+
+      if (v === 'hero') {
+        camGoal.pitch = 0.34; camGoal.dist = 11.2; camGoal.lookY = 0.45; camGoal.lookZ = 0;
+        scene.background.setHex(0x0b3b60); scene.fog.color.setHex(0x0b3b60); scene.fog.density = 0.013;
+      } else if (v === 'dive') {
+        camGoal.pitch = -0.16; camGoal.dist = 7.6; camGoal.lookY = -0.95; camGoal.lookZ = 0;
+        scene.background.setHex(0x032c48); scene.fog.color.setHex(0x032c48); scene.fog.density = 0.028;
+      } else if (v === 'cluster') {
+        camGoal.pitch = 0.54; camGoal.dist = 25.5; camGoal.lookY = 0.5; camGoal.lookZ = -4.5;
+        scene.background.setHex(0x072642); scene.fog.color.setHex(0x072642); scene.fog.density = 0.010;
+      }
+      const info = viewInfo[v];
+      if (info) document.getElementById('mode-desc').innerHTML = `<strong>${info.title}</strong>${info.desc}`;
+    }
+
+    function setYear(yr) {
+      year = yr;
+      const riseMeters = ((yr - 2026) / 49) * 2.5;
+      seaLevel = riseMeters - 1.2;
+      document.getElementById('lbl-year').textContent = `Tahun ${yr} (+${riseMeters.toFixed(1).replace('.', ',')} m)`;
+      document.getElementById('m-rise').textContent = `+${riseMeters.toFixed(1).replace('.', ',')} m`;
+    }
+
+    document.getElementById('btn-hero').onclick = () => setView('hero');
+    document.getElementById('btn-dive').onclick = () => setView('dive');
+    document.getElementById('btn-cluster').onclick = () => setView('cluster');
+    document.getElementById('sl-year').oninput = (e) => setYear(+e.target.value);
+
+    // Smooth Orbit + Pitch + Wheel Zoom
+    let isDrag = false, px = 0, py = 0;
+    wrap.addEventListener('pointerdown', e => { isDrag = true; px = e.clientX; py = e.clientY; });
+    window.addEventListener('pointerup', () => isDrag = false);
+    window.addEventListener('pointermove', e => {
+      if (!isDrag) return;
+      camGoal.yaw -= (e.clientX - px) * 0.007;
+      camGoal.pitch = Math.max(-0.35, Math.min(1.15, camGoal.pitch + (e.clientY - py) * 0.006));
+      px = e.clientX; py = e.clientY;
+    });
+    wrap.addEventListener('wheel', e => {
+      camGoal.dist = Math.max(5.5, Math.min(34, camGoal.dist + e.deltaY * 0.012));
+    }, { passive: true });
+
+    setYear(2050);
+    setView(view);
+    if (shot) Object.assign(camState, camGoal);
+
+    let clock = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      clock += 0.016;
+
+      // Animated Ocean Waves!
+      const wPos = waterGeo.attributes.position;
+      for (let i = 0; i < wPos.count; i++) {
+        const wx = wPos.getX(i), wy = wPos.getY(i);
+        wPos.setZ(i, Math.sin(wx * 0.25 + clock * 1.6) * 0.10 + Math.cos(wy * 0.22 + clock * 1.2) * 0.08);
+      }
+      wPos.needsUpdate = true;
+
+      // Sea level + gentle buoyancy bob
+      waterMesh.position.y += (seaLevel - waterMesh.position.y) * 0.08;
+      pierGroup.position.y = waterMesh.position.y;
+      const bob = Math.sin(clock * 1.4) * 0.05;
+      for (const fl of floatingUnits) fl.position.y = waterMesh.position.y + bob;
+
+      // Swimming Fish + Tail Wag
+      for (const f of fishes) {
+        f.userData.a += f.userData.speed;
+        f.position.set(
+          Math.cos(f.userData.a) * f.userData.r,
+          waterMesh.position.y + f.userData.y + Math.sin(clock * 2 + f.userData.a) * 0.12,
+          Math.sin(f.userData.a) * f.userData.r
+        );
+        f.rotation.y = -f.userData.a;
+        f.userData.tail.rotation.y = Math.sin(clock * 12 + f.userData.a) * 0.35;
+      }
+
+      // Rising Bubbles
+      for (const b of bubbles) {
+        b.userData.y += b.userData.sp;
+        if (b.userData.y > waterMesh.position.y - 0.15) b.userData.y = -4.2;
+        b.position.set(b.userData.x + Math.sin(clock + b.userData.y)*0.1, b.userData.y, b.userData.z);
+      }
+
+      // Smooth Camera Interpolation
+      if (!shot) {
+        camState.yaw   += (camGoal.yaw   - camState.yaw)   * 0.1;
+        camState.pitch += (camGoal.pitch - camState.pitch) * 0.1;
+        camState.dist  += (camGoal.dist  - camState.dist)  * 0.1;
+        camState.lookY += (camGoal.lookY - camState.lookY) * 0.1;
+        camState.lookZ += (camGoal.lookZ - camState.lookZ) * 0.1;
+      }
+
+      camera.position.set(
+        Math.sin(camState.yaw) * Math.cos(camState.pitch) * camState.dist,
+        Math.sin(camState.pitch) * camState.dist + waterMesh.position.y * (view === 'dive' ? 1.0 : 0.65),
+        Math.cos(camState.yaw) * Math.cos(camState.pitch) * camState.dist + camState.lookZ
+      );
+      camera.lookAt(0, camState.lookY + waterMesh.position.y * 0.85, camState.lookZ);
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+  </script>
+</body>
+</html>
